@@ -1,16 +1,10 @@
-<!-- vim: syntax=Markdown -->
-# Courtois-NeuroMod: [xxxx subdataset, fmriprep derivatives](https://github.com/courtois-neuromod/xxxxx.fmriprep) 
+# The Algonauts Project 2027 Challenge
 
-The [Courtois project on Neural Modelling (Courtois NeuroMod)](https://www.cneuromod.ca/) aims at training artificial neural networks using extensive experimental data on individual human brain activity and behaviour.
+This GitHub repository contains data and code for the Algonauts Project 2027 challenge. If you experience problems with the data or code, please get it touch with the Algonauts Team at (algonauts.mit@gmail.com).
 
-Participants performed task xxx while functional data being acquired in the MRI scanner . A extensive description can be found [here](https://docs.cneuromod.ca/en/latest/DATASETS.html#xxxx).
 
-This subdataset is organized following the [brain imaging data structure (BIDS)](https://bids.neuroimaging.io/) (including extensions in development) and contains:
-- [x] [preprocessed neuroimaging data](https://docs.cneuromod.ca/en/latest/DERIVATIVES.html#fmriprep)
-- [ ] behavioral variables in event files
+## 🔍 Overview
 
-*(unchecked are collected data which have not yet been integrated in the dataset)*
+### The Algonauts Project
 
-Courtois NeuroMod data are [freely shared with the scientific community](https://docs.cneuromod.ca/en/latest/ACCESS.html) to advance research at the interface of neuroscience and artificial intelligence. Access to to the data is based on a registered access model, see the Courtois NeuroMod website for more information. Redistribution of data outside of the Courtois NeuroMod data bank is prohibited.
-
-## [Contributors](https://github.com/courtois-neuromod/xxxxx#contributors-)
+The [Algonauts Project](https://algonautsproject.com/), first launched in 2019, is on a mission to bring biological and machine intelligence researchers together on a common platform to exchange ideas and pioneer the intelligence frontier. Inspired by the astronauts' exploration of space, "algonauts" explore biological and artificial intelligence with state-of-the-art algorithmic tools, thus advancing both fields.
