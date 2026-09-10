@@ -1,0 +1,15 @@
+[submodule "atlases"]
+	path = atlases
+	url = git@github.com:courtois-neuromod/anat.atlases.git
+	datalad-id = 4de38bf7-7bc9-479b-b7f1-d93c81f9880a
+	datalad-url = git@github.com:courtois-neuromod/anat.atlases.git
+[submodule "mario/fmri"]
+	path = mario/fmri
+	url = git@github.com:courtois-neuromod/mario.timeseries.git
+	datalad-id = ff9f415c-e6ba-47a3-9be2-27d5762fbc61
+	datalad-url = git@github.com:courtois-neuromod/mario.timeseries.git
+[submodule "mario/gamelogs"]
+	path = mario/gamelogs
+	url = git@github.com:courtois-neuromod/mario.git
+	datalad-id = 195953d1-63c4-491a-adb1-c2e9ea1a2746
+	datalad-url = git@github.com:courtois-neuromod/mario.git
