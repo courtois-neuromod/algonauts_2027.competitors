@@ -32,3 +32,8 @@
 	url = git@github.com:courtois-neuromod/mario.timeseries.git
 	datalad-id = ff9f415c-e6ba-47a3-9be2-27d5762fbc61
 	datalad-url = git@github.com:courtois-neuromod/mario.timeseries.git
+[submodule "mariostars/fmri"]
+	path = mariostars/fmri
+	url = git@github.com:courtois-neuromod/mariostars.timeseries.git
+	datalad-id = 5adaccfd-32c1-46c9-a403-5c4e75f27a19
+	datalad-url = git@github.com:courtois-neuromod/mariostars.timeseries.git
