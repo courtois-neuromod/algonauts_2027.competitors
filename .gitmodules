@@ -3,10 +3,6 @@
 	url = git@github.com:courtois-neuromod/anat.atlases.git
 	datalad-id = 4de38bf7-7bc9-479b-b7f1-d93c81f9880a
 	datalad-url = git@github.com:courtois-neuromod/anat.atlases.git
-[submodule "mariostars/gamelogs"]
-	path = mariostars/gamelogs
-	url = git@github.com:courtois-neuromod/mariostars.git
-	datalad-url = git@github.com:courtois-neuromod/mariostars.git
 [submodule "shinobi/gamelogs"]
 	path = shinobi/gamelogs
 	url = git@github.com:courtois-neuromod/shinobi.git
