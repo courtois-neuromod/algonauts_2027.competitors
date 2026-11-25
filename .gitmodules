@@ -12,11 +12,6 @@
 	url = git@github.com:courtois-neuromod/shinobi.git
 	datalad-id = 3ee55e10-f8f6-11ea-83ca-3ea8d101da1a
 	datalad-url = git@github.com:courtois-neuromod/shinobi.git
-[submodule "mario3/gamelogs"]
-	path = mario3/gamelogs
-	url = git@github.com:courtois-neuromod/mario3.git
-	datalad-id = 061941e4-bdb6-4f5a-9f47-cc1b962d1ec6
-	datalad-url = git@github.com:courtois-neuromod/mario3.git
 [submodule "mario/fmri"]
 	path = mario/fmri
 	url = git@github.com:courtois-neuromod/mario.timeseries.git
