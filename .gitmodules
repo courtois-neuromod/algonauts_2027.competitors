@@ -7,11 +7,6 @@
 	path = mariostars/gamelogs
 	url = git@github.com:courtois-neuromod/mariostars.git
 	datalad-url = git@github.com:courtois-neuromod/mariostars.git
-[submodule "shinobi/fmri"]
-	path = shinobi/fmri
-	url = git@github.com:courtois-neuromod/shinobi.timeseries.git
-	datalad-id = 31f6a23d-5308-454e-b4e0-e56e023b8861
-	datalad-url = git@github.com:courtois-neuromod/shinobi.timeseries.git
 [submodule "shinobi/gamelogs"]
 	path = shinobi/gamelogs
 	url = git@github.com:courtois-neuromod/shinobi.git
