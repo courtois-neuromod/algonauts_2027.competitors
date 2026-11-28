@@ -55,111 +55,32 @@ The levels were presented in two phases:
 
 The phase of each repetition is given in its summary file (`Phase`).
 
-## Files
+## Files of this game
 
-```
-mario/
-├── fmri/                                        parcellated BOLD, one file per subject
-│   └── sub-XX_task-mario_space-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_timeseries.h5
-└── gamelogs/
-    ├── task-mario_events.json                  description of the columns and of every label
-    └── sub-XX/ses-XXX/
-        ├── game_events/                         one file per run
-        │   └── sub-XX_ses-XXX_task-mario_run-XX_desc-annotated_events.tsv
-        └── game_replays/                        three files per repetition
-            ├── sub-XX_ses-XXX_task-mario_run-XX_level-XX_rep-XXX_recording.mp4
-            ├── sub-XX_ses-XXX_task-mario_run-XX_level-XX_rep-XXX_lowlevel.npy
-            └── sub-XX_ses-XXX_task-mario_run-XX_level-XX_rep-XXX_summary.json
-```
+The folder layout, the file formats and the columns are the same for the four games: see "Data format" in the [main README](../README.md). What is specific to this game:
 
-File names carry the subject (`sub-`), the session (`ses-`), the run (`run-`), the level (`level-`) and the repetition (`rep-`). `rep-` counts the repetitions of that level within the session, from `000`.
+- **Parcellated BOLD.** 463 runs, one array per run. Runs have 407 to 600 volumes (median 440).
+- **Videos.** 240 × 224 pixels, 60 frames per second, with the game's audio (stereo, 44.1 kHz).
+- **Timing.** Onsets and durations are computed at 60 frames per second, the rate of the videos. In the later sessions the game was displayed at the console's native rate (60.0998 Hz), so in those sessions an event can come up to about 0.1 s earlier per minute of repetition than its onset says.
+- **Repetition summaries.** Besides the fields common to all games, the summary files of this game have:
 
-### Parcellated BOLD (`fmri/*.h5`)
+  | Field | Meaning |
+  |---|---|
+  | `ScoreGained` | Points gained during the repetition. |
+  | `LivesLost` | Lives lost during the repetition (0 to 3). |
+  | `HitsTaken` | Hits that cost a power-up or a life. Falls and timeouts are not hits. |
+  | `EnemiesDefeated` | Number of enemies defeated. |
+  | `CoinsCollected` | Number of coins collected. |
+  | `PowerupsCollected` | Number of power-ups collected. |
+  | `BricksSmashed` | Number of bricks smashed. |
+  | `DistanceTraveled` | Horizontal distance covered in the level, in pixels. |
+  | `AverageSpeed` | `DistanceTraveled` / `Duration`, in pixels per second. |
 
-One HDF5 file per subject, with one array per run. The arrays are named `ses-XXX_run-XX` (for example `ses-001_run-01`) and match the runs of the events files one to one (463 runs).
-
-- Shape: (volumes, 1134 parcels), `float32`. One volume every 1.49 s (TR). Runs have 407 to 600 volumes (median 440).
-- Parcels: 996 cortical (Schaefer 2018), 50 subcortical (Tian 2020) and 88 cerebellar (Nettekoven 2024) parcels. The atlas and the table of its parcels are in `atlases/` at the root of the repository.
-- Preprocessing: fMRIPrep, MNI space (MNI152NLin2009cAsym), spatial smoothing (5 mm), then for each run: high-pass filtering, regression of motion (24 parameters), white matter, cerebrospinal fluid and global signals, and z-scoring. The signal is averaged within each parcel, inside the subject's grey matter mask.
-
-```python
-import h5py
-with h5py.File("mario/fmri/sub-01_task-mario_space-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_timeseries.h5") as f:
-    bold = f["ses-001_run-01"][:]      # (volumes, 1134)
-```
-
-### Annotated events (`game_events/*_desc-annotated_events.tsv`)
-
-One tab-separated file per run: everything that happened in the game during the run, on the time axis of the fMRI run. Empty cells mean "not applicable".
-
-| Column | Content |
-|---|---|
-| `trial_type` | The label of the event (see Annotations below). |
-| `onset` | Start of the event, in seconds from the start of the fMRI run. Volume `i` of the BOLD array (from 0) covers `i × 1.49` to `(i + 1) × 1.49` seconds. |
-| `duration` | Duration in seconds; 0 for an event that marks a moment. On a `Repetition` row, the length of the repetition's video. |
-| `onset_in_video` | Start of the event in the repetition's video, in seconds from its first frame. |
-| `frame_start`, `frame_stop` | First and last video frame of the event, counted from the start of its repetition. |
-| `button` | For an `Action/*` event, the controller button that was pressed. |
-| `stim_file` | On a `Repetition` row only: the path of the repetition's video, relative to `gamelogs/`. |
-
-Every row other than a `Repetition` row belongs to the repetition whose window (`onset` to `onset + duration`) contains it. The BOLD array covers the whole run, including the pauses between repetitions.
-
-Onsets and durations are computed at 60 frames per second, the rate of the videos. In the later sessions the game was displayed at the console's native rate (60.0998 Hz), so in those sessions an event can come up to about 0.1 s earlier per minute of repetition than its onset says.
-
-### Videos (`game_replays/*_recording.mp4`)
-
-One video per repetition: the game exactly as the subject saw and heard it. 240 × 224 pixels, 60 frames per second, with the game's audio (stereo, 44.1 kHz). Frame `k` of the video is `frame_start` = `k` in the events file.
-
-### Low-level features (`game_replays/*_lowlevel.npy`)
-
-Three features computed on the video, one value per video frame. The file holds a dictionary:
-
-```python
-import numpy as np
-features = np.load(path, allow_pickle=True).item()
-features["luminance"]        # mean brightness of the frame
-features["optical_flow"]     # amount of motion between this frame and the previous one
-features["audio_envelope"]   # loudness of the audio during the frame
-```
-
-### Repetition summaries (`game_replays/*_summary.json`)
-
-One small JSON file per repetition.
-
-| Field | Meaning |
-|---|---|
-| `Subject`, `Session`, `Run` | Labels of the subject, session and run, e.g. `sub-01`, `ses-002`, `run-01`. |
-| `Level` | The level played, as in the file name. |
-| `MP4File` | Path of the repetition's video; the same value as `stim_file` on its `Repetition` row. |
-| `IndexInRun` | Position of the repetition among those of its run that have a recording, from 0. |
-| `IndexGlobal`, `IndexLevel` | Position among all the repetitions of the subject, and among those of this level, in the order they were played, from 0. |
-| `Phase` | Protocol phase: `discovery` or `practice`. |
-| `Outcome` | How the repetition ended: `cleared` (level completed), `failed/killed` (killed by an enemy), `failed/fall` (fell into a pit), `incomplete/warp` (left through a warp zone). |
-| `Duration`, `FrameCount` | Length of the repetition, in seconds and in video frames. |
-| `ScoreGained` | Points gained during the repetition. |
-| `LivesLost` | Lives lost during the repetition (0 to 3). |
-| `HitsTaken` | Hits that cost a power-up or a life. Falls and timeouts are not hits. |
-| `EnemiesDefeated` | Number of enemies defeated. |
-| `CoinsCollected` | Number of coins collected. |
-| `PowerupsCollected` | Number of power-ups collected. |
-| `BricksSmashed` | Number of bricks smashed. |
-| `DistanceTraveled` | Horizontal distance covered in the level, in pixels. |
-| `AverageSpeed` | `DistanceTraveled` / `Duration`, in pixels per second. |
-
-Outcomes in this dataset: `cleared` 1,943, `failed/killed` 777, `failed/fall` 349, `incomplete/warp` 146.
+  `Phase` is `discovery` or `practice`. `Outcome` counts in this dataset: `cleared` 1,943, `failed/killed` 777, `failed/fall` 349, `incomplete/warp` 146.
 
 ## Annotations
 
-The annotations were extracted automatically. The controller inputs of each repetition were recorded during the scan, and each repetition was then played back in the game emulator, which reproduces it frame by frame and gives access to the state of the game at every frame (lives, score, objects on screen, etc.). Rules written for this game turn that state, and the button presses, into events. The same method and the same label names are used for the four games; see the main README for the labels that the games share.
-
-How to read the labels:
-
-- Names are hierarchical: the part before the first `/` is the family. In some families the last part is the name of an object, written `<enemy>`, `<item>`, `<projectile>` or `<card>` in the tables below, e.g. `EnemyOnScreen/Goomba`.
-- **Count** is the number of events with that label in this dataset.
-- A **point** event marks a moment and has a duration of 0. A **duration** event lasts from its onset for its duration.
-- `Repetition` rows are containers: one per repetition, every other event falls inside one.
-- `Screen/*` rows say what the screen shows. They follow each other without gap or overlap from the first to the last frame of a repetition, so exactly one is active at any time. `Screen/Gameplay` is the time during which the player controls the character.
-- `Action/*` rows are button holds, from press to release, named by what the button does in the game.
+The conventions of the labels (families, point and duration events, `Repetition`, `Screen/*` and `Action/*` rows) are described under "Annotations" in the [main README](../README.md). The tables below list every label of this game. **Count** is the number of events with that label in this dataset. In the labels written with `<enemy>`, `<item>`, `<projectile>` or `<card>`, that part is replaced by the name of an object, e.g. `EnemyOnScreen/Goomba`.
 
 **Container**
 

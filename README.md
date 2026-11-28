@@ -57,6 +57,91 @@ The sequence of the levels played differed across phases and games. Each repetit
 
 The datasets were acquired in this order: Shinobi, Mario, Mario All-Stars, Mario 3.
 
+### Data format
+
+The four games use the same folder layout, file names and file formats. What is specific to a game (video size, frame rate, extra fields, counts) is in its own README.
+
+A **session** is one visit to the scanner, a **run** is one continuous fMRI acquisition, and a **repetition** is one stretch of play on one level, with its own video (see "One repetition is" in the table above).
+
+```
+<game>/
+├── fmri/                                        parcellated BOLD, one file per subject
+│   └── sub-XX_task-<game>_space-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_timeseries.h5
+└── gamelogs/
+    ├── task-<game>_events.json                  description of the columns and of every label
+    └── sub-XX/ses-XXX/
+        ├── game_events/                         one file per run
+        │   └── sub-XX_ses-XXX_task-<game>_run-XX_desc-annotated_events.tsv
+        └── game_replays/                        three files per repetition
+            ├── sub-XX_ses-XXX_task-<game>_run-XX_level-XX_rep-XXX_recording.mp4
+            ├── sub-XX_ses-XXX_task-<game>_run-XX_level-XX_rep-XXX_lowlevel.npy
+            └── sub-XX_ses-XXX_task-<game>_run-XX_level-XX_rep-XXX_summary.json
+```
+
+File names carry the subject (`sub-`), the session (`ses-`), the run (`run-`), the level (`level-`) and the repetition (`rep-`). `rep-` counts the repetitions of that level within the session, from `000`.
+
+#### Parcellated BOLD (`fmri/*.h5`)
+
+One HDF5 file per subject, with one array per run. The arrays are named `ses-XXX_run-XX` and match the runs of the events files one to one.
+
+- Shape: (volumes, 1134 parcels), `float32`. One volume every 1.49 s (TR). The number of volumes varies from run to run.
+- Preprocessing: fMRIPrep, MNI space (MNI152NLin2009cAsym), spatial smoothing (5 mm), then for each run: high-pass filtering, regression of motion (24 parameters), white matter, cerebrospinal fluid and global signals, and z-scoring. The signal is averaged within each parcel, inside the subject's grey matter mask.
+
+```python
+import h5py
+with h5py.File("mario/fmri/sub-01_task-mario_space-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_timeseries.h5") as f:
+    bold = f["ses-001_run-01"][:]      # (volumes, 1134)
+```
+
+#### Annotated events (`game_events/*_desc-annotated_events.tsv`)
+
+One tab-separated file per run: everything that happened in the game during the run, on the time axis of the fMRI run. Empty cells mean "not applicable".
+
+| Column | Content |
+|---|---|
+| `trial_type` | The label of the event (see Annotations below). |
+| `onset` | Start of the event, in seconds from the start of the fMRI run. Volume `i` of the BOLD array (from 0) covers `i × 1.49` to `(i + 1) × 1.49` seconds. |
+| `duration` | Duration in seconds; 0 for an event that marks a moment. On a `Repetition` row, the length of the repetition's video. |
+| `onset_in_video` | Start of the event in the repetition's video, in seconds from its first frame. |
+| `frame_start`, `frame_stop` | First and last video frame of the event, counted from the start of its repetition. |
+| `button` | For an `Action/*` event, the controller button that was pressed. |
+| `stim_file` | On a `Repetition` row only: the path of the repetition's video, relative to `gamelogs/`. |
+
+Every row other than a `Repetition` row belongs to the repetition whose window (`onset` to `onset + duration`) contains it. The BOLD array covers the whole run, including the pauses between repetitions.
+
+**Repetitions without a recording.** In Mario 3 and Shinobi, the recordings of some repetitions were lost during acquisition. Their `Repetition` row is kept, with `Missing File` in `stim_file`, its onset, and no video, no summary file and no event inside it. The fMRI volumes of that period exist, but what happened in the game is unknown.
+
+#### Videos (`game_replays/*_recording.mp4`)
+
+One video per repetition: the game exactly as the subject saw and heard it, with its audio (stereo, 44.1 kHz). Frame `k` of the video is `frame_start` = `k` in the events file. The picture size and the frame rate depend on the game.
+
+#### Low-level features (`game_replays/*_lowlevel.npy`)
+
+Three features computed on the video, one value per video frame. The file holds a dictionary:
+
+```python
+import numpy as np
+features = np.load(path, allow_pickle=True).item()
+features["luminance"]        # mean brightness of the frame
+features["optical_flow"]     # amount of motion between this frame and the previous one
+features["audio_envelope"]   # loudness of the audio during the frame
+```
+
+#### Repetition summaries (`game_replays/*_summary.json`)
+
+One small JSON file per repetition. These fields are common to the four games; each game adds its own (score, hits, enemies defeated, etc.), listed in its README.
+
+| Field | Meaning |
+|---|---|
+| `Subject`, `Session`, `Run` | Labels of the subject, session and run, e.g. `sub-01`, `ses-002`, `run-01`. |
+| `Level` | The level played, as in the file name. |
+| `MP4File` | Path of the repetition's video; the same value as `stim_file` on its `Repetition` row. |
+| `IndexInRun` | Position of the repetition among those of its run that have a recording, from 0. |
+| `IndexGlobal`, `IndexLevel` | Position among all the repetitions of the subject, and among those of this level, in the order they were played, from 0. |
+| `Phase` | Protocol phase: `discovery`, `practice`, or `null` when the game has no phases. |
+| `Outcome` | How the repetition ended: `cleared` (level completed), `failed/killed` (killed by an enemy), `failed/fall` (fell into a pit), `failed/timeout` (time ran out), `incomplete/warp` (left through a warp zone), `incomplete/interrupted` (the recording stopped before the end). |
+| `Duration`, `FrameCount` | Length of the repetition, in seconds and in video frames. |
+
 ### Annotations
 
 During the scan, the task recorded the controller inputs of each repetition. Each repetition was then played back in the game emulator, which reproduces the repetition frame by frame and gives access to the game's memory (position, lives, score, objects on screen, etc.) at every frame. Game-specific rules turn these frame-by-frame variables and the recorded button presses into events, which are placed on the timeline of the fMRI run and written to one `*_desc-annotated_events.tsv` file per run. Each dataset lists its labels in `task-<game>_events.json` and documents them in its own README.
@@ -76,7 +161,14 @@ During the scan, the task recorded the controller inputs of each repetition. Eac
 | Items and blocks | `ItemOnScreen/*`, `ItemCollected/*`, `BlockSmashed`, `GoalCardCollected/*` | Items visible or picked up, bricks smashed | all (only `ItemCollected` in Shinobi) |
 | Level landmarks and timers | `FlagpoleVisible`, `CastleVisible`, `GoalCardVisible`, `PipeEntered`, `TimerWarningStarted`, `PSwitchStarted`, `PSwitchExpired`, `AutoScrollStarted`, `ShellStartedMoving`, `WeaponPowerupStarted/*` | Game-specific moments of a level | game-specific |
 
-Point events (a coin, a death) have a duration of 0; durational events (button holds, screens, player states, objects on screen) span the frames they last.
+**How to read the labels.**
+
+- A **point** event marks a moment and has a duration of 0 (a coin, a death). A **duration** event lasts from its onset for its duration (button holds, screens, player states, objects on screen).
+- `Repetition` rows are containers: one per repetition, every other event falls inside one.
+- `Screen/*` rows say what the screen shows. They follow each other without gap or overlap from the first to the last frame of a repetition, so exactly one is active at any time. `Screen/Gameplay` is the time during which the player controls the character.
+- `Action/*` rows are button holds, from press to release, named by what the button does in the game.
+
+Each game's README lists all its labels with their counts and meanings.
 
 ### Challenge split
 
