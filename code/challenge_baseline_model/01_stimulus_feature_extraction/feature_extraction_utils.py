@@ -374,7 +374,8 @@ def compute_event_activity(args, recording, event_types):
 	'sampling_rate' Hz, and each TR receives the fraction of its timeline
 	positions during which the event was active. Instantaneous events (lasting
 	less than 0.001 seconds, e.g., ItemCollected/Coin) receive 1 in the TR that
-	contains their onset. Where both apply, the larger value is kept.
+	contains their onset. Events are timed within the video with their
+	onset_in_video. Where both apply, the larger value is kept.
 
 	Parameters
 	----------

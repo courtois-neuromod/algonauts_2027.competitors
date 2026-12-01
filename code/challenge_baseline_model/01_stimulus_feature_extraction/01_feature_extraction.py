@@ -25,7 +25,9 @@ The features are extracted at each fMRI sampling interval (repetition time,
 TR = 1.49 s), i.e., for each fMRI volume. Each fMRI run is a continuous
 recording that can contain several gameplay videos, and a video can start at
 any time within its run. The TRs therefore follow the fMRI run, and only the
-TRs that lie completely within a video are kept.
+TRs that lie completely within a video are kept. Within a video, the first of
+these TRs starts at first_tr_in_video = first_tr * TR - onset, and the
+controller actions and game events are placed with their onset_in_video.
 
 Parameters
 ----------

@@ -16,8 +16,7 @@ Parameters
 ----------
 subject : str
 	Subject for which the encoding model is trained. The five challenge
-	subjects are ['sub-01', 'sub-02', 'sub-03',
-	'sub-05', 'sub-06'].
+	subjects are ['sub-01', 'sub-02', 'sub-03', 'sub-05', 'sub-06'].
 modality : str
 	String indicating the stimulus feature modality used to train and test the
 	encoding model. Available modalities are ['video', 'audio',
