@@ -1,31 +1,33 @@
 """Prepare the stimulus features of one subject for encoding model training:
-downsample the visual and audio features using PCA, and scale the controller
-action and semantic game event features.
+project the video and audio features onto their first principal components
+(PCA), and scale the controller action and game event features.
 
-The visual and audio features are z-scored, downsampled using PCA, and the
-retained principal components are z-scored. The controller action and game
-event features are not downsampled: since they are sparse, z-scoring their
-individual columns would amplify rare events into large spikes. Instead, all
-columns of a block are divided by one shared scale, sqrt(sum of column
-variances / rank), where the rank is the number of independent directions in
-which the block varies. The last game event column (the summed event activity)
-is z-scored separately.
+The video and audio features are z-scored and projected onto their first 100
+(video) or 10 (audio) principal components, which are then z-scored. The
+controller action and game event features keep all their columns. They are
+sparse, so z-scoring each column would turn rare events into large spikes.
+Instead, all columns of a block (the 8 controller actions, or the 384
+embedding dimensions of the game events) are divided by one shared scale,
+sqrt(sum of column variances / rank), where the rank is the number of
+independent directions in which the block varies. The 385th game event
+feature (the sum of the event weights) is z-scored separately.
 
 All parameters are estimated on the recordings of the model training games
-(Super Mario Bros., Super Mario Bros. 3, Shinobi III), and then applied
-unchanged to the recordings of the test game (Super Mario All-Stars).
+(Super Mario Bros., Super Mario Bros. 3, and Shinobi III), and then applied
+unchanged to the recordings of the in-distribution (ID) test game (Super Mario
+All-Stars).
 
 Parameters
 ----------
 subject : str
 	Subject for which the stimulus features are prepared.
 modality : str
-	Whether to prepare 'video', 'audio', 'controller_actions' or
+	Whether to prepare 'video', 'audio', 'controller_actions', or
 	'game_events' features.
 train : int
-	If 1, prepare the train stimuli features.
+	If 1, prepare the stimulus features of the model training games.
 test : int
-	If 1, prepare the test stimuli features.
+	If 1, prepare the stimulus features of the ID test game.
 project_dir : str
 	Directory of the Algonauts 2027 folder.
 
@@ -68,7 +70,7 @@ if os.path.isdir(save_dir) == False:
 
 
 # =============================================================================
-# Prepare the train stimulus features (Mario, Mario 3, Shinobi)
+# Prepare the stimulus features of the model training games
 # =============================================================================
 if args.train == 1:
 
@@ -79,11 +81,11 @@ if args.train == 1:
 	train_games = ['mario', 'mario3', 'shinobi']
 	for game in train_games:
 		stim_dir = os.path.join(base_dir, game, args.modality, 'features.npy')
-		# Not all subjects played all games
+		# Only sub-01, sub-02, and sub-06 have recordings for Shinobi III
 		if os.path.isfile(stim_dir):
 			stimuli_list.append(stim_dir)
 
-	# Load the stimulus features for the encoding train stimuli (recordings in
+	# Load the stimulus features for the model training games (recordings in
 	# alphabetical order within each game)
 	features = []
 	recordings = []
@@ -199,11 +201,11 @@ if args.train == 1:
 
 
 # =============================================================================
-# Prepare the test stimulus features (Mario All-Stars)
+# Prepare the stimulus features of the ID test game (Super Mario All-Stars)
 # =============================================================================
 if args.test == 1:
 
-	# Load the stimulus features for the test game
+	# Load the stimulus features for the ID test game
 	stim_dir = os.path.join(args.project_dir, 'results', 'stimulus_features',
 		'raw', args.subject, 'mariostars', args.modality, 'features.npy')
 	data = np.load(stim_dir, allow_pickle=True).item()

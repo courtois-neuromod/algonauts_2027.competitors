@@ -1,7 +1,10 @@
-"""Test the trained encoding models on Super Mario All-Stars. Testing includes
-using the trained encoding models to predict fMRI responses for all Super Mario
-All-Stars recordings, and then correlating (Pearson's r) these predictions with
-the corresponding recorded fMRI responses.
+"""Test the trained encoding models on the in-distribution (ID) test game,
+Super Mario All-Stars. For each subject, the encoding model predicts the fMRI
+responses for all Super Mario All-Stars recordings. The predicted and measured
+fMRI responses are concatenated across recordings, leaving out the first six
+fMRI samples of each recording, which are not scored. Pearson's correlation
+coefficient (r) is then calculated separately for each of the 1,134 brain
+parcels.
 
 Parameters
 ----------
@@ -14,26 +17,22 @@ modality : str
 tr : float
 	fMRI repetition time.
 hrf_delay : int
-	fMRI detects the BOLD (Blood Oxygen Level Dependent) response, a signal
-	that reflects changes in blood oxygenation levels in response to activity
-	in the brain. Blood flow increases to a given brain region in response to
-	its activity. This vascular response, which follows the hemodynamic
-	response function (HRF), takes time. Typically, the HRF peaks around 5–6
-	seconds after a neural event: this delay reflects the time needed for blood
-	oxygenation changes to propagate and for the fMRI signal to capture them.
-	Therefore, this parameter introduces a delay between stimulus chunks and
-	fMRI samples for a better correspondence between input stimuli and the
-	brain response. For example, with a hrf_delay of 3, if the fMRI sample of
-	interest is 20, the corresponding stimulus sample will be 17.
+	Number of TRs by which the most recent stimulus features precede the fMRI
+	sample they predict. It accounts for the delay in the
+	blood-oxygen-level-dependent (BOLD) response: the hemodynamic response
+	function (HRF) typically peaks around 5 to 6 seconds after neural
+	activity. For example, with an hrf_delay of 3, fMRI sample 20 is predicted
+	from stimulus features up to sample 17, three TRs (4.47 s) earlier.
+	Use the value used for training.
 stimulus_window : int
-	Integer indicating how many stimulus feature samples are used to model each
-	fMRI sample, starting from the stimulus sample corresponding to the fMRI
-	sample of interest, minus the hrf_delay, and going back in time. For
-	example, with a 'stimulus_window' of 4 and a 'hrf_delay' of 3, if the fMRI
-	sample of interest is 20, it will be modeled with stimulus samples [14, 15,
-	16, 17]. This applies to all modalities. Also note that a larger stimulus
-	window will increase compute time, since it increases the amount of
-	stimulus features used to train and test the fMRI encoding models.
+	Number of consecutive TRs of stimulus features used to predict each fMRI
+	sample, the most recent of which precedes it by hrf_delay TRs. For
+	example, with a stimulus_window of 4 and an hrf_delay of 3, fMRI sample 20
+	is predicted from stimulus samples 14, 15, 16, and 17. This applies to all
+	modalities. The first (hrf_delay + stimulus_window - 1) fMRI samples of
+	each video, six with the default values, are not scored. A larger stimulus
+	window increases compute time, since it increases the number of stimulus
+	features. Use the value used for training.
 project_dir : str
 	Directory of the Algonauts 2027 folder.
 
@@ -82,7 +81,7 @@ for sub in tqdm(args.subjects):
 
 
 # =============================================================================
-# Load the fMRI sample number for Super Mario All-Stars
+# Load the number of fMRI samples of each Super Mario All-Stars recording
 # =============================================================================
 	fmri_samples = load_fmri_samples(args, sub)
 
@@ -110,14 +109,14 @@ for sub in tqdm(args.subjects):
 
 
 # =============================================================================
-# Compute the encoding accuracy
+# Compute the prediction accuracy
 # =============================================================================
 	encoding_accuracy[sub] = {}
 
-	# Append the fMRI responses for all Super Mario All-Stars recordings, while
-	# removing the first (hrf_delay + stimulus_window - 1) samples of each
-	# recording, whose stimulus window would start before the recording, and
-	# the samples beyond the end of the fMRI run
+	# Concatenate the measured and predicted fMRI responses across all Super
+	# Mario All-Stars recordings, leaving out the first (hrf_delay +
+	# stimulus_window - 1) samples of each recording, which are not scored,
+	# and any samples after the end of its fMRI run
 	excluded_samples_start = args.hrf_delay + args.stimulus_window - 1
 	y_test_array = []
 	y_test_pred_array = []
@@ -128,7 +127,8 @@ for sub in tqdm(args.subjects):
 	y_test_array = np.concatenate(y_test_array, 0)
 	y_test_pred_array = np.concatenate(y_test_pred_array, 0)
 
-	# Correlate the recorded and and predicted fMRI responses at each parcel
+	# Pearson's r between the measured and predicted fMRI responses, for each
+	# of the 1,134 brain parcels
 	correlation = np.zeros((y_test_array.shape[1]), dtype=np.float32)
 	for p in range(len(correlation)):
 		correlation[p] = pearsonr(y_test_array[:,p], y_test_pred_array[:,p])[0]
@@ -149,7 +149,7 @@ np.save(os.path.join(save_dir, file_name), fmri_test_pred)
 
 
 # =============================================================================
-# Save the encoding accuracy
+# Save the prediction accuracy
 # =============================================================================
 save_dir = os.path.join(args.project_dir, 'results', 'encoding_accuracy')
 

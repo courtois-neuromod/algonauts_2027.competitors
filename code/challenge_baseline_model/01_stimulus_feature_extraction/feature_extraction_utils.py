@@ -27,7 +27,7 @@ def define_frames_transform(args, device):
 	args : Namespace
 		Input arguments.
 	device : str
-		Whether to compute on 'cpu' or 'gpu'.
+		Whether to compute on 'cpu' or 'cuda'.
 
 	Returns
 	-------
@@ -42,7 +42,7 @@ def define_frames_transform(args, device):
 	crop_size = 256
 	num_frames = 8
 
-	# Note that this transform is specific to the slow_R50 model. The frames
+	# Note that this transform is specific to the Slow R50 model. The frames
 	# are moved to the device before resizing, so that they are resized on the
 	# same device as the DNN.
 	transform = Compose(
@@ -69,7 +69,7 @@ def get_vision_model(args, device):
 	args : Namespace
 		Input arguments.
 	device : str
-		Whether to compute on 'cpu' or 'gpu'.
+		Whether to compute on 'cpu' or 'cuda'.
 
 	Returns
 	-------
@@ -205,9 +205,10 @@ def list_recordings(args):
 	recordings_list = []
 	for events_file in events_files:
 		events = pd.read_csv(events_file, sep='\t')
-		# Each 'Repetition' row corresponds to one gameplay recording, with its
-		# onset and duration within the fMRI run. Repetitions without a
-		# recording ('Missing File') are skipped.
+		# The Repetition row of each gameplay video gives its start time
+		# within the run (onset), its length (duration), and the path to its
+		# .mp4 file (stim_file). Repetitions without a video ('Missing File')
+		# are skipped.
 		repetitions = events[events['trial_type'] == 'Repetition']
 		for rep in repetitions.itertuples():
 			if str(rep.stim_file) == 'Missing File':
@@ -242,7 +243,7 @@ def extract_visual_features(args, recording, feature_extractor, model_layer,
 	transform : object
 		Video frames transform.
 	device : str
-		Whether to compute on 'cpu' or 'gpu'.
+		Whether to compute on 'cpu' or 'cuda'.
 
 	Returns
 	-------
@@ -264,10 +265,10 @@ def extract_visual_features(args, recording, feature_extractor, model_layer,
 	frames = np.array(frames)
 	frame_times = np.array(frame_times)
 
-	### Divide the recording in chunks of length TR ###
-	# The chunks follow the TR grid of the fMRI run: only the TRs that lie
-	# completely within the recording are kept, from ceil(onset / TR) up to
-	# floor((onset + duration) / TR), end excluded.
+	### Divide the recording into chunks of length TR ###
+	# The TRs follow the fMRI run, which is one continuous timeline. Only the
+	# TRs that lie completely within the video are kept: in run TR indices,
+	# from ceil(onset / TR) up to floor((onset + duration) / TR), end excluded.
 	onset = recording['onset']
 	duration = recording['duration']
 	first_tr = int(np.ceil(onset / args.tr))
@@ -284,7 +285,7 @@ def extract_visual_features(args, recording, feature_extractor, model_layer,
 		chunk_frames = frames[(frame_times >= start) & (frame_times < end)]
 
 		### Format the frames ###
-		# Pytorch video models usually require shape:
+		# PyTorch video models usually require shape:
 		# [batch_size, channel, number_of_frame, height, width]
 		frames_array = np.transpose(chunk_frames, [3, 0, 1, 2])
 
@@ -336,10 +337,10 @@ def extract_audio_features(args, recording):
 		y = y.mean(axis=1)
 	y = librosa.resample(y, orig_sr=44100, target_sr=args.sr)
 
-	### Divide the recording in chunks of length TR ###
-	# The chunks follow the TR grid of the fMRI run: only the TRs that lie
-	# completely within the recording are kept, from ceil(onset / TR) up to
-	# floor((onset + duration) / TR), end excluded.
+	### Divide the recording into chunks of length TR ###
+	# The TRs follow the fMRI run, which is one continuous timeline. Only the
+	# TRs that lie completely within the video are kept: in run TR indices,
+	# from ceil(onset / TR) up to floor((onset + duration) / TR), end excluded.
 	onset = recording['onset']
 	duration = recording['duration']
 	first_tr = int(np.ceil(onset / args.tr))
@@ -367,15 +368,14 @@ def extract_audio_features(args, recording):
 
 
 def compute_event_activity(args, recording, event_types):
-	"""Convert the annotated events of the selected gameplay recording into
-	one activity value per TR and event label.
+	"""Compute, for each TR and label, the fraction of the TR for which the
+	game event was active or the controller action was held.
 
-	Sustained events (lasting at least 0.001 seconds) are marked on a timeline
-	of the recording sampled at 'sampling_rate' Hz, and each TR receives the
-	fraction of its timeline positions during which the event was active.
-	Brief events (lasting less than 0.001 seconds, e.g. button presses)
-	receive 1 in the TR containing their onset. Where both apply, the maximum
-	is retained.
+	Events with a duration are marked on a timeline of the video sampled at
+	'sampling_rate' Hz, and each TR receives the fraction of its timeline
+	positions during which the event was active. Instantaneous events (lasting
+	less than 0.001 seconds, e.g., ItemCollected/Coin) receive 1 in the TR that
+	contains their onset. Where both apply, the larger value is kept.
 
 	Parameters
 	----------
@@ -394,8 +394,8 @@ def compute_event_activity(args, recording, event_types):
 	"""
 
 	### Select the events of this recording ###
-	# The events table covers the whole fMRI run: keep the events whose onset
-	# lies within the recording.
+	# The events table covers the whole fMRI run: keep the events that start
+	# within this video.
 	onset = recording['onset']
 	duration = recording['duration']
 	events = pd.read_csv(recording['events_file'], sep='\t')
@@ -403,7 +403,7 @@ def compute_event_activity(args, recording, event_types):
 		(events['onset'] < onset + duration) &
 		(events['trial_type'].isin(event_types))]
 
-	### Divide the recording in chunks of length TR ###
+	### Divide the recording into chunks of length TR ###
 	first_tr = int(np.ceil(onset / args.tr))
 	last_tr = int(np.floor((onset + duration) / args.tr))
 	n_trs = last_tr - first_tr
@@ -415,13 +415,13 @@ def compute_event_activity(args, recording, event_types):
 	occurrences = np.zeros((n_trs, len(event_types)), dtype=np.float32)
 	for event in events.itertuples():
 		col = columns[event.trial_type]
-		# Brief events count fully in the fMRI run TR containing their onset
+		# Instantaneous events count as 1 in the TR that contains their onset
 		if event.duration < 0.001:
 			row = int(np.floor(event.onset / args.tr)) - first_tr
 			if 0 <= row < n_trs:
 				occurrences[row, col] = 1.0
-		# Sustained events mark the recording timeline (overlapping events of
-		# the same label are not counted twice)
+		# Events with a duration are marked on the video timeline (overlapping
+		# events of the same label are not counted twice)
 		else:
 			start = int((event.onset - onset) * args.sampling_rate)
 			end = min(int((event.onset - onset + event.duration) *
@@ -470,12 +470,12 @@ def extract_controller_action_features(args, recording, action_types):
 
 
 def extract_game_event_features(args, recording, event_types, phi):
-	"""Extract the semantic game event features of the selected
-	gameplay recording, from the annotated events of its fMRI run.
+	"""Extract the game event features of the selected gameplay
+	recording, from the events table of its fMRI run.
 
-	For each TR, the embedding of each game event is weighted by its activity
-	and the weighted embeddings are summed. The summed activity of all events
-	is appended as one additional feature column.
+	Within each TR, the event embeddings are summed, weighted by the fraction
+	of the TR each event was active for, and the sum of these weights is
+	appended as the 385th feature.
 
 	Parameters
 	----------

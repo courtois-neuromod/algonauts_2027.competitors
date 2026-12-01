@@ -1,9 +1,12 @@
-"""Plot the encoding models encoding accuracy for Super Mario All-Stars.
+"""Plot the prediction accuracy of the encoding models for Super Mario
+All-Stars on glass brains: Pearson's r for each brain parcel, averaged across
+subjects, and for each subject. Each title gives the mean across parcels (and
+subjects).
 
 Parameters
 ----------
 modalities : list
-	List of modalities used for the encoding models training.
+	List of modalities used to train the encoding models.
 project_dir : str
 	Directory of the Algonauts 2027 folder.
 
@@ -40,7 +43,7 @@ for mod in tqdm(args.modalities):
 
 
 # =============================================================================
-# Load the encoding accuracy results
+# Load the prediction accuracy results
 # =============================================================================
 	data_dir = os.path.join(args.project_dir, 'results',
 		'encoding_accuracy', 'encoding_accuracy_mariostars_modality-'+
@@ -49,9 +52,10 @@ for mod in tqdm(args.modalities):
 
 
 # =============================================================================
-# Plot the subject-average encoding accuracy
+# Plot the subject-average prediction accuracy
 # =============================================================================
-	# Append the results across subjects, and average
+	# Average across subjects. The mean over parcels, then over subjects, is
+	# the prediction accuracy score (one test game)
 	avg_encoding_accuracy = []
 	mean_acc = []
 	for val in encoding_accuracy.values():
@@ -60,8 +64,8 @@ for mod in tqdm(args.modalities):
 	avg_encoding_accuracy = np.mean(avg_encoding_accuracy, 0)
 	mean_acc = np.round(np.mean(mean_acc), 4)
 
-	# Load the brain volume atlas (template space atlas, shared by all
-	# subjects)
+	# Load the CNeuroMod 2026 atlas in MNI152NLin2009cAsym space (template,
+	# shared by all subjects)
 	atlas_file = 'tpl-MNI152NLin2009cAsym_atlas-cneuromod2026_' + \
 		'desc-1134Parcels_dseg.nii.gz'
 	atlas_path = os.path.join(args.project_dir, 'data',
@@ -72,10 +76,10 @@ for mod in tqdm(args.modalities):
 	atlas_masker.fit()
 	nii_file = atlas_masker.inverse_transform(avg_encoding_accuracy)
 
-	# Plot the encoding accuracy
+	# Plot the prediction accuracy
 	out_file_name = 'encoding_accuracy_mariostars_sub-avg_modality-' + mod
-	title = 'Encoding accuracy Mario All-Stars, sub-avg, modality-' + mod + \
-		', mean accuracy: ' + str(mean_acc)
+	title = 'Prediction accuracy Super Mario All-Stars, sub-avg, modality-' + \
+		mod + ', mean accuracy: ' + str(mean_acc)
 	display = plotting.plot_glass_brain(
 		stat_map_img=nii_file,
 		display_mode="lyrz",
@@ -98,11 +102,11 @@ for mod in tqdm(args.modalities):
 
 
 # =============================================================================
-# Plot the single-subjects encoding accuracy
+# Plot the single-subject prediction accuracy
 # =============================================================================
 	for key, val in encoding_accuracy.items():
 
-		# Load the brain volume atlas
+		# Load the subject's grey-matter-masked atlas
 		atlas_file = key + \
 			'_space-MNI152NLin2009cAsym_atlas-cneuromod2026_' + \
 			'desc-1134Parcels_dseg.nii.gz'
@@ -114,11 +118,11 @@ for mod in tqdm(args.modalities):
 		atlas_masker.fit()
 		nii_file = atlas_masker.inverse_transform(val)
 
-		# Plot the encoding accuracy
+		# Plot the prediction accuracy
 		mean_acc = np.round(np.mean(val), 4)
 		out_file_name = 'encoding_accuracy_mariostars_' + key + \
 			'_modality-' + mod
-		title = 'Encoding accuracy Mario All-Stars, ' + key + \
+		title = 'Prediction accuracy Super Mario All-Stars, ' + key + \
 			', modality-' + mod + ', mean accuracy: ' + str(mean_acc)
 		display = plotting.plot_glass_brain(
 			stat_map_img=nii_file,

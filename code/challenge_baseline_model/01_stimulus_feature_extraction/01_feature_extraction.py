@@ -1,31 +1,31 @@
-"""Extract the visual and audio features (from the .mp4 gameplay recordings),
-or the controller action and semantic game event features (from the .tsv
-annotated events), of one subject playing one video game.
+"""Extract the stimulus features of one subject and one game: video and audio
+features from the gameplay videos (.mp4 files), or controller action and game
+event features from the events tables (.tsv files).
 
-The visual features are extracted using a 3D ResNet (Slow R50) pre-trained on
-action recognition on the Kinetics400 dataset.
+Video: activations from the final pooling layer of the pretrained Slow R50
+video network, a 3D ResNet trained for action recognition on Kinetics-400.
 https://pytorch.org/hub/facebookresearch_pytorchvideo_resnet/
 
-The audio features consist of the Mel-frequency cepstral coefficients (MFCCs)
-from the audio signal with librosa.
+Audio: Mel-frequency cepstral coefficients (MFCCs), computed with librosa and
+averaged within each TR.
 https://librosa.org/doc/main/generated/librosa.feature.mfcc.html
 
-The controller action features consist of the fraction of each TR during
-which each controller action was active (brief button presses count as 1).
+Controller actions: the fraction of each TR for which each controller action
+is held, using 8 action labels. A press without duration counts as 1.
 
-The semantic game event features are computed in the same way as the
-controller action features, after which each game event is represented by the
-embedding of its text description (all-MiniLM-L6-v2 sentence encoder), weighted
-by its activity.
+Game events: the activity of each game event is computed in the same way as
+for the controller actions. A 384-dimensional embedding represents each event
+description (all-MiniLM-L6-v2 sentence encoder). Within each TR, the
+embeddings are summed, weighted by the fraction of the TR each event was
+active for (1 for an instantaneous event such as ItemCollected/Coin), and the
+sum of these weights is appended as the 385th feature.
 https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
 
-The fMRI volumes were acquired with a repetition time (TR) of 1.49 seconds
-(i.e., one volume was acquired every 1.49 seconds). To facilitate pairing
-between stimulus features and fMRI data, this code extracts stimulus features
-independently for chunks of 1.49 seconds of multimodal gameplay stimuli. Since
-a gameplay recording can start at any time within its fMRI run, the chunks
-follow the TR grid of the fMRI run, and only TRs lying completely within the
-recording are retained.
+The features are extracted at each fMRI sampling interval (repetition time,
+TR = 1.49 s), i.e., for each fMRI volume. Each fMRI run is a continuous
+recording that can contain several gameplay videos, and a video can start at
+any time within its run. The TRs therefore follow the fMRI run, and only the
+TRs that lie completely within a video are kept.
 
 Parameters
 ----------
@@ -35,10 +35,10 @@ subject : str
 	'sub-03', 'sub-05', 'sub-06'].
 game : str
 	Video game for which the stimulus features are extracted ('mario',
-	'mario3', 'shinobi' or 'mariostars').
+	'mario3', 'shinobi', or 'mariostars').
 modality : str
-	Whether to extract 'video', 'audio', 'controller_actions' or 'game_events'
-	features.
+	Whether to extract 'video', 'audio', 'controller_actions', or
+	'game_events' features.
 tr : float
 	fMRI repetition time.
 sr : int
@@ -104,8 +104,6 @@ device = 'cuda' if torch.cuda.is_available() else 'cpu'
 # =============================================================================
 # Output directory
 # =============================================================================
-# The features are saved in the layout of the Dev Kit tutorial data:
-# stimulus_features/raw/<subject>/<game>/<modality>/features.npy
 save_dir = os.path.join(args.project_dir, 'results', 'stimulus_features',
 	'raw', args.subject, args.game, args.modality)
 

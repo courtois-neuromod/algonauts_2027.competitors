@@ -1,23 +1,22 @@
-"""Train encoding models of fMRI responses to video game play. The models
-consist of a ridge regression that linearly maps the prepared multimodal
-features (video, audio, controller actions, game events) onto the fMRI
-responses.
+"""Train the challenge baseline encoding model of one subject. The encoding
+model uses ridge regression, a linear model, to predict the fMRI response of
+each brain parcel from the prepared gameplay features (video, audio,
+controller actions, and game events).
 
-The models are trained using stimulus features and fMRI responses for all
-gameplay recordings of the three model training games: Super Mario Bros.,
-Super Mario Bros. 3 and Shinobi III (not all subjects played Shinobi III).
+The encoding model is trained on all gameplay recordings of the three model
+training games: Super Mario Bros., Super Mario Bros. 3, and Shinobi III (only
+sub-01, sub-02, and sub-06 have recordings for Shinobi III).
 
-The fMRI volumes were acquired with a repetition time (TR) of 1.49 seconds
-(i.e., one volume was acquired every 1.49 seconds). To allow for pairing
-between stimulus features and fMRI data, in the feature extraction step we also
-divided the stimulus features into chunks of 1.49 seconds, following the TR
-grid of each fMRI run.
+The fMRI responses have one sample per fMRI sampling interval (repetition
+time, TR = 1.49 s), i.e., one per fMRI volume. The feature extraction step
+computed the features for the same intervals, following the TR grid of each
+fMRI run.
 
 Parameters
 ----------
 subject : str
-	String indicating the subject for which the encoding model is trained and
-	tested. The five challenge subjects are ['sub-01', 'sub-02', 'sub-03',
+	Subject for which the encoding model is trained. The five challenge
+	subjects are ['sub-01', 'sub-02', 'sub-03',
 	'sub-05', 'sub-06'].
 modality : str
 	String indicating the stimulus feature modality used to train and test the
@@ -26,29 +25,22 @@ modality : str
 tr : float
 	fMRI repetition time.
 hrf_delay : int
-	fMRI detects the BOLD (Blood Oxygen Level Dependent) response, a signal
-	that reflects changes in blood oxygenation levels in response to activity
-	in the brain. Blood flow increases to a given brain region in response to
-	its activity. This vascular response, which follows the hemodynamic
-	response function (HRF), takes time. Typically, the HRF peaks around 5–6
-	seconds after a neural event: this delay reflects the time needed for blood
-	oxygenation changes to propagate and for the fMRI signal to capture them.
-	Therefore, this parameter introduces a delay between stimulus chunks and
-	fMRI samples for a better correspondence between input stimuli and the
-	brain response. For example, with a hrf_delay of 3, if the fMRI sample of
-	interest is 20, the corresponding stimulus sample will be 17.
+	Number of TRs by which the most recent stimulus features precede the fMRI
+	sample they predict. It accounts for the delay in the
+	blood-oxygen-level-dependent (BOLD) response: the hemodynamic response
+	function (HRF) typically peaks around 5 to 6 seconds after neural
+	activity. For example, with an hrf_delay of 3, fMRI sample 20 is predicted
+	from stimulus features up to sample 17, three TRs (4.47 s) earlier.
 stimulus_window : int
-	Integer indicating how many stimulus feature samples are used to model each
-	fMRI sample, starting from the stimulus sample corresponding to the fMRI
-	sample of interest, minus the hrf_delay, and going back in time. For
-	example, with a 'stimulus_window' of 4 and a 'hrf_delay' of 3, if the fMRI
-	sample of interest is 20, it will be modeled with stimulus samples [14, 15,
-	16, 17]. This applies to all modalities. Since the stimulus windows never
-	extend beyond a gameplay recording, the first (hrf_delay + stimulus_window
-	- 1) fMRI samples of each recording are excluded from model training. Also
-	note that a larger stimulus window will increase compute time, since it
-	increases the amount of stimulus features used to train and test the fMRI
-	encoding models.
+	Number of consecutive TRs of stimulus features used to predict each fMRI
+	sample, the most recent of which precedes it by hrf_delay TRs. For
+	example, with a stimulus_window of 4 and an hrf_delay of 3, fMRI sample 20
+	is predicted from stimulus samples 14, 15, 16, and 17. This applies to all
+	modalities. A stimulus window never extends beyond its gameplay video, so
+	the first (hrf_delay + stimulus_window - 1) fMRI samples of each video, six
+	with the default values, are not used for training. A larger stimulus
+	window increases compute time, since it increases the number of stimulus
+	features used to train the encoding model.
 project_dir : str
 	Directory of the Algonauts 2027 folder.
 
@@ -79,14 +71,14 @@ for key, val in vars(args).items():
 
 
 # =============================================================================
-# Load the fMRI responses for Mario, Mario 3 and Shinobi
+# Load the fMRI responses for the model training games
 # => regression training targets (y)
 # =============================================================================
 y_train, recording_names, recording_samples = load_fmri(args)
 
 
 # =============================================================================
-# Load the stimulus features for Mario, Mario 3 and Shinobi
+# Load the stimulus features for the model training games
 # => regression training predictors (X)
 # =============================================================================
 X_train = load_stimulus_features(args, recording_names, recording_samples)
@@ -107,8 +99,6 @@ if args.modality != 'all':
 feature_dimensions = {'audio': 10, 'controller_actions': 8,
 	'game_events': 385, 'video': 100}
 
-# Saved in the format of the Dev Kit tutorial data: float32 weights, and the
-# selected ridge penalty (shared by all parcels) repeated for every parcel
 trained_model = {
 	'coef_': model.coef_.astype(np.float32),
 	'intercept_': np.asarray(model.intercept_, dtype=np.float32),

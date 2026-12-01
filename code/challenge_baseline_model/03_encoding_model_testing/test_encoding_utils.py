@@ -45,19 +45,21 @@ def load_trained_model(args, subject):
 
 
 def load_fmri_samples(args, subject):
-	"""Load the fMRI sample number for the Super Mario All-Stars recordings.
+	"""Load the number of fMRI samples to predict for each Super Mario
+	All-Stars recording.
 
-	The recordings and their fMRI sample numbers are read from the submission
+	The number of time points for each recording is read from the submission
 	template (mariostars/fmri/submission_template.tsv), the same file that
-	challenge participants use to format their submissions. The fMRI samples
-	of a recording are the TRs of its fMRI run lying completely within the
-	recording, from ceil(onset / TR) up to floor((onset + duration) / TR), end
+	challenge participants use to format their submissions. These time points
+	are the TRs that lie completely within the gameplay video: in run TR
+	indices, from ceil(onset / TR) up to floor((onset + duration) / TR), end
 	excluded.
 
-	To locate the recorded fMRI responses of each recording within its fMRI
-	run, the fMRI run and first fMRI sample of each recording are taken from
-	its 'Repetition' row in the events table. The sample number implied by the
-	events table is checked against the submission template.
+	The Repetition row of each video in the events table gives its onset and
+	duration within the fMRI run. From these, the function finds the fMRI run
+	and the first fMRI sample of each recording, so that the measured fMRI
+	responses can be located, and checks that the number of samples matches
+	the submission template.
 
 	Parameters
 	----------
@@ -69,9 +71,8 @@ def load_fmri_samples(args, subject):
 	Returns
 	-------
 	fmri_samples : dict
-		Dictionary with the amount of fMRI samples for each Super Mario
-		All-Stars recording, and the fMRI run and first fMRI sample (within the
-		run) of each recording.
+		For each Super Mario All-Stars recording: the number of fMRI samples,
+		the fMRI run, and the first fMRI sample within the run.
 
 	"""
 
@@ -88,7 +89,7 @@ def load_fmri_samples(args, subject):
 		'ses-*', 'game_events', '*_desc-annotated_events.tsv')))
 	location = {}
 	for events_file in events_files:
-		# fMRI run name, e.g. 'ses-001_run-01'
+		# fMRI run name, e.g., 'ses-001_run-01'
 		run_name = '_'.join(re.search(r'(ses-\d+)_task-\w+?_(run-\d+)',
 			events_file).groups())
 		events = pd.read_csv(events_file, sep='\t')
@@ -133,8 +134,8 @@ def load_stimulus_features(args, subject, fmri_samples):
 	subject : str
 		Used subject.
 	fmri_samples : dict
-		Dictionary with the amount of fMRI samples for each Super Mario
-		All-Stars recording.
+		Number of fMRI samples, fMRI run, and first fMRI sample of each Super
+		Mario All-Stars recording.
 
 	Returns
 	-------
@@ -167,12 +168,10 @@ def load_stimulus_features(args, subject, fmri_samples):
 
 		### Loop over fMRI samples ###
 		for s in range(val['samples']):
-			# Model each fMRI sample using the N stimulus feature samples up to
-			# the fMRI sample of interest minus the hrf_delay (where N is
-			# defined by the 'stimulus_window' variable). In case there are
-			# not N stimulus feature samples up to the fMRI sample of interest
-			# minus the hrf_delay, model the fMRI sample using the first N
-			# stimulus feature samples (these fMRI samples are not scored)
+			# Predict each fMRI sample from stimulus_window TRs of features,
+			# the most recent of which precedes it by hrf_delay TRs. The first
+			# samples of each video have no complete stimulus window: they are
+			# predicted from the first stimulus_window TRs and are not scored
 			if s < (args.stimulus_window + args.hrf_delay):
 				idx_start = 0
 				idx_end = idx_start + args.stimulus_window
@@ -201,8 +200,8 @@ def load_fmri(args, subject, fmri_samples):
 	subject : str
 		Used subject.
 	fmri_samples : dict
-		Dictionary with the amount of fMRI samples for each Super Mario
-		All-Stars recording.
+		Number of fMRI samples, fMRI run, and first fMRI sample of each Super
+		Mario All-Stars recording.
 
 	Returns
 	-------
@@ -220,8 +219,8 @@ def load_fmri(args, subject, fmri_samples):
 	fmri_all = h5py.File(fmri_dir, 'r')
 
 	### Extract the fMRI responses of each recording ###
-	# Recordings extending beyond the end of the fMRI run are truncated to the
-	# available fMRI samples
+	# If a video extends beyond the end of its fMRI run, only the recorded
+	# samples are kept
 	fmri = {}
 	for key, val in fmri_samples.items():
 		if val['run'] in fmri_all:

@@ -12,16 +12,18 @@ from sklearn.model_selection import KFold
 
 def load_fmri(args):
 	"""Load and format the fMRI responses for the gameplay recordings of the
-	model training games (Super Mario Bros., Super Mario Bros. 3, Shinobi III),
-	used for training the encoding models.
+	model training games (Super Mario Bros., Super Mario Bros. 3, and
+	Shinobi III), used for training the encoding models.
 
-	Each fMRI run can contain several gameplay recordings. The fMRI samples of
-	a recording are the TRs of its fMRI run lying completely within the
-	recording, from ceil(onset / TR) up to floor((onset + duration) / TR), end
-	excluded. Of these samples, the first (hrf_delay + stimulus_window - 1)
-	are excluded, since the stimulus window of these samples would start
-	before the recording. Recordings extending beyond the end of the fMRI run
-	are truncated to the available fMRI samples.
+	Each fMRI run is a continuous recording that can contain several gameplay
+	videos. The Repetition row of each video in the events table gives its
+	onset and duration within the run. The fMRI samples of a video are the TRs
+	that lie completely within it: in run TR indices, from ceil(onset / TR) up
+	to floor((onset + duration) / TR), end excluded. The first (hrf_delay +
+	stimulus_window - 1) samples, six with the default values, are left out,
+	because their stimulus window would start before the video. If a video
+	extends beyond the end of its fMRI run, only the recorded samples are
+	used.
 
 	Parameters
 	----------
@@ -31,11 +33,12 @@ def load_fmri(args):
 	Returns
 	-------
 	fmri : float
-		fMRI responses for the gameplay recordings of the training games.
+		fMRI responses for the gameplay recordings of the model training
+		games.
 	recording_names : list
-		List with the recording names.
+		Recording IDs (the video file names without .mp4).
 	recording_samples : list
-		List with the amount of retained fMRI samples per recording.
+		Number of fMRI samples kept for each recording.
 
 	"""
 
@@ -56,7 +59,7 @@ def load_fmri(args):
 		fmri_file = os.path.join(data_dir, game, 'fmri', args.subject+
 			'_task-'+game+'_space-MNI152NLin2009cAsym_atlas-cneuromod2026_'+
 			'desc-1134Parcels_timeseries.h5')
-		# Not all subjects played all games
+		# Only sub-01, sub-02, and sub-06 have recordings for Shinobi III
 		if os.path.isfile(fmri_file) == False:
 			continue
 		fmri_game = h5py.File(fmri_file, 'r')
@@ -66,7 +69,7 @@ def load_fmri(args):
 			'gamelogs', args.subject, 'ses-*', 'game_events',
 			'*_desc-annotated_events.tsv')))
 		for events_file in events_files:
-			# fMRI run name, e.g. 'ses-001_run-01'
+			# fMRI run name, e.g., 'ses-001_run-01'
 			run_name = re.search(r'(ses-\d+)_task-\w+?_(run-\d+)',
 				events_file).groups()
 			fmri_run = fmri_game['_'.join(run_name)]
@@ -103,35 +106,33 @@ def load_stimulus_features(args, recording_names, recording_samples):
 	training games, and align them to the fMRI responses for training encoding
 	models.
 
-	The goal is to bring the fMRI responses to a (Train Samples x Parcels)
-	format, and the stimulus features to a (Train Samples x Features) format,
-	with the Train samples dimension matching between both arrays. You will use
-	these formatted data later to train encoding models.
+	The fMRI responses have the shape (Samples x Parcels). The stimulus
+	features are brought to the shape (Samples x Features), with one row per
+	fMRI sample in both arrays, and are then used to train the encoding model.
 
-	First, the stimulus features of the different modalities are concatenated
-	together within each TR, in alphabetical order (audio, controller actions,
-	game events, video), to model fMRI responses using a multi-modal stimulus
-	feature space. Next, the stimulus feature samples are aligned with the fMRI
-	response samples (using the 'hrf_delay' variable). Since fMRI responses are
-	influenced by stimulation up to several seconds in the past, the N stimulus
-	feature samples up to the fMRI sample of interest minus the 'hrf_delay' are
-	appended (from oldest to newest) and used to model this fMRI sample, where
-	N is defined by the 'stimulus_window' variable. This applies to all
-	modalities. The stimulus windows never extend beyond the recording.
+	Within each TR, the features of the selected modalities are concatenated in
+	alphabetical order (audio, controller actions, game events, and video).
+	Since fMRI responses reflect stimulation up to several seconds in the past
+	(the delay of the blood-oxygen-level-dependent (BOLD) response), each fMRI
+	sample is predicted from the features of stimulus_window consecutive TRs,
+	the most recent of which precedes the fMRI sample by hrf_delay TRs. These
+	features are concatenated from oldest to newest. The stimulus windows never
+	extend beyond the video.
 
 	Parameters
 	----------
 	args : Namespace
 		Input arguments.
 	recording_names : list
-		List with the recording names.
+		Recording IDs (the video file names without .mp4).
 	recording_samples : list
-		List with the amount of retained fMRI samples per recording.
+		Number of fMRI samples kept for each recording.
 
 	Returns
 	-------
 	stim_features : float
-		Stimulus features for the gameplay recordings of the training games.
+		Stimulus features for the gameplay recordings of the model training
+		games.
 
 	"""
 
@@ -165,9 +166,8 @@ def load_stimulus_features(args, recording_names, recording_samples):
 		for s in range(recording_samples[r]):
 			# fMRI sample of interest within the recording
 			sample = s + excluded_samples_start
-			# Model each fMRI sample using the N stimulus feature samples up to
-			# the fMRI sample of interest minus the hrf_delay (where N is
-			# defined by the 'stimulus_window' variable)
+			# Predict each fMRI sample from stimulus_window TRs of features,
+			# the most recent of which precedes it by hrf_delay TRs
 			idx_end = sample - args.hrf_delay + 1
 			idx_start = idx_end - args.stimulus_window
 			f = f_all[idx_start:idx_end]
@@ -181,10 +181,9 @@ def load_stimulus_features(args, recording_names, recording_samples):
 
 
 def train_encoding(X_train, y_train):
-	"""Train encoding models of fMRI responses to gameplay. The models consist
-	of a ridge regression (with built-in cross-validation), that linearly maps
-	the multimodal stimulus features (video, audio, controller actions, game
-	events) onto the fMRI responses.
+	"""Train the encoding model: a linear ridge regression (with built-in
+	cross-validation) that predicts the fMRI response of each brain parcel from
+	the stimulus features (video, audio, controller actions, and game events).
 
 	The ridge penalty (alpha) is selected using five-fold cross-validation on
 	contiguous, unshuffled folds of the training samples. The alpha with the
@@ -196,11 +195,11 @@ def train_encoding(X_train, y_train):
 	Parameters
 	----------
 	X_train : float
-		Stimulus features for the gameplay recordings of the training games,
-		used as regression predictors.
+		Stimulus features for the gameplay recordings of the model training
+		games, used as regression predictors.
 	y_train : float
-		fMRI responses for the gameplay recordings of the training games, used
-		as regression targets.
+		fMRI responses for the gameplay recordings of the model training
+		games, used as regression targets.
 
 	Returns
 	-------
