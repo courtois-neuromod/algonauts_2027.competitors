@@ -39,14 +39,6 @@ def load_fmri(args):
 
 	"""
 
-	### fMRI runs excluded from model training after quality control ###
-	excluded_runs = {
-		'sub-01': ['ses-014_task-mario3_run-03'],
-		'sub-05': ['ses-022_task-mario_run-01'],
-		'sub-06': ['ses-008_task-mario_run-01',
-			'ses-011_task-shinobi_run-01'],
-		}
-
 	### Excluded first samples of each recording ###
 	excluded_samples_start = args.hrf_delay + args.stimulus_window - 1
 
@@ -74,10 +66,6 @@ def load_fmri(args):
 			'gamelogs', args.subject, 'ses-*', 'game_events',
 			'*_desc-annotated_events.tsv')))
 		for events_file in events_files:
-			# Skip the runs excluded after quality control
-			if any(run in events_file for run in
-				excluded_runs.get(args.subject, [])):
-				continue
 			# fMRI run name, e.g. 'ses-001_run-01'
 			run_name = re.search(r'(ses-\d+)_task-\w+?_(run-\d+)',
 				events_file).groups()

@@ -57,14 +57,6 @@ seed = 42
 np.random.seed(seed)
 random.seed(seed)
 
-# fMRI runs excluded from model training after quality control
-excluded_runs = {
-	'sub-01': ['ses-014_task-mario3_run-03'],
-	'sub-05': ['ses-022_task-mario_run-01'],
-	'sub-06': ['ses-008_task-mario_run-01', 'ses-011_task-shinobi_run-01'],
-	}
-
-
 # =============================================================================
 # Output directory
 # =============================================================================
@@ -99,10 +91,6 @@ if args.train == 1:
 	for stim_dir in tqdm(stimuli_list):
 		data = np.load(stim_dir, allow_pickle=True).item()
 		for recording in sorted(data.keys()):
-			# Skip the recordings of runs excluded after quality control
-			if any(run in recording for run in
-				excluded_runs.get(args.subject, [])):
-				continue
 			features.append(data[recording])
 			chunks_per_recording.append(len(data[recording]))
 			recordings.append(recording)
