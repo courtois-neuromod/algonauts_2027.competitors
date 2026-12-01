@@ -66,7 +66,7 @@ You can run this tutorial either on Colab, or in a Jupyter Notebook.
 
 ## The Algonauts 2027 dataset
 
-Subjects from the Courtois Project on Neuronal Modelling [(CNeuroMod)](https://docs.cneuromod.ca/) played four retro video games while undergoing fMRI: the 1993 arcade/console game [Shinobi III: Return of the Ninja Master (Sega Genesis](shinobi/), [Super Mario Bros. (NES)](mario/), [Super Mario Bros. 3 (NES)](mario3/) and [Super Mario All-Stars (SNES)](mariostars/).
+Subjects from the Courtois Project on Neuronal Modelling [(CNeuroMod)](https://docs.cneuromod.ca/) played four retro video games while undergoing fMRI: the 1993 arcade/console game [Shinobi III: Return of the Ninja Master (Sega Genesis)](shinobi/), [Super Mario Bros. (NES)](mario/), [Super Mario Bros. 3 (NES)](mario3/) and [Super Mario All-Stars (SNES)](mariostars/).
 
 
 ### Dataset overview
