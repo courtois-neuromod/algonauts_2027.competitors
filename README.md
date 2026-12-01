@@ -104,7 +104,7 @@ FMRI responses were normalized to the Montreal Neurologcal Institute (MNI) spati
 
 Signal was masked with a subject-specific grey matter mask and assigned to the 1,134 brain parcels of the `cneuromod2026` atlas by averaging signal within parcel. This atlas combines 996 cortical parcels ([Schaefer et al., 2018](https://doi.org/10.1093/cercor/bhx179)), 50 subcortical parcels ([Tian 2020](https://doi.org/10.1038/s41593-020-00711-6)) and 88 cerebellar parcels ([Nettekoven 2024](https://doi.org/10.5281/zenodo.12976154)), providing full grey matter coverage at a high spatial resolution. The `cneuromod2026` atlas image and a corresponding table of parcel names are in [`atlases/`](atlases/). 
 
-Each run of fMRI signal is saved as a 2D array of shape `(N samples, 1,134 parcels)` named `ses-XXX_run-XX` in a `.h5` file (one HDF5 file per game for each subject). The 2D fMRI timeseries match the run-specific events files one to one. The fMRI responses were collected with a repetition time (TR) of 1.49 seconds, meaning that one fMRI sample was recorded every 1.49 seconds worth of game playing. The number of samples varies from run to run depending on duration. 
+Each run of fMRI signal is saved as a 2D array of shape `(N samples, 1,134 parcels)` named `ses-XXX_run-XX` in a `.h5` file (one HDF5 file per game for each subject). The 2D fMRI timeseries match the run-specific desc-annotated_events.tsv files one to one. The fMRI responses were collected with a repetition time (TR) of 1.49 seconds, meaning that one fMRI sample was recorded every 1.49 seconds worth of game playing. The number of samples varies from run to run depending on duration. 
 
 ```python
 import h5py
@@ -231,6 +231,65 @@ The sequence of the levels played differed across phases and games. Each repetit
 The datasets were acquired in this order: Shinobi, Mario, Mario All-Stars, Mario 3.
 
 
+### Data download
+
+#### Terms
+
+The CNeuroMod data used in the Algonauts 2025 Challenge are shared openly under a [Creative Commons CC0 license](https://creativecommons.org/public-domain/cc0/) by five CNeuroMod participants through the Canadian Open Neuroscience Platform (CONP), funded by Brain Canada and based at McGill University, Canada. Participants provided informed consent both to participate in the CNeuroMod study conducted at CIUSSS du Centre-Sud-de-l’île-de-Montréal and, separately, to share their data through the CONP. The CC0 license enables the Algonauts 2027 team to freely create and distribute derivative works, without restrictions, and the Algonauts 2027 challenge data is likewise distributed under a CC0 license.
+
+By downloading and using the Algonauts Project 2027 challenge data, **you confirm that you are 18 or older**, and you understand that the content of certain challenge movie stimuli might be disturbing to some viewers.
+
+#### Install DataLad
+
+To download the challenge data you first need to install [`DataLad`](https://www.datalad.org/), a tool for versioning large data structures in a git repository available for Linux, OSX and Windows.
+
+<font color='red'><b>NOTE:</b></font> Dataset installation and download using DataLad are currently not supported from [Windows OS](https://handbook.datalad.org/en/latest/intro/windows.html). Please download the data using Linux or Mac.
+
+#### Install the dataset
+
+Once you have `DataLad`, you can use it to install the Algonauts 2027 challenge repository using:
+
+```shell
+datalad install -r -s https://github.com/courtois-neuromod/algonauts_2027.competitors.git
+```
+
+#### Download the challenge dataset
+
+To download the data, first change directory to the challenge respository you just installed:
+
+```shell
+cd algonauts_2027.competitors
+```
+
+You can now download the challenge dataset using the `datalad get` command:
+
+```shell
+datalad get -r -J8 .
+```
+
+where:
+
+- **`-r` :** recursive flag, to recursively download all subdatasets.
+- **`-J8` :** how many parallel jobs to use for downloaded the dataset (here is it 8).
+- **`.` :** tells the `datalad get` command to act on the current directory and its contents.
+
+You can also download subdatasets of the challenge dataset, by giving the corresponding path as input to `datalad get`. For example, you can download ony subject 01's fMRI responses using:
+
+```shell
+datalad get -r -J8 */fmri/sub-01*h5
+```
+
+#### Update the challenge dataset with the data from the Model selection phase once it becomes available
+
+If you already installed and downloaded the data from the Model building phase, you can install the new data from the Model selection phase without having to reinstall the entire dataset with:
+
+```shell
+datalad update --merge
+```
+
+and then download the new data with `datalad get`, as explained above.
+
+
 ### Citations
 
 If you use any of the resources provided for the Algonauts Project 2027 challenge, please cite the following papers:
@@ -243,8 +302,6 @@ If you use any of the resources provided for the Algonauts Project 2027 challeng
 - Shinobi dataset: Harel et al. (2026), *Gamer in the scanner: Event-related analysis of fMRI activity during retro videogame play guided by automated annotations of game content*, Imaging Neuroscience, [doi:10.1162/IMAG.a.1256](https://doi.org/10.1162/IMAG.a.1256).
 - Mario dataset: Paugam et al. (2025), bioRxiv, [doi:10.1101/2025.11.28.691119](https://doi.org/10.1101/2025.11.28.691119).
 - Game controller: Harel et al. (2023), PLOS ONE, [doi:10.1371/journal.pone.0290158](https://doi.org/10.1371/journal.pone.0290158).
-
-
 
 **Missing information**
 - Add link to the Development Kit
