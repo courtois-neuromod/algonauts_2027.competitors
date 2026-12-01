@@ -18,7 +18,7 @@ from torchvision.transforms import Compose, Lambda, CenterCrop
 from pytorchvideo.transforms import Normalize, UniformTemporalSubsample, ShortSideScale
 
 
-def define_frames_transform(args, device):
+def define_frames_transform(args):
 	"""Define the transform of the video frames for later input to the DNN.
 	https://pytorch.org/hub/facebookresearch_pytorchvideo_resnet/
 
@@ -26,8 +26,6 @@ def define_frames_transform(args, device):
 	----------
 	args : Namespace
 		Input arguments.
-	device : str
-		Whether to compute on 'cpu' or 'cuda'.
 
 	Returns
 	-------
@@ -42,15 +40,12 @@ def define_frames_transform(args, device):
 	crop_size = 256
 	num_frames = 8
 
-	# Note that this transform is specific to the Slow R50 model. The frames
-	# are moved to the device before resizing, so that they are resized on the
-	# same device as the DNN.
+	# Note that this transform is specific to the Slow R50 model.
 	transform = Compose(
 		[
 			UniformTemporalSubsample(num_frames),
 			Lambda(lambda x: x/255.0),
 			Normalize(mean, std),
-			Lambda(lambda x: x.to(device)),
 			ShortSideScale(size=side_size),
 			CenterCrop(crop_size)
 		]
@@ -273,15 +268,17 @@ def extract_visual_features(args, recording, feature_extractor, model_layer,
 	duration = recording['duration']
 	first_tr = int(np.ceil(onset / args.tr))
 	last_tr = int(np.floor((onset + duration) / args.tr))
+	# Time within the video at which the first complete TR begins
+	first_tr_in_video = first_tr * args.tr - onset
 
 	### Loop over recording chunks ###
 	visual_features = []
-	for tr_idx in range(first_tr, last_tr):
+	for row in range(last_tr - first_tr):
 
 		### Select the chunk frames ###
-		# Convert the TR boundaries from fMRI run time to recording time
-		start = max(0.0, tr_idx * args.tr - onset)
-		end = min(duration, (tr_idx + 1) * args.tr - onset)
+		# Each TR covers the next TR seconds of the video
+		start = first_tr_in_video + row * args.tr
+		end = start + args.tr
 		chunk_frames = frames[(frame_times >= start) & (frame_times < end)]
 
 		### Format the frames ###
@@ -292,7 +289,7 @@ def extract_visual_features(args, recording, feature_extractor, model_layer,
 		### Transform the frames for DNN feature extraction ###
 		inputs = torch.from_numpy(frames_array)
 		inputs = transform(inputs)
-		inputs = inputs.expand(1, -1, -1, -1, -1)
+		inputs = inputs.expand(1, -1, -1, -1, -1).to(device)
 
 		### Extract the visual features ###
 		with torch.no_grad():
@@ -345,15 +342,17 @@ def extract_audio_features(args, recording):
 	duration = recording['duration']
 	first_tr = int(np.ceil(onset / args.tr))
 	last_tr = int(np.floor((onset + duration) / args.tr))
+	# Time within the video at which the first complete TR begins
+	first_tr_in_video = first_tr * args.tr - onset
 
 	### Loop over recording chunks ###
 	audio_features = []
-	for tr_idx in range(first_tr, last_tr):
+	for row in range(last_tr - first_tr):
 
 		### Select the chunk audio ###
-		# Convert the TR boundaries from fMRI run time to recording time
-		start = max(0.0, tr_idx * args.tr - onset)
-		end = min(duration, (tr_idx + 1) * args.tr - onset)
+		# Each TR covers the next TR seconds of the video
+		start = first_tr_in_video + row * args.tr
+		end = start + args.tr
 		chunk = y[int(start * args.sr):int(end * args.sr)]
 
 		### Extract the audio features ###
@@ -394,21 +393,27 @@ def compute_event_activity(args, recording, event_types):
 	"""
 
 	### Select the events of this recording ###
-	# The events table covers the whole fMRI run: keep the events that start
-	# within this video.
-	onset = recording['onset']
-	duration = recording['duration']
+	# The events table covers the whole fMRI run. stim_file is only filled on
+	# Repetition rows, and the events of a video follow its Repetition row:
+	# filling stim_file downward tells to which video every row belongs.
 	events = pd.read_csv(recording['events_file'], sep='\t')
-	events = events[(events['onset'] >= onset) &
-		(events['onset'] < onset + duration) &
+	video_of_row = events['stim_file'].ffill().map(
+		lambda file: Path(str(file)).stem)
+	events = events[(video_of_row == recording['recording_id']) &
 		(events['trial_type'].isin(event_types))]
 
 	### Divide the recording into chunks of length TR ###
+	# Same TRs as for the visual and audio features. first_tr_in_video is the
+	# time within the video at which the first complete TR begins.
+	onset = recording['onset']
+	duration = recording['duration']
 	first_tr = int(np.ceil(onset / args.tr))
 	last_tr = int(np.floor((onset + duration) / args.tr))
 	n_trs = last_tr - first_tr
+	first_tr_in_video = first_tr * args.tr - onset
 
 	### Mark the event activity ###
+	# Events are timed within the video with onset_in_video.
 	columns = {label: col for col, label in enumerate(event_types)}
 	n_samples = int(duration * args.sampling_rate)
 	activity = np.zeros((len(event_types), n_samples), dtype=bool)
@@ -417,23 +422,23 @@ def compute_event_activity(args, recording, event_types):
 		col = columns[event.trial_type]
 		# Instantaneous events count as 1 in the TR that contains their onset
 		if event.duration < 0.001:
-			row = int(np.floor(event.onset / args.tr)) - first_tr
+			row = int(np.floor((event.onset_in_video - first_tr_in_video) /
+				args.tr))
 			if 0 <= row < n_trs:
 				occurrences[row, col] = 1.0
 		# Events with a duration are marked on the video timeline (overlapping
 		# events of the same label are not counted twice)
 		else:
-			start = int((event.onset - onset) * args.sampling_rate)
-			end = min(int((event.onset - onset + event.duration) *
+			start = int(event.onset_in_video * args.sampling_rate)
+			end = min(int((event.onset_in_video + event.duration) *
 				args.sampling_rate), n_samples)
 			activity[col, start:end] = True
 
 	### Loop over recording chunks ###
 	event_activity = np.zeros((n_trs, len(event_types)), dtype=np.float32)
-	for row, tr_idx in enumerate(range(first_tr, last_tr)):
-		# Convert the TR boundaries from fMRI run time to timeline positions
-		start = int(max(0.0, tr_idx * args.tr - onset) * args.sampling_rate)
-		end = min(int(min(duration, (tr_idx + 1) * args.tr - onset) *
+	for row in range(n_trs):
+		start = int((first_tr_in_video + row * args.tr) * args.sampling_rate)
+		end = min(int((first_tr_in_video + (row + 1) * args.tr) *
 			args.sampling_rate), n_samples)
 		if end > start:
 			event_activity[row] = activity[:, start:end].mean(axis=1)

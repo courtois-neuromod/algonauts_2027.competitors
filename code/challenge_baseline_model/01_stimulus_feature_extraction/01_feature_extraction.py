@@ -116,7 +116,7 @@ if os.path.isdir(save_dir) == False:
 # =============================================================================
 if args.modality == 'video':
 	# Load the video DNN transform and model
-	transform = define_frames_transform(args, device)
+	transform = define_frames_transform(args)
 	feature_extractor, model_layer = get_vision_model(args, device)
 
 elif args.modality in ['controller_actions', 'game_events']:
