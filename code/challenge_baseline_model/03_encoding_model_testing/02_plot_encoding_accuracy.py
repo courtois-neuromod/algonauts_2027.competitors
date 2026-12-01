@@ -18,8 +18,6 @@ import os
 from nilearn import plotting
 from tqdm import tqdm
 from nilearn.maskers import NiftiLabelsMasker
-import matplotlib
-from matplotlib import pyplot as plt
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--modalities', type=str, nargs='+', default=['all'])
