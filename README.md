@@ -14,12 +14,11 @@ The [Algonauts Project](https://algonautsproject.com/), first launched in 2019, 
 
 Understanding how the brain weaves together perception and action is a central goal of computational neuroscience, yet computational models of the brain are mostly built to predict neural responses to passive perception. These models are typically based on deep learning architectures that use language, visual or audio inputs to predict neural responses, effectively modeling how the brain encodes these stimuli. 
 
-To advance brain modeling of joint perception and action, we introduce the 2027 edition of the Algonauts Project challenge, *How the Human Brain Makes Sense of Video Games* (https://algonautsproject.com/2027/). This challenge brings together researchers of artificial and biological intelligence to model human brain activity during videogame play. In collaboration with the Courtois Project on Neuronal Modelling ([CNeuroMod](https://docs.cneuromod.ca/)), we provide over 190 hours of functional magnetic resonance imaging (fMRI) responses from five subjects who played videogames inside the scanner. To model the brain's response to gaming, we also provide audio-visual videos of their gameplay, controller actions (i.e., button presses), and game event annota-
-tions (e.g., loss of life, rewards).  
+To advance brain modeling of joint perception and action, we introduce the 2027 edition of the Algonauts Project challenge, *How the Human Brain Makes Sense of Video Games* (https://algonautsproject.com/2027/). This challenge brings together researchers of artificial and biological intelligence to model human brain activity during videogame play. In collaboration with the Courtois Project on Neuronal Modelling ([CNeuroMod](https://docs.cneuromod.ca/)), we provide over 190 hours of functional magnetic resonance imaging (fMRI) responses from five subjects who played videogames inside the scanner. To model the brain's response to gaming, we also provide audio-visual videos of their gameplay, controller actions (i.e., button presses), and game event annotations (e.g., loss of life, rewards).  
 
-In this training dataset, corresponding brain and gaming data are provided for three different games. Gaming data are also provided for a fourth game whose corresponding brain data is witheld for the duration of the challenge, to help competitors test their brain encoding models beyond their training distribution. Final models will be tested on both in-distribution and out-of-distribution games, with the final ranking determined solely by the models’ out-of-distribution prediction accuracy. 
+In this training dataset, corresponding brain and gaming data are provided for three different games. Gaming data are also provided for a fourth game whose corresponding brain data is witheld for the duration of the challenge, to help competitors test their models beyond the training distribution. Final models will be tested on both in-distribution and out-of-distribution games, with the final ranking determined solely by the models’ out-of-distribution prediction accuracy. 
 
-Open to all, the challenge provides transparent, directly comparable results through public leaderboards. A session at the 2027 Cognitive Computational Neuroscience (CCN) conference in Edinburgh (July  2027) will feature the winning models. For more details on the 2027 challenge, you can visit the website, read the paper, or watch this video.
+Open to all, this challenge provides transparent, directly comparable results through public leaderboards. A session at the 2027 Cognitive Computational Neuroscience (CCN) conference that will take place in Edinburgh (UK, July  2027) will feature the winning models. For more details on the 2027 challenge, you can visit the website, read the paper, or watch this video.
 
 *TODO: insert links to the algonauts website / preprint / video*
 
@@ -48,9 +47,10 @@ You can run this tutorial either on Colab, or in a Jupyter Notebook.
 3. The winning models will be determined based on their performance in predicting fMRI responses for the OOD games during the model selection phase.
 4. To promote open science, challenge participants who wish to be considered for the winners selection will need to submit a short report (~4-8 pages) describing their encoding algorithm to a preprint server (e.g. arXiv, bioRxiv), and send the PDF or preprint link to the Organizers by filling out [this form](TODO: insert link). You must submit the challenge report by the challenge report submission deadline to be considered for the evaluation of the challenge outcome. While all reports are encouraged to link to their code (e.g. GitHub), the top-3 performing teams are required to make their code openly available. Participants that do not make their approach open and transparent cannot be considered. Along with monetary prizes, the top-3 performing teams will be invited to present their encoding models during a talk at the [Cognitive Computational Neuroscience (CCN)](https://2027.ccneuro.org/) conference held in Edinburgh (UK) in July 2027.
 
+
 ### Challenge resources
 
-# TODO: replace 2025 hyperlinks w 2027 links
+*TODO: replace 2025 hyperlinks w 2027 links*
 - [Website](https://algonautsproject.com/)
 - [Paper](https://doi.org/10.48550/arXiv.2501.00504)
 - [Data](https://forms.gle/kmgYdxR92H4nUBfH7)
@@ -63,24 +63,10 @@ You can run this tutorial either on Colab, or in a Jupyter Notebook.
 - [Codabench Submission Walkthrough Video](https://youtu.be/w7zpnoKtusE)
 - [CNeuroMod](https://www.cneuromod.ca/)
 
-### Citations
-
-If you use any of the resources provided for the Algonauts Project 2027 challenge, please cite the following papers:
-
-*TODO: replace placeholder citations w algonauts 2027 preprint and cneuromod data paper pre-print*
-> * Gifford AT, Bersch D, St-Laurent M, Pinsard B, Boyle J, Bellec L, Oliva A, Roig G, Cichy RM. 2025. The Algonauts Project 2025 Challenge: How the Human Brain Makes Sense of Multimodal Movies. _arXiv preprint_, arXiv:2501.00504. DOI: [https://doi.org/10.48550/arXiv.2501.00504](https://doi.org/10.48550/arXiv.2501.00504)
-> * Boyle J, Pinsard B, Borghesani V, Paugam F, DuPre E, Bellec P. 2023. The Courtois NeuroMod project: quality assessment of the initial data release (2020). _2023 Conference on Cognitive Computational Neuroscience_.
-
-*TODO: format below*
-- Shinobi dataset: Harel et al. (2026), *Gamer in the scanner: Event-related analysis of fMRI activity during retro videogame play guided by automated annotations of game content*, Imaging Neuroscience, [doi:10.1162/IMAG.a.1256](https://doi.org/10.1162/IMAG.a.1256).
-- Mario dataset: Paugam et al. (2025), bioRxiv, [doi:10.1101/2025.11.28.691119](https://doi.org/10.1101/2025.11.28.691119).
-- Game controller: Harel et al. (2023), PLOS ONE, [doi:10.1371/journal.pone.0290158](https://doi.org/10.1371/journal.pone.0290158).
-
-
 
 ## The Algonauts 2027 dataset
 
-Subjects from the Courtois Project on Neuronal Modelling [(CNeuroMod)](https://docs.cneuromod.ca/) played four retro video games while undergoing fMRI: the 1993 arcade/console game [Shinobi III: Return of the Ninja Master (Sega Genesis](shinobi/), [Super Mario Bros. (NES)](mario/), [Super Mario Bros. 3 (NES)](mario3/) and [Mario All-Stars (SNES)](mariostars/).
+Subjects from the Courtois Project on Neuronal Modelling [(CNeuroMod)](https://docs.cneuromod.ca/) played four retro video games while undergoing fMRI: the 1993 arcade/console game [Shinobi III: Return of the Ninja Master (Sega Genesis](shinobi/), [Super Mario Bros. (NES)](mario/), [Super Mario Bros. 3 (NES)](mario3/) and [Super Mario All-Stars (SNES)](mariostars/).
 
 
 ### Dataset overview
@@ -110,7 +96,7 @@ FMRI data are saved as **BOLD timeseries** organized per run, and saved as a sin
 ```
 
 
-### Data description
+### File types
 
 #### Parcellated BOLD (`fmri/*.h5`)
 
@@ -124,6 +110,38 @@ Each run of fMRI signal is saved as a 2D array of shape `(N samples, 1,134 parce
 import h5py
 with h5py.File("mario/fmri/sub-01_task-mario_space-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_timeseries.h5") as f:
     bold = f["ses-001_run-01"][:]      # (volumes, 1134)
+```
+
+#### Repetition summaries (`game_replays/*_summary.json`)
+
+One JSON file per repetition. The fields listed here are common to the four games; each game adds its own (score, hits, enemies defeated, etc.), listed in its README.
+
+| Field | Meaning |
+|---|---|
+| `Subject`, `Session`, `Run` | Labels of the subject, session and run, e.g. `sub-01`, `ses-002`, `run-01`. |
+| `Level` | The level played, as in the file name. |
+| `MP4File` | Path of the repetition's video; the same value as `stim_file` on its `Repetition` row. |
+| `IndexInRun` | Position of the repetition among those of its run that have a recording, from 0. |
+| `IndexGlobal`, `IndexLevel` | Position among all the repetitions of the subject, and among those of this level, in the order they were played, from 0. |
+| `Phase` | Protocol phase: `discovery`, `practice`, or `null` when the game has no phases. |
+| `Outcome` | How the repetition ended: `cleared` (level completed), `failed/killed` (killed by an enemy), `failed/fall` (fell into a pit), `failed/timeout` (time ran out), `incomplete/warp` (left through a warp zone), `incomplete/interrupted` (the recording stopped before the end). |
+| `Duration`, `FrameCount` | Length of the repetition, in seconds and in video frames. |
+
+
+#### Videos (`game_replays/*_recording.mp4`)
+
+One video per repetition: the game as the subject saw and heard it, with its audio (stereo, 44.1 kHz). Frame `k` of the video is `frame_start` = `k` in the events file. The picture size and the frame rate depend on the game.
+
+#### Low-level features (`game_replays/*_lowlevel.npy`)
+
+Three features computed on the video, one value per video frame. The file holds a dictionary:
+
+```python
+import numpy as np
+features = np.load(path, allow_pickle=True).item()
+features["luminance"]        # mean brightness of the frame
+features["optical_flow"]     # amount of motion between this frame and the previous one
+features["audio_envelope"]   # loudness of the audio during the frame
 ```
 
 #### Annotated events (`game_events/*_desc-annotated_events.tsv`)
@@ -143,37 +161,6 @@ One tab-separated file (.tsv) per run: everything that happened in the game duri
 Every row other than a `Repetition` row belongs to the repetition whose window (`onset` to `onset + duration`) contains it. The BOLD array covers the whole run, including the pauses between repetitions.
 
 **Repetitions without a recording.** In Mario 3 and Shinobi, the recordings of some repetitions were lost during acquisition. Their `Repetition` row is kept, with `Missing File` in `stim_file`, its onset, and no video, no summary file and no event inside it. The fMRI volumes of that period exist, but what happened in the game is unknown.
-
-#### Videos (`game_replays/*_recording.mp4`)
-
-One video per repetition: the game as the subject saw and heard it, with its audio (stereo, 44.1 kHz). Frame `k` of the video is `frame_start` = `k` in the events file. The picture size and the frame rate depend on the game.
-
-#### Low-level features (`game_replays/*_lowlevel.npy`)
-
-Three features computed on the video, one value per video frame. The file holds a dictionary:
-
-```python
-import numpy as np
-features = np.load(path, allow_pickle=True).item()
-features["luminance"]        # mean brightness of the frame
-features["optical_flow"]     # amount of motion between this frame and the previous one
-features["audio_envelope"]   # loudness of the audio during the frame
-```
-
-#### Repetition summaries (`game_replays/*_summary.json`)
-
-One JSON file per repetition. The fields listed here are common to the four games; each game adds its own (score, hits, enemies defeated, etc.), listed in its README.
-
-| Field | Meaning |
-|---|---|
-| `Subject`, `Session`, `Run` | Labels of the subject, session and run, e.g. `sub-01`, `ses-002`, `run-01`. |
-| `Level` | The level played, as in the file name. |
-| `MP4File` | Path of the repetition's video; the same value as `stim_file` on its `Repetition` row. |
-| `IndexInRun` | Position of the repetition among those of its run that have a recording, from 0. |
-| `IndexGlobal`, `IndexLevel` | Position among all the repetitions of the subject, and among those of this level, in the order they were played, from 0. |
-| `Phase` | Protocol phase: `discovery`, `practice`, or `null` when the game has no phases. |
-| `Outcome` | How the repetition ended: `cleared` (level completed), `failed/killed` (killed by an enemy), `failed/fall` (fell into a pit), `failed/timeout` (time ran out), `incomplete/warp` (left through a warp zone), `incomplete/interrupted` (the recording stopped before the end). |
-| `Duration`, `FrameCount` | Length of the repetition, in seconds and in video frames. |
 
 
 ### Annotations
@@ -242,6 +229,20 @@ The sequence of the levels played differed across phases and games. Each repetit
 - **Shinobi III** had a self-paced training phase outside the scanner. In the scanner, the three levels were played in a fixed order, in a loop (levels 1, 4, 5); its `Phase` field is empty.
 
 The datasets were acquired in this order: Shinobi, Mario, Mario All-Stars, Mario 3.
+
+
+### Citations
+
+If you use any of the resources provided for the Algonauts Project 2027 challenge, please cite the following papers:
+
+*TODO: replace placeholder citations w algonauts 2027 preprint and cneuromod data paper pre-print*
+> * Gifford AT, Bersch D, St-Laurent M, Pinsard B, Boyle J, Bellec L, Oliva A, Roig G, Cichy RM. 2025. The Algonauts Project 2025 Challenge: How the Human Brain Makes Sense of Multimodal Movies. _arXiv preprint_, arXiv:2501.00504. DOI: [https://doi.org/10.48550/arXiv.2501.00504](https://doi.org/10.48550/arXiv.2501.00504)
+> * Boyle J, Pinsard B, Borghesani V, Paugam F, DuPre E, Bellec P. 2023. The Courtois NeuroMod project: quality assessment of the initial data release (2020). _2023 Conference on Cognitive Computational Neuroscience_.
+
+*TODO: format below*
+- Shinobi dataset: Harel et al. (2026), *Gamer in the scanner: Event-related analysis of fMRI activity during retro videogame play guided by automated annotations of game content*, Imaging Neuroscience, [doi:10.1162/IMAG.a.1256](https://doi.org/10.1162/IMAG.a.1256).
+- Mario dataset: Paugam et al. (2025), bioRxiv, [doi:10.1101/2025.11.28.691119](https://doi.org/10.1101/2025.11.28.691119).
+- Game controller: Harel et al. (2023), PLOS ONE, [doi:10.1371/journal.pone.0290158](https://doi.org/10.1371/journal.pone.0290158).
 
 
 
