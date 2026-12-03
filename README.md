@@ -195,7 +195,7 @@ and then download the new data with `datalad get`, as explained above.
 
 ## 🧠 The Algonauts 2027 dataset
 
-The Courtois NeuroMod Project (CNeuroMod) recorded gameplay, controller actions and game events while five subjects played the four retro video games [*Super Mario Bros.*](mario/README.md) (NES), [*Super Mario Bros. 3*](mario3/README.md) (NES), [*Shinobi III: Return of the Ninja Master*](shinobi/README.md) (Sega Genesis) and [*Super Mario All-Stars*](mariostars/README.md) (SNES). Functional magnetic resonance imaging (fMRI) measured their brain responses while they played. In total, the dataset contains over 190 hours of fMRI responses, including the withheld fMRI responses for *Super Mario All-Stars*.
+The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controller actions and game events while five subjects played the four retro video games [*Super Mario Bros.*](mario/README.md) (NES), [*Super Mario Bros. 3*](mario3/README.md) (NES), [*Shinobi III: Return of the Ninja Master*](shinobi/README.md) (Sega Genesis) and [*Super Mario All-Stars*](mariostars/README.md) (SNES). Functional magnetic resonance imaging (fMRI) measured their brain responses while they played. In total, the dataset contains over 190 hours of fMRI responses, including the withheld fMRI responses for *Super Mario All-Stars*.
 
 ![Figure 2: Scale and coverage of the gameplay and fMRI data](images/algonauts_2027_dataset_overview.png)
 
