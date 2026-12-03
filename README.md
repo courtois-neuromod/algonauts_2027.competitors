@@ -392,7 +392,12 @@ The games were recorded in the order *Shinobi III*, *Super Mario Bros.*, *Super 
 
 ##### Low-level features (`game_replays/*_lowlevel.npy`)
 
-Each low-level feature file contains three features computed on the gameplay video, with one value per video frame, stored in a dictionary:
+Each low-level feature file contains three features computed on the gameplay video at the video frame rate:
+- `luminance`, an averaging of each video frame's grayscale pixel value,
+- `optical_flow`, the magnitude of apparent motion between consecutive video frames estimated with the Farneback method with *OpenCV*,
+- `audio_envelope`, an RMS-based audio envelope to estimate loudness at the video frame rate
+
+The three features are stored together in a `.npy` file as a dictionary:
 
 ```python
 import numpy as np
