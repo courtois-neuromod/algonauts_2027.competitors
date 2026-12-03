@@ -14,19 +14,19 @@ The [Algonauts Project](https://algonautsproject.com/), first launched in 2019, 
 
 Understanding how the human brain works is one of the key challenges that science and society face. The goal of the Algonauts Project is to provide a platform for researchers in biological and artificial intelligence to cooperate and compete in developing encoding models that predict brain responses to perception and action. By comparing these predicted responses with those measured from the human brain, the challenge provides an open and quantitative way to assess progress in explaining human brain activity.
 
-Earlier Algonauts challenges asked how well encoding models could predict brain responses during passive perception. The 2027 challenge takes the next step from passive perception to active interaction. During gameplay, perception and action form a closed loop: what players see and hear guides their decisions and actions, and those actions shape what they see and hear next.
+Earlier Algonauts challenges asked how well encoding models could predict brain responses during passive perception. The 2027 challenge takes the next step from passive perception to active interaction. When playing video games, perception and action form a closed loop: what players see and hear guides their decisions and actions, and those actions shape what they see and hear next.
 
-Challenge participants train encoding models that predict human fMRI responses during gameplay and that generalize across games. In collaboration with the [Courtois NeuroMod Project (CNeuroMod)](https://www.cneuromod.ca/), we provide the following resources:
+Challenge participants train encoding models that predict human fMRI responses during videogame play and that generalize across games. In collaboration with the [Courtois NeuroMod Project (CNeuroMod)](https://www.cneuromod.ca/), we provide the following resources:
 
 - Gameplay data from three model training games: [*Super Mario Bros.*](mario/README.md), [*Super Mario Bros. 3*](mario3/README.md), and [*Shinobi III: Return of the Ninja Master*](shinobi/README.md). The gameplay data include video, audio, controller actions, and game event annotations.
-- Brain responses recorded with functional magnetic resonance imaging (fMRI) while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels.
+- Brain responses recorded with functional magnetic resonance imaging (fMRI) while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels that cover the entire brain, including the cerebellum.
 - A [Development Kit](TODO: Development Kit link) and video tutorial showing how to explore the data, train the challenge baseline encoding model, and prepare a submission.
 
 Open to all, this challenge provides transparent, directly comparable results through public leaderboards. For more details on the challenge, you can visit the [website](https://algonautsproject.com/2027/), read the [paper](TODO: paper link), or watch [this video](TODO: video link).
 
 ![Figure 1: Overview of the Algonauts Project 2027 challenge](images/algonauts_2027_challenge_overview.png)
 
-**Figure 1 | Overview of the Algonauts Project 2027 challenge.** **(A-B)** Challenge participants receive gameplay data in the form of video, audio, controller actions, and game events from four challenge games: *Super Mario Bros.* (SMB), *Super Mario All-Stars*, *Super Mario Bros. 3* (SMB3), and *Shinobi III: Return of the Ninja Master*. **(C)** This data serves as input to encoding models that predict fMRI responses across 1,134 brain parcels. **(D)** During the challenge Development Phase, models are trained on released fMRI data from SMB, SMB3, and Shinobi III, and tested on all recorded levels from *Super Mario All-Stars* for in-distribution (ID) generalization. The brain maps show the prediction accuracy of the challenge baseline model on the ID test data, measured as Pearson's *r* for each brain parcel and averaged across the five test subjects. **(E)** During the Generalization Phase, models are tested on out-of-distribution (OOD) games for OOD generalization, with performance determining the final challenge ranking. **(D,E)** All gameplay data are released for both ID and OOD test sets, while the corresponding fMRI responses remain hidden. **(F)** During the Post-Challenge Phase, both ID and OOD testing continue as public benchmarks.
+**Figure 1 | Overview of the Algonauts Project 2027 challenge.** **(A-B)** Challenge participants receive gameplay data in the form of video, audio, controller actions, and game events from four challenge games: *Super Mario Bros.* (SMB), *Super Mario All-Stars*, *Super Mario Bros. 3* (SMB3), and *Shinobi III: Return of the Ninja Master*. **(C)** This data serves as input to encoding models that predict fMRI responses across 1,134 brain parcels. **(D)** During the challenge Development Phase, models are trained on released fMRI data from SMB, SMB3, and Shinobi III, and tested on all recorded levels from *Super Mario All-Stars* for in-distribution (ID) generalization. The brain maps show the prediction accuracy of the challenge baseline model on the ID test data, measured as Pearson's *r* for each brain parcel and averaged across the five test subjects. **(E)** During the Generalization Phase, models are tested on out-of-distribution (OOD) games for OOD generalization, with performance determining the final challenge ranking. **(D,E)** All gameplay data are released for both ID and OOD test sets, while the corresponding fMRI responses remain hidden. **(F)** During the Post-Challenge Phase, both ID and OOD testing remains available as public benchmarks.
 
 ### Challenge phases
 
@@ -34,9 +34,9 @@ The challenge has two competitive phases. During the Development Phase, challeng
 
 | Phase | Dates | Test data (fMRI withheld) | Submissions per team |
 |---|---|---|---|
-| Development Phase | Dec 14, 2026 – Jun 13, 2027 | ID game (*Super Mario All-Stars*) | Unlimited |
-| Generalization Phase | Jun 14 – Jun 20, 2027 | OOD games (hidden) | Up to 10 |
-| Post-Challenge Phase | Jun 21, 2027 – Indefinite | ID and OOD games, separate leaderboards | Unlimited |
+| Development | Dec 14, 2026 – Jun 13, 2027 | ID game (*Super Mario All-Stars*) | Unlimited |
+| Generalization | Jun 14 – Jun 20, 2027 | OOD games (hidden) | Up to 10 |
+| Post-Challenge | Jun 21, 2027 – Indefinite | ID and OOD games, separate leaderboards | Unlimited |
 
 #### Development Phase (6 months)
 
@@ -64,7 +64,7 @@ Following the competitive phases, the ID and OOD generalization tests remain ope
 
 Submission deadlines are at 23:59 Anywhere on Earth (AoE, UTC−12) on the dates listed. This also applies to the report and code deadline.
 
-The challenge concludes with a session at CCN 2027 in Edinburgh featuring an overview of the results, presentations by the invited teams and discussion. The session date, time and room will be announced.
+The challenge concludes with a session at CCN 2027 in Edinburgh (UK) featuring an overview of the results, presentations by the invited teams and discussion. The session date, time and room will be announced.
 
 ### Prizes
 
@@ -74,7 +74,7 @@ The Algonauts challenge 2027 Prizes are sponsored by [Karavela](https://karavela
 - 2nd place: €4,500
 - 3rd place: €3,000
 
-Each of the top three teams will also receive €1,500 travel reimbursement from hessian.AI to present at CCN 2027.
+Each of the top three teams will also receive €1,500 in travel reimbursement from The Hessian Center for Artificial Intelligence (hessian.AI)[https://www.hessian.ai/] to present at CCN 2027.
 
 ### Challenge Development Kit
 
@@ -115,11 +115,13 @@ If you use the resources provided by the Algonauts Project 2027 challenge, pleas
 > - Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games. *Preprint link to be added.*
 > - CNeuroMod publication. *To be added.*
 
-The game datasets and the game controller are described in the following papers. See also CNeuroMod's [citation and acknowledgement instructions](https://docs.cneuromod.ca/HOWTOCITE.html).
+The *Super Mario Bros.* and *Shinobi III* datasets and the videogame controller are described in the following papers. 
 
-- Harel Y, Pinsard B, Boyle J, et al. (2026). Gamer in the scanner: Event-related analysis of fMRI activity during retro videogame play guided by automated annotations of game content. *Imaging Neuroscience*. [https://doi.org/10.1162/IMAG.a.1256](https://doi.org/10.1162/IMAG.a.1256) (*Shinobi III* dataset)
-- Paugam F, Pinsard B, St-Laurent M, Lajoie G, Bellec L (2025). Training neural networks from scratch in a videogame leads to brittle brain encoding. *bioRxiv*. [https://doi.org/10.1101/2025.11.28.691119](https://doi.org/10.1101/2025.11.28.691119) (Mario datasets)
-- Harel Y, Cyr A, Boyle J, et al. (2023). Open design of a reproducible videogame controller for MRI and MEG. *PLOS ONE*. [https://doi.org/10.1371/journal.pone.0290158](https://doi.org/10.1371/journal.pone.0290158) (game controller)
+> - Harel Y, Pinsard B, Boyle J, et al. (2026). Gamer in the scanner: Event-related analysis of fMRI activity during retro videogame play guided by automated annotations of game content. *Imaging Neuroscience*. [https://doi.org/10.1162/IMAG.a.1256](https://doi.org/10.1162/IMAG.a.1256) (*Shinobi III* dataset)
+> - Paugam F, Pinsard B, St-Laurent M, Lajoie G, Bellec L (2025). Training neural networks from scratch in a videogame leads to brittle brain encoding. *bioRxiv*. [https://doi.org/10.1101/2025.11.28.691119](https://doi.org/10.1101/2025.11.28.691119) (*Super Mario Bros.* datasets)
+> - Harel Y, Cyr A, Boyle J, et al. (2023). Open design of a reproducible videogame controller for MRI and MEG. *PLOS ONE*. [https://doi.org/10.1371/journal.pone.0290158](https://doi.org/10.1371/journal.pone.0290158) (game controller)
+
+See also CNeuroMod's [citation and acknowledgement instructions](https://docs.cneuromod.ca/HOWTOCITE.html).
 
 ## 📥 Data download
 
@@ -131,12 +133,12 @@ The CNeuroMod data used in the Algonauts 2027 Challenge are shared openly under 
 By downloading and using the Algonauts Project 2027 challenge data, **you confirm that you are 18 or older**, and you understand that the content of certain challenge gameplay videos might be disturbing to some viewers.
 
 1. Fill out the [data access form](https://docs.google.com/forms/d/e/1FAIpQLSetRtM00-cdlf_z0j2h44NewoeKhaDXNgZ1WZmFvmXC32bWTw/viewform).
-2. You receive the link to the repository with the full challenge data, and another link with a subset of the challenge data used in the Development Kit.
+2. You will receive a link to the repository with the full challenge data, and another link with a subset of the challenge data used in the Development Kit.
 3. Follow the [Development Kit](TODO: Development Kit link) to explore the tutorial data.
 
 ### Install DataLad
 
-To download the challenge data you first need to install [`DataLad`](https://www.datalad.org/), a tool for versioning large data structures in a git repository available for Linux, macOS and Windows.
+To download the challenge data, you first need to install [`DataLad`](https://www.datalad.org/), a tool for versioning large data structures in a git repository available for Linux, macOS and Windows.
 
 > [!CAUTION]
 > **WINDOWS NOT SUPPORTED:** Dataset installation and download using DataLad are currently not supported on [Windows](https://handbook.datalad.org/en/latest/intro/windows.html). Please download the data using Linux or macOS.
@@ -193,7 +195,7 @@ and then download the new data with `datalad get`, as explained above.
 
 ## 🧠 The Algonauts 2027 dataset
 
-The Courtois NeuroMod Project (CNeuroMod) recorded gameplay video, audio, controller actions and game events while five subjects played the four retro video games [*Super Mario Bros.*](mario/README.md) (NES), [*Super Mario Bros. 3*](mario3/README.md) (NES), [*Shinobi III: Return of the Ninja Master*](shinobi/README.md) (Sega Genesis) and [*Super Mario All-Stars*](mariostars/README.md) (SNES). Functional magnetic resonance imaging (fMRI) measured their brain responses during play. In total, the dataset contains over 190 hours of fMRI responses, including the withheld fMRI responses for *Super Mario All-Stars*.
+The Courtois NeuroMod Project (CNeuroMod) recorded gameplay, controller actions and game events while five subjects played the four retro video games [*Super Mario Bros.*](mario/README.md) (NES), [*Super Mario Bros. 3*](mario3/README.md) (NES), [*Shinobi III: Return of the Ninja Master*](shinobi/README.md) (Sega Genesis) and [*Super Mario All-Stars*](mariostars/README.md) (SNES). Functional magnetic resonance imaging (fMRI) measured their brain responses while they played. In total, the dataset contains over 190 hours of fMRI responses, including the withheld fMRI responses for *Super Mario All-Stars*.
 
 ![Figure 2: Scale and coverage of the gameplay and fMRI data](images/algonauts_2027_dataset_overview.png)
 
@@ -201,9 +203,9 @@ The Courtois NeuroMod Project (CNeuroMod) recorded gameplay video, audio, contro
 
 ### Data overview
 
-**Model training games.** Across all recorded levels of the three model training games, we provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses. In [*Super Mario Bros.*](mario/README.md) (SMB) and [*Super Mario Bros. 3*](mario3/README.md) (SMB3), subjects navigate levels by running, jumping and avoiding or defeating enemies. [*Shinobi III*](shinobi/README.md) combines platform navigation with ninja combat.
+**Model training games.** We provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses across the three training games. In [*Super Mario Bros.*](mario/README.md) (SMB) and [*Super Mario Bros. 3*](mario3/README.md) (SMB3), subjects navigate levels by running, jumping and avoiding or defeating enemies. [*Shinobi III*](shinobi/README.md) combines platform navigation with ninja combat.
 
-**In-distribution test game.** For ID testing, we use the visually enhanced remake of *Super Mario Bros.* from [*Super Mario All-Stars*](mariostars/README.md), a collection of four Mario remakes. This remake preserves the original levels and basic actions. We release gameplay data for all 22 recorded levels, comprising approximately 4 to 8 hours per subject, and keep the corresponding fMRI responses hidden.
+**In-distribution test game.** For ID testing, we use the visually enhanced remake of *Super Mario Bros.* from [*Super Mario All-Stars*](mariostars/README.md), a collection of four Mario game remakes. This remake preserves the original levels and their basic structure and actions, with redesigned graphics and updated sounds. We release gameplay data for all 22 recorded levels, comprising approximately 4 to 8 hours per subject, and keep the corresponding fMRI responses hidden.
 
 **OOD games.** The Generalization Phase tests the encoding models' generalization to out-of-distribution (OOD) games. We provide approximately 2 hours of gameplay data per subject, with the same gameplay data modalities, and keep the corresponding fMRI responses hidden. Model performance on these games determines the final challenge ranking.
 
@@ -269,9 +271,13 @@ algonauts_2027.competitors/
 
 #### Gameplay data
 
-The gameplay data of the Algonauts 2027 challenge consist of `.mp4` files of gameplay videos, which contain video and audio, and of `.tsv` events tables, which contain the timestamped controller actions and game events. Each gameplay video also has a `.json` summary and a `.npy` file of low-level features. The data are organized by subject, scanning session, and fMRI run. An fMRI run is a continuous scan that can include several gameplay videos. For each run, a single events table lists when each gameplay video starts and when controller actions and game events occur.
+The gameplay data of the Algonauts 2027 challenge consist of gameplay videos (`.mp4`) that contain audio, and of events tables (`.tsv` ) that list the timestamped controller actions and game events. Each gameplay video also has a summary of game-wise metrics (`.json`), and a series of frame-wise low-level features (`.npy`). The data are organized by subject, scanning session, and fMRI run. An fMRI run is a continuous scan that includes several gameplay videos. For each run, a single events table lists when each gameplay video starts and when controller actions and game events occur.
 
 ##### Gameplay videos (`game_replays/*_recording.mp4`)
+
+Each gameplay video is an `.mp4` file containing both video and audio. In *Super Mario Bros.*, *Super Mario All-Stars*, and *Shinobi III*, each gameplay video covers one level attempt, from the start of the level until the subject clears it or runs out of lives. In *Super Mario Bros. 3*, each life is saved as a separate video. For example, if a subject loses their first life and clears the level on their second, the two videos belong to the same attempt. See the game-specific documentation for further information.
+
+The video shows the game screen as the subject saw it. The frame size depends on the game. *Super Mario Bros.* and *Shinobi III* videos are at 60 frames per second; *Super Mario All-Stars* and *Super Mario Bros. 3* videos are at the consoles' native rate, about 60.1 frames per second. The audio is the game sound as the subject heard it, in stereo at 44.1 kHz.
 
 The `.mp4` files are found at `../<game>/gamelogs/sub-<subject>/ses-<session>/game_replays/`, and have the naming convention `sub-<subject>_ses-<session>_task-<game>_run-<run>_level-<level>_rep-<repetition>_recording.mp4`, where:
 
@@ -282,19 +288,18 @@ The `.mp4` files are found at `../<game>/gamelogs/sub-<subject>/ses-<session>/ga
 - **`level`:** String indicating the game level, such as `w1l1` for World 1, Level 1 in the Mario games, or `1` in *Shinobi III*.
 - **`repetition`:** Number counting the gameplay videos of this level within the session, across fMRI runs, starting from `000`. Each gameplay video is new gameplay, not a repeat of the same stimulus.
 
-The file name without `.mp4` is the gameplay video's **recording ID** (e.g., `sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_recording`). It identifies the gameplay video in the events table and in your submission.
+The file name without `.mp4` is the gameplay video's **recording ID** (e.g., `sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_recording`). It identifies the gameplay video in the events table and in your submission. (TODO: fix for accuracy)
 
-Each gameplay video is an `.mp4` file containing both video and audio. In *Super Mario Bros.*, *Super Mario All-Stars*, and *Shinobi III*, each gameplay video covers one level attempt, from the start of the level until the subject clears it or runs out of lives. In *Super Mario Bros. 3*, each life is saved as a separate video. For example, if a subject loses their first life and clears the level on their second, the two videos belong to the same attempt. See the game-specific documentation for further information.
-
-The video shows the game screen as the subject saw it. The frame size depends on the game. *Super Mario Bros.* and *Shinobi III* videos are at 60 frames per second; *Super Mario All-Stars* and *Super Mario Bros. 3* videos are at the consoles' native rate, about 60.1 frames per second. The audio is the game sound as the subject heard it, in stereo at 44.1 kHz.
 
 > [!CAUTION]
-> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplay videos were lost during data collection. For these intervals, the fMRI responses are available, but there is no video, no summary and no game event annotation. The game READMEs list the missing gameplay videos for each game:
+> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplay videos were lost during data collection. For these intervals, the fMRI responses are available, but there is no video, no summary and no game event annotation. The game READMEs list the missing gameplay videos for each game (TODO: fix for accuracy, the game readmes don't include missing level list at the moment):
 >
 > - [*Super Mario Bros. 3*](mario3/README.md)
 > - [*Shinobi III: Return of the Ninja Master*](shinobi/README.md)
 
 ##### Events tables (`game_events/*_desc-annotated_events.tsv`)
+
+One `.tsv` events table covers an entire fMRI run, which contains several level attempts. The table lists when each gameplay video starts and when controller actions and game events occur, with all times measured from the beginning of the fMRI run. 
 
 The `.tsv` files are found at `../<game>/gamelogs/sub-<subject>/ses-<session>/game_events/`, and have the naming convention `sub-<subject>_ses-<session>_task-<game>_run-<run>_desc-annotated_events.tsv`, where:
 
@@ -303,31 +308,31 @@ The `.tsv` files are found at `../<game>/gamelogs/sub-<subject>/ses-<session>/ga
 - **`game`:** String indicating the game (`mario` for *Super Mario Bros.*, `mario3` for *Super Mario Bros. 3*, `shinobi` for *Shinobi III*, `mariostars` for *Super Mario All-Stars*).
 - **`run`:** Number indicating the fMRI run within the session.
 
-One events table covers an entire fMRI run, which can contain several gameplay videos. It lists when each gameplay video starts and when controller actions and game events occur, with all times measured from the beginning of the fMRI run. Each **row** of the `.tsv` file is one of the following:
+Each **row** of the `.tsv` file indicates a timed occurence within the run that matches one of three types:
 
-- **`Repetition` rows** mark the gameplay videos. Each gameplay video has one `Repetition` row, which gives its file, its start time within the fMRI run and its duration. A gameplay video that was lost keeps its `Repetition` row, with its onset and `Missing File` in `stim_file`, and has no event inside it (see the note on missing gameplay videos above).
-- **Controller actions** describe the subject's button presses and holds, including directional inputs. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
-- **Game events** describe what happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. Some game events are instantaneous; others describe sustained states. In *Super Mario Bros. 3*, where each life is a separate gameplay video, `LevelStarted` marks the start of the level attempt and `LevelRestarted` marks the start of the next life.
+- **`Repetition` rows** mark level gameplays within the run. Each gameplay has one `Repetition` row, which gives its start time (`onset`) within the fMRI run, its duration (`duration`) and the path to its video file (`stim_file`). A gameplay with a video that was lost keeps its `Repetition` row to mark its onset, with `Missing File` replacing the video file path under `stim_file`, and no additional events (e.g., controller actions) listed under it (see the note on missing gameplay videos above).
+- **Controller actions** indicates the subject's button presses and holds, including directional inputs. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
+- **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. Some game events are instantaneous; others describe sustained states. In *Super Mario Bros. 3*, where each life is saved as a separate gameplay video, `LevelStarted` marks the start of the level attempt and `LevelRestarted` marks the start of the next life.
 
-The table is sorted by `onset`. Each `Repetition` row is followed by the controller actions and game events of its gameplay video, up to the next `Repetition` row. Every row other than a `Repetition` row belongs to the gameplay video whose window (`onset` to `onset + duration`) contains it.
+The table is sorted by `onset`. Each `Repetition` row is followed by the controller actions and game events from its gameplay, up to the next `Repetition` row. Every row other than a `Repetition` row belongs to the gameplay whose time window (`onset` to `onset + duration`) contains it.
 
 The **columns** of the `.tsv` files are listed below. Empty cells mean "not applicable".
 
 | Column | Content |
 |---|---|
-| `trial_type` | The label of the event (see the event labels below), or `Repetition` for a gameplay video. |
+| `trial_type` | The label of the event (see the event labels below), or `Repetition` for a level gameplay. |
 | `onset` | Start of the event, in seconds from the start of the fMRI run. Time point `i` of the fMRI array (from 0) covers `i × 1.49` to `(i + 1) × 1.49` seconds. |
 | `duration` | Duration in seconds; 0 for an event that marks a moment. On a `Repetition` row, the length of the gameplay video. |
 | `onset_in_video` | Start of the event in its gameplay video, in seconds from the video's first frame. |
 | `frame_start`, `frame_stop` | First and last video frame of the event, counted from the start of its gameplay video, so frame `k` of the video has `frame_start` = `k`. |
 | `button` | For an `Action/*` event, the controller button that was pressed, such as `A`. |
-| `stim_file` | Path of the gameplay video, on a `Repetition` row only, relative to the game's `gamelogs/` folder, or `Missing File` if the video was lost. |
+| `stim_file` | Path of the gameplay video, populated on a `Repetition` row only, relative to the game's `gamelogs/` folder, or `Missing File` if the video was lost. |
 
 The fMRI run has one continuous timeline, while each gameplay video starts at zero. Each event therefore has two timestamps, both in seconds. `onset` tells you how far into the fMRI run the event begins, and `onset_in_video` tells you how far into the corresponding gameplay video it begins. Each gameplay video has a `Repetition` row in the events table that links the two timelines. Its `onset` gives the video's start time within the fMRI run, and its `duration` gives the video's length. `stim_file` gives the path to the `.mp4` file containing the video and audio, and frame numbers are counted from the start of that video.
 
 ###### Event labels
 
-Across the four games there are 258 distinct game event labels, excluding controller actions and rows labeled `Repetition`. Two files describe them:
+Across the four games, there are 258 distinct game event labels excluding controller actions and rows labeled `Repetition`. Two files describe these events:
 
 - **`event_vocabulary.json`**, at the root of the repository, lists the controller actions and game events of all four games with their descriptions. The challenge baseline model uses it to build controller action and game event features that are shared across games.
 - **`task-<game>_events.json`**, at the root of each game's `gamelogs/` folder (`<game>/gamelogs/task-<game>_events.json`), describes the columns, event labels, and controller buttons of that game. Its `button` entry lists which controller button produces each controller action, for example `A` → `Action/Jump` in *Super Mario Bros.* and `B` → `Action/Jump` in *Super Mario All-Stars*. Each game also documents its labels in its own README.
@@ -336,7 +341,7 @@ Across the four games there are 258 distinct game event labels, excluding contro
 
 | Category | Labels | What it marks | Games |
 |---|---|---|---|
-| Container | `Repetition` | One row per gameplay video, with the path of its video; every other event falls inside one | all |
+| Container | `Repetition` | One row per gameplay, with the path to its video; every other event fits inside a `Repetition` | all |
 | Screens | `Screen/*` | What the screen shows; exactly one is active at any frame (`Gameplay`, `LevelIntro`, `Death`, `LevelEnd`, `Transition`, `GameOver`) | all |
 | Actions | `Action/*` | Button presses and holds, named by their function in the game | all |
 | Level progress | `LevelStarted`, `LevelRestarted`, `LevelCompleted`, `LevelExited/*` | Start, restart after a death, completion, exit through a warp | all |
@@ -350,7 +355,7 @@ Across the four games there are 258 distinct game event labels, excluding contro
 **How to read the labels.**
 
 - An **instantaneous** (point) event marks a moment and has a duration of 0 (a coin, a death). A **sustained** (duration) event lasts from its onset for its duration (button holds, screens, player states, objects on screen).
-- `Repetition` rows are containers. There is one per gameplay video, and every other event falls inside one.
+- `Repetition` rows are containers. There is one per gameplay video, and every other event fits inside a `Repetition`.
 - `Screen/*` rows say what the screen shows. They follow each other without gap or overlap from the first to the last frame of a gameplay video, so exactly one is active at any time. `Screen/Gameplay` is the time during which the player controls the character.
 - `Action/*` rows are button presses and holds, from press to release, named by what the button does in the game. A brief press can have a duration of 0.
 
@@ -358,7 +363,9 @@ Each game's README lists all its labels with their counts and meanings.
 
 ##### Gameplay video summaries (`game_replays/*_summary.json`)
 
-The `.json` files are found next to the gameplay videos, and have the naming convention `sub-<subject>_ses-<session>_task-<game>_run-<run>_level-<level>_rep-<repetition>_summary.json`, with the same naming parts as the `.mp4` files. Each file contains the metadata of one gameplay video. The fields listed here are common to the four games; each game adds its own (such as score or lives lost), listed in its README.
+Each summary file contains level-wise data for one gameplay video (e.g., level, play outcome). The fields listed here are common to the four games; each game adds its own (such as score or lives lost), listed in its README. 
+
+The `.json` files are found next to the gameplay videos, and have the naming convention `sub-<subject>_ses-<session>_task-<game>_run-<run>_level-<level>_rep-<repetition>_summary.json`, with the same naming parts as the `.mp4` files. 
 
 | Field | Meaning |
 |---|---|
@@ -374,18 +381,18 @@ The `.json` files are found next to the gameplay videos, and have the naming con
 
 ###### Protocol and level sequence
 
-The sequence of the levels played differed across phases and games. Each gameplay video's phase is stored as `Phase` in its summary. In *Super Mario Bros.* and *Super Mario Bros. 3*, subjects progressed from one world to the next during the discovery phase. During the practice phase, they replayed levels they had already encountered.
+The sequence of the levels played differed across phases and games. Each gameplay's phase is stored as `Phase` in its summary. In *Super Mario Bros.* and *Super Mario Bros. 3*, subjects progressed from one level and world to the next during the discovery phase. During the practice phase, they replayed levels they had already encountered.
 
-- ***Super Mario Bros.*** had a `discovery` phase, in which the levels were played in the game's order and each level was retried until it was cleared before moving to the next one, followed by a `practice` phase, in which the levels were selected randomly (871 / 2,344 gameplay videos).
-- ***Super Mario All-Stars*** had a `practice` phase only.
-- ***Super Mario Bros. 3*** also had a `discovery` phase, but subjects moved on to the next level after each level attempt (three lives), whether or not they cleared it. It was followed by a `practice` phase (786 / 3,245 gameplay videos).
+- ***Super Mario Bros.*** had a `discovery` phase, in which the levels were played in the game's order and each level was retried until it was cleared before moving to the next one, followed by a `practice` phase, in which the levels were presented randomly (871 / 2,344 gameplay videos).
+- ***Super Mario All-Stars*** had a `practice` phase only, in which an enhanced version of the 22 *Super Mario Bros.* levels were presented randomly.
+- ***Super Mario Bros. 3*** also had a `discovery` phase, but subjects moved on to the next level after each level attempt (three lives), whether or not they cleared it. It was followed by a `practice` phase (786 / 3,245 gameplay videos) of randomly presented levels.
 - ***Shinobi III*** had a self-paced training phase outside the scanner. In the scanner, the three levels were played in a fixed order, in a loop (levels 1, 4, 5); its `Phase` field is `null`.
 
 The games were recorded in the order *Shinobi III*, *Super Mario Bros.*, *Super Mario All-Stars*, *Super Mario Bros. 3*.
 
 ##### Low-level features (`game_replays/*_lowlevel.npy`)
 
-The `.npy` files are found next to the gameplay videos, and have the naming convention `sub-<subject>_ses-<session>_task-<game>_run-<run>_level-<level>_rep-<repetition>_lowlevel.npy`, with the same naming parts as the `.mp4` files. Each file contains three features computed on the gameplay video, with one value per video frame, stored in a dictionary:
+Each low-level feature file contains three features computed on the gameplay video, with one value per video frame, stored in a dictionary:
 
 ```python
 import numpy as np
@@ -395,6 +402,8 @@ features["luminance"]        # mean brightness of the frame
 features["optical_flow"]     # amount of motion between this frame and the previous one
 features["audio_envelope"]   # loudness of the audio during the frame
 ```
+
+The `.npy` files are found next to the gameplay videos, and have the naming convention `sub-<subject>_ses-<session>_task-<game>_run-<run>_level-<level>_rep-<repetition>_lowlevel.npy`, with the same naming parts as the `.mp4` files.
 
 #### fMRI
 
@@ -409,7 +418,7 @@ The fMRI responses are saved in `.h5` files, one file per subject and model trai
 - **`subject`:** Number indicating the subject (`01`, `02`, `03`, `05` or `06`).
 - **`game`:** String indicating the model training game (`mario`, `mario3` or `shinobi`).
 
-Each `.h5` file consists of multiple datasets, one per fMRI run, where every dataset is a 2D `float32` array of shape `(N samples, 1,134 parcels)`. The fMRI responses were collected with a repetition time (TR) of 1.49 seconds, meaning that one fMRI sample was recorded every 1.49 seconds. The number of samples varies from run to run, depending on the run's duration. The datasets have the naming convention `ses-<session>_run-<run>`, where:
+Each `.h5` file consists of multiple timeseries, one per fMRI run, where every timeseries is a 2D `float32` array of shape `(N samples, 1,134 parcels)`. The fMRI responses were collected with a repetition time (TR) of 1.49 seconds, meaning that one fMRI sample was recorded every 1.49 seconds. The number of samples varies from run to run, depending on the run's duration. The datasets have the naming convention `ses-<session>_run-<run>`, where:
 
 - **`session`:** Number indicating the scanning session.
 - **`run`:** Number indicating the fMRI run within the session.
@@ -430,16 +439,27 @@ print(responses.shape)  # (number of samples in the fMRI run, 1134)
 ```
 
 > [!CAUTION]
-> **MISSING fMRI DATA:** fMRI data are missing for some subjects and sessions. The game READMEs list the missing data for each game:
->
-> - [*Super Mario Bros.*](mario/README.md)
-> - [*Super Mario Bros. 3*](mario3/README.md)
-> - [*Shinobi III: Return of the Ninja Master*](shinobi/README.md)
-> - [*Super Mario All-Stars*](mariostars/README.md)
+> **MISSING fMRI DATA:** 
+
+A few gameplays were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894s, i.e. 600 BOLD samples acquired every 1.49s), meaning that the tail end of those gameplays does not have corresponding BOLD data (the play finished after the scanner offset). These levels, and the number of BOLD samples missing to achieve full game coverage, are listed in the table below.
+
+| Game | Subject | Session | Run | Level | Repetition | Missing BOLD samples |
+|---|---|---|---|---|---|---|
+| shinobi | sub-02 | ses-013 | run-02 | level-1 | rep-002 | 2 |
+| mario | sub-05 | ses-011 | run-04 | level-w8l2 | rep-001 | 44 |
+| mario3 | sub-01 | ses-016 | run-03 | level-w6l5 | rep-002 | 32 |
+| mario3 | sub-01 | ses-017 | run-02 | level-w6l5 | rep-002 | 24 |
+| mario3 | sub-02 | ses-019 | run-01 | level-w6l5 | rep-002 | 10 |
+| mario3 | sub-05 | ses-002 | run-05 | level-w6l5 | rep-001 | 2 |
+| mariostars | sub-05 | ses-003 | run-07 | level-w8l2 | rep-002 | 5 |
+
+
 
 ##### Brain atlases (`atlases/`)
 
-The brain atlases are found at `../atlases/`. The [CNeuroMod 2026 atlas](https://docs.cneuromod.ca/contents/timeseries.html#file-details) combines 996 cortical parcels from Schaefer 1000 (7 networks; [Schaefer et al., 2018](https://doi.org/10.1093/cercor/bhx179)), 50 subcortical parcels from Tian S3 ([Tian et al., 2020](https://doi.org/10.1038/s41593-020-00711-6)), and 88 cerebellar parcels from Nettekoven Asym 128 ([Nettekoven et al., 2024](https://doi.org/10.5281/zenodo.12976154)), providing full grey matter coverage at a high spatial resolution. Time series were extracted using each subject's grey-matter-masked version of the atlas. The folder contains:
+The [CNeuroMod 2026 atlas](https://docs.cneuromod.ca/contents/timeseries.html#file-details) was used to assign brain voxels to parcels in the fMRI timeseries. This atlas combines 996 cortical parcels from Schaefer2018 (1000 parcels, 7 networks; [Schaefer et al., 2018](https://doi.org/10.1093/cercor/bhx179)), 50 subcortical parcels from Tian S3 ([Tian et al., 2020](https://doi.org/10.1038/s41593-020-00711-6)), and 88 cerebellar parcels from Nettekoven Asym 128 ([Nettekoven et al., 2024](https://doi.org/10.5281/zenodo.12976154)), providing full grey matter coverage at a high spatial resolution. Timeseries were extracted using a version of the atlas masked by a subject-specific grey matter mask to exclude low-signal voxels from parcel averaging. 
+
+The brain atlases are found under `../atlases/`. The folder contains:
 
 - **`tpl-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_dseg.nii.gz`:** The CNeuroMod 2026 atlas in MNI152NLin2009cAsym space, a 3D array of shape `(193 voxels, 229 voxels, 193 voxels)` with 1 mm voxels.
 - **`sub-<subject>_space-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_dseg.nii.gz`:** The grey-matter-masked atlas used for each subject. Each atlas file is a 3D array of shape `(97 voxels, 115 voxels, 97 voxels)` with 2 mm voxels, where each voxel inside a parcel is assigned that parcel's label value; zeros represent voxels outside the parcels.
@@ -462,9 +482,11 @@ The challenge submission section of the [Development Kit](TODO: Development Kit 
 
 ## 💻 Code
 
-### fMRI preprocessing
+### Data acquisition and preprocessing
 
-The [CNeuroMod time series extraction pipeline](https://docs.cneuromod.ca/contents/timeseries.html#code) contains the code used to preprocess [CNeuroMod](https://www.cneuromod.ca/)'s raw fMRI responses used in the challenge.
+Data were acquired using the PsychoPy library (https://www.psychopy.org/). The [CNeuroMod time series extraction pipeline](https://docs.cneuromod.ca/contents/timeseries.html#code) was used to extract timeseries from fMRI signal preprocessed with the fMRIprep pipeline (versions `20.2.3` for shinobi, `20.2.5` for mario, and `20.2.6` for mariostars and mario3; https://doi.org/10.1038/s41592-018-0235-4). Game annotations and game replays were produced with the CNeuroMod [videogames_utils](https://github.com/courtois-neuromod/videogames_utils) library.
+
+All [CNeuroMod](https://www.cneuromod.ca/) data acquisition and data preprocessing scripts are available on the CNeuroMod GitHub (https://github.com/courtois-neuromod)
 
 ### Challenge baseline encoding model
 
