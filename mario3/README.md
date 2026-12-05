@@ -1,107 +1,167 @@
-# Mario 3
+# Super Mario Bros. 3 (`mario3`)
 
-Five subjects of the Courtois NeuroMod project played 80 levels of *Super Mario Bros. 3* (Nintendo, 1988; NES) in the MRI scanner. It was the last of the four games to be acquired, after Mario and Mario All-Stars.
+*Super Mario Bros. 3* is a side-scrolling platformer released by Nintendo for the Nintendo Entertainment System (NES) in 1988. Five subjects of the Courtois NeuroMod Project (CNeuroMod) played 80 levels of the game in the MRI scanner. It was the last of the four games to be acquired, after *Super Mario Bros.* and *Super Mario All-Stars*.
 
-Role in the challenge: **model training**: gameplay data and fMRI responses are released.
+<p align="center">
+  <img src="game_overview_mario3.png" alt="Super Mario Bros. 3 levels and sessions" width="100%">
+</p>
 
-## At a glance
+*Top, one frame from a sub-01 gameplay video of each included level. Bottom, the levels each subject played in each scanning session, with levels as rows (grouped by world) and sessions as columns. The darkest shade marks the first session in which a level appears, and lighter shades give the number of gameplay videos in that session. A level's first appearance in the data does not show whether the subject had played it before.*
 
-| | |
+## Dataset at a glance
+
+| Field | Dataset |
 |---|---|
 | Game | *Super Mario Bros. 3* (Nintendo, 1988) |
-| Console | Nintendo Entertainment System (NES) |
-| Subjects | 01, 02, 03, 05, 06 |
-| Sessions | 89 |
-| Runs | 332 |
+| Game identifier and platform | `SuperMarioBros3-Nes` (Nintendo Entertainment System, NES) |
+| Subjects | `sub-01`, `sub-02`, `sub-03`, `sub-05`, `sub-06` |
+| Scanning sessions | 89 |
+| fMRI runs | 332 |
 | Levels | 80 |
-| Repetitions with a recording | 4,031 |
-| Repetitions without a recording | 358 |
+| Gameplay videos with a recording | 4,031 (one gameplay video = one life; 1,574 level attempts) |
+| Gameplay videos without a recording | 358 |
 | Hours of gameplay | 40.7 |
-| Median repetition length | 24 s (from 4 to 395 s) |
+| Hours of fMRI | 47.0 |
+| Median gameplay video length | 24 s (from 4 to 395 s) |
+| Data streams | Gameplay video with audio, controller actions, game events, fMRI |
+| Video frame rate | 60.0998 frames per second (the console's native rate) |
+| fMRI repetition time (TR) | 1.49 s |
 | Event rows | 337,657 |
-| Labels | 220 (6 actions, 213 game events, and `Repetition`) |
+| Labels | 220 (6 controller actions, 213 game events, and `Repetition`) |
 
-| Subject | Sessions | Runs | Repetitions | Hours of gameplay |
-|---|---:|---:|---:|---:|
-| sub-01 | 23 | 66 | 643 | 8.1 |
-| sub-02 | 19 | 72 | 973 | 8.2 |
-| sub-03 | 19 | 73 | 975 | 8.7 |
-| sub-05 | 10 | 65 | 996 | 8.6 |
-| sub-06 | 18 | 56 | 444 | 7.2 |
+> [!IMPORTANT]
+> **MISSING INFORMATION (TO DO):**
+>
+> - Please confirm the video frame rate above. The four games currently give three different rates (60, 60.0988 and 60.0998 frames per second), and the NES and SNES both run at about 60.0988 Hz.
 
-## The game
+> [!NOTE]
+> **What sets *Super Mario Bros. 3* apart**
+>
+> - **Levels and gameplay videos.** One gameplay video is one life, so a level attempt can span several gameplay videos. The game has far more levels than the other games (80), and its gameplay videos are short (median 24 s).
+> - **Annotations.** The largest game-event vocabulary of the four games, with 213 labels. 182 of them occur in no other game, so an encoding model trained on the other games has never seen them.
+> - **Missing gameplay videos.** 358 gameplay videos have no recording.
+>
+> **Is anything missing here? Please add further differences from the other games.**
 
-Super Mario Bros. 3 keeps the character and the core controls of Super Mario Bros. and adds new mechanics, longer and more varied levels, and boss fights.
+> [!NOTE]
+> **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 8](#8-challenge-split).
+
+---
+
+## 1. About the game
+
+The player controls Mario through a series of themed worlds on his way to confront Bowser and rescue Princess Peach. In the original game, a world map connects the individual levels; within each level, the player navigates platforms and hazards while avoiding or defeating enemies. Running and jumping remain central, but power-ups introduce additional ways to move and attack, including a raccoon form that allows brief flight and a slower descent. Coins and items can be collected along the way, and some objects, such as enemy shells, can be picked up and thrown. Most regular levels end at a goal card, while fortresses and airships include boss encounters. Taking damage while small, falling into a pit or running out of time costs a life.
+
+*Super Mario Bros. 3* keeps the character and the core controls of *Super Mario Bros.* and adds new mechanics, longer and more varied levels, and boss fights.
 
 - **Controls.** Directional pad (left, right, up, down), a jump button and a run button. The run button also throws fireballs, carries shells and, with some suits, attacks with the tail.
-- **Player forms.** Besides Small, Super, Fire and the star, the game has suits with their own abilities: Raccoon and Tanooki (flight after a run-up, tail attack, statue form for Tanooki), Frog, and Kuribo's Shoe. A hit in a suit brings the player back to Super.
+- **Player forms.** Besides Small, Super, Fire and the star, the game has suits with their own abilities, Raccoon and Tanooki (flight after a run-up, tail attack, statue form for Tanooki), Frog, and Kuribo's Shoe. A hit in a suit brings the player back to Super.
 - **Other new mechanics.** P-Switches (temporarily change blocks and coins), levels that scroll on their own, levels that scroll vertically, shells that can be kicked, and a goal card to grab at the end of each level.
-- **Levels.** 80 levels across the eight worlds. Each level was loaded directly: the world map is not played. Levels are named `w<world>l<level>` in file names, with names for the special stages (`Fortress`, `Tower`, `Airship`, `PiranhaPlant`, numbered when a world has several):
 
-  | World | Levels |
-  |---|---|
-  | 1 | 1–6, Fortress, Airship |
-  | 2 | 1–5, Fortress, Airship |
-  | 3 | 1–9, Fortress 1–2, Airship |
-  | 4 | 1–6, Fortress 1–2, Airship |
-  | 5 | 1–9, Fortress 1–2, Tower, Airship |
-  | 6 | 1–10, Fortress 1–3, Airship |
-  | 7 | 1–9, Fortress 1–2, Piranha Plant 1–2, Airship |
-  | 8 | 1–2, Fortress |
+## 2. Subjects and gameplay protocol
 
-  Fortresses and airships include their boss fights.
+| Subject | Scanning sessions | fMRI runs | Gameplay videos | Hours of gameplay | Hours of fMRI |
+|---|---:|---:|---:|---:|---:|
+| sub-01 | 23 | 66 | 643 | 8.1 | 9.4 |
+| sub-02 | 19 | 72 | 973 | 8.2 | 9.9 |
+| sub-03 | 19 | 73 | 975 | 8.7 | 10.1 |
+| sub-05 | 10 | 65 | 996 | 8.6 | 9.4 |
+| sub-06 | 18 | 56 | 444 | 7.2 | 8.3 |
 
-## Protocol
+The levels were presented in two phases.
 
-A **run** is one continuous fMRI acquisition (about 8 minutes at the median; run length varies more than in the other games, and a few runs are very short). **In this dataset one repetition is one life**, not one attempt as in the other games: each life has its own video, its own summary file and its own `Repetition` row. Every life starts at the beginning of the level as small Mario: power-ups are not kept from one life to the next. A run holds 1 to 25 repetitions (median 12).
+- **Discovery.** Every level was played in the game's order, with one level attempt per level. The subject moved on to the next level after the attempt, whether or not the level was completed. 786 gameplay videos.
+- **Practice.** Levels were presented in a pseudo-random order, so that every level was played once before any level was repeated. 3,245 gameplay videos.
 
-An **attempt** at a level is a series of up to three lives in a row; it ends when the level is completed or the third life is lost. The first life of an attempt carries a `LevelStarted` event and the following lives a `LevelRestarted` event, which is how lives can be grouped into attempts (1,574 attempts in total).
+The phase of each gameplay video is given in its summary file (`Phase`). A few deviations exist. sub-03 started the game order again from `w1l1` in their second session, and sub-05 replayed the 7 levels of one fMRI run in the next run (`ses-002`, `run-05` and `run-06`). Both then continued in the game's order until all 80 levels had been played. For these two subjects, `Phase` already switches to `practice` at the replay, so the first play of 52 levels (sub-03) and 25 levels (sub-05) is in gameplay videos marked `practice`. During practice, the level order was sometimes restarted (for instance after an interrupted session), so some levels were repeated before all 80 had been played.
 
-The levels were presented in two phases:
+> [!IMPORTANT]
+> **MISSING INFORMATION (TO DO):**
+>
+> - Please add familiarization (home training, orientation phase).
+> - Please add the instructions given to subjects.
+> - Please add what happens after a game over.
+> - Please add prior familiarity with the game, if documented.
 
-- **Discovery.** Every level was played in the game's order, with one attempt per level: the subject moved on to the next level after the attempt, whether or not the level was completed. 786 repetitions.
-- **Practice.** Levels were presented in a pseudo-random order, so that every level was played once before any level was repeated. 3,245 repetitions.
+> [!NOTE]
+> **Across games.** All five subjects played the three Mario games. Only `sub-01`, `sub-02` and `sub-06` also played *Shinobi III*.
 
-The phase of each repetition is given in its summary file (`Phase`). A few deviations exist: during discovery, sub-03 replayed the first 13 levels in their second session and sub-05 replayed 7 levels in one run; during practice, the level order was sometimes restarted (for instance after an interrupted session), so some levels were repeated before all 80 had been played.
+## 3. Recording and processing
 
-## Files of this game
+Subjects played the emulated NES game in the scanner. The acquisition and the fMRI preprocessing are the same for all games and are described in the [main README](../README.md). What is specific to this game:
 
-The folder layout, the file formats and the columns are the same for the four games: see "Data format" in the [main README](../README.md). What is specific to this game:
-
-- **Parcellated BOLD.** 332 runs, one array per run. Runs have 21 to 600 volumes (median 325).
+- **Parcellated BOLD.** 332 fMRI runs, one array per run. Runs have 21 to 600 volumes (median 325).
 - **Videos.** 240 × 224 pixels, 60.0998 frames per second (the console's native rate), with the game's audio (stereo, 44.1 kHz).
 - **Timing.** Onsets and durations are computed at 60.0998 frames per second, the rate at which the game was displayed and the rate of the videos.
-- **Repetitions without a recording.** 358 repetitions have `Missing File` in `stim_file` (see the main README).
-- **Repetition summaries.** Besides the fields common to all games, the summary files of this game have:
 
-  | Field | Meaning |
-  |---|---|
-  | `ScoreGained` | Points gained during the repetition. |
-  | `HitsTaken` | Hits that cost a power-up or a life. Falls and timeouts are not hits. |
-  | `EnemiesStomped` | Number of enemies defeated by jumping on them. |
-  | `CoinsCollected` | Number of coins collected. |
-  | `PowerupsCollected` | Number of power-ups collected. |
-  | `StarsCollected` | Number of stars collected. |
-  | `BricksSmashed` | Number of bricks smashed. |
-  | `DistanceTraveled` | Horizontal distance covered in the level, in pixels. |
-  | `AverageSpeed` | `DistanceTraveled` / `Duration`, in pixels per second. |
-  | `FinalTimer` | Value of the level timer at the end of the repetition. |
-  | `FinalForm` | Form of the player at the end of the repetition (e.g. `small`). |
-  | `FlightsActivated` | Number of flights started. |
-  | `KuriboShoeUses` | Number of times Kuribo's Shoe was used. |
-  | `MaxPMeter` | Highest value reached by the run-up meter that allows flight. |
+> [!IMPORTANT]
+> **MISSING INFORMATION (TO DO):**
+>
+> - Please confirm whether the acquisition, the fMRI preprocessing or the emulator settings of this game differ from the other games.
+> - Please add the in-scanner controller.
+> - Please add how the videos and annotations were produced.
 
-  `Phase` is `discovery` or `practice`. `Outcome` counts in this dataset: `failed/killed` 2,738, `failed/fall` 926, `cleared` 277, `incomplete/interrupted` 71, `failed/timeout` 19.
+## 4. Levels, attempts, and gameplay videos
 
-## Annotations
+```text
+sub-01                              subject
+└── ses-001                         scanning session, one visit to the scanner
+    ├── run-01                      fMRI run, one continuous scan
+    │   ├── w1l1 rep-000   46 s     gameplay video = one life
+    │   ├── w1l2 rep-000    9 s
+    │   ├── w1l2 rep-001   24 s
+    │   ├── w1l2 rep-002   22 s
+    │   ├── w1l3 rep-000   38 s
+    │   ├── w1l4 rep-000   64 s
+    │   ├── w1l4 rep-001   73 s
+    │   └── … 10 gameplay videos of 5 levels
+    └── run-02
+        ├── w1l5 rep-000    7 s
+        ├── w1l6 rep-000   28 s
+        ├── w1l6 rep-001   53 s
+        └── … 11 gameplay videos of 5 levels
+```
 
-The conventions of the labels (families, point and duration events, `Repetition`, `Screen/*` and `Action/*` rows) are described under "Annotations" in the [main README](../README.md). The tables below list every label of this game. **Count** is the number of events with that label in this dataset. In the labels written with `<enemy>`, `<item>`, `<projectile>` or `<card>`, that part is replaced by the name of an object, e.g. `EnemyOnScreen/Goomba`.
+| Unit | Meaning |
+|---|---|
+| Scanning session | One visit to the scanner, containing several fMRI runs |
+| fMRI run | One continuous fMRI scan (about 8 minutes at the median), containing several gameplay videos |
+| Level | A game environment that can be played repeatedly across fMRI runs and sessions |
+| Gameplay video | One `.mp4` file, marked by a `Repetition` row in the events table; one life in this game |
+
+An fMRI run lasts about 8 minutes at the median. Run length varies more than in the other games, and a few runs are very short. **In this game, one gameplay video is one life**, not one level attempt as in the other games. Each life has its own video, its own summary file and its own `Repetition` row. Every life starts at the beginning of the level as small Mario, and power-ups are not kept from one life to the next. An fMRI run holds 1 to 25 gameplay videos (median 12).
+
+A level attempt is a series of up to three lives in a row. It ends when the level is completed or the third life is lost. The first life of an attempt carries a `LevelStarted` event and the following lives a `LevelRestarted` event, which is how lives can be grouped into level attempts (1,574 level attempts in total). `rep-NNN` counts the gameplay videos of a level within a session.
+
+80 levels across the eight worlds were used. Each level was loaded directly, and the world map is not played. Levels are named `w<world>l<level>` in file names, with names for the special stages (`Fortress`, `Tower`, `Airship`, `PiranhaPlant`, numbered when a world has several). Level IDs therefore have the form `w<world>l<n>`, plus `w<world>lFortress[<n>]`, `w<world>lAirship`, `w5lTower` and `w7lPiranhaPlant<n>`.
+
+| World | Levels |
+|---|---|
+| 1 | 1–6, Fortress, Airship |
+| 2 | 1–5, Fortress, Airship |
+| 3 | 1–9, Fortress 1–2, Airship |
+| 4 | 1–6, Fortress 1–2, Airship |
+| 5 | 1–9, Fortress 1–2, Tower, Airship |
+| 6 | 1–10, Fortress 1–3, Airship |
+| 7 | 1–9, Fortress 1–2, Piranha Plant 1–2, Airship |
+| 8 | 1–2, Fortress |
+
+Fortresses and airships include their boss fights.
+
+> [!NOTE]
+> **Across games.** In the other games, one gameplay video is one level attempt. Compare level attempt counts with level attempt counts, or use gameplay and fMRI duration to compare data amounts.
+
+## 5. Controller actions and game events
+
+Controller actions describe player inputs; game events describe states or changes in the game. The `Repetition` rows mark gameplay videos and are not controller actions or game events. There are 213 game-event labels, documented in `gamelogs/task-mario3_events.json`.
+
+The conventions of the labels (families, point and duration events, `Repetition`, `Screen/*` and `Action/*` rows) are described under "Event labels" in the [main README](../README.md). The tables below list every label of this game. **Count** is the number of events with that label in this dataset. In the labels written with `<enemy>`, `<item>`, `<projectile>` or `<card>`, that part is replaced by the name of an object, e.g. `EnemyOnScreen/Goomba`.
 
 **Container**
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
-| `Repetition` | 4,389 | duration | One repetition, from its first to its last frame. Carries the path of its video in `stim_file`; every other event falls inside one. |
+| `Repetition` | 4,389 | duration | One gameplay video, from its first to its last frame. Carries the path of its video in `stim_file`; every other event falls inside one. |
 
 **Screens**
 
@@ -326,10 +386,63 @@ Goal cards of this game (3), with the count of each label. The label is the colu
 | `PSwitchExpired` | 67 | point | The P-Switch effect wears off and the coins turn back into bricks. |
 | `AutoScrollStarted` | 955 | point | The screen starts scrolling on its own and pushes the player forward. |
 
-## Good to know
+> [!NOTE]
+> **Across games.** *Super Mario Bros. 3* has more game-event labels than the other games, including detailed enemy and projectile categories. Use an explicit vocabulary mapping or shared representation when combining games.
 
-- 358 repetitions have no recording (`Missing File`, see above), so some attempts are incomplete in the files.
-- The level is completed when the goal card is collected (`LevelCompleted`, with `GoalCardCollected/*` naming the card). Most repetitions end with a death: 277 of 4,031 are `cleared`.
-- 71 repetitions have the outcome `incomplete/interrupted`: the recording stopped before the life ended, usually because the run ended.
+## 6. Files and naming
+
+The folder layout, the file formats and the columns are the same for the four games (see "Data description" in the [main README](../README.md)). What is specific to this game:
+
+- **Gameplay videos without a recording.** 358 gameplay videos have `Missing File` in `stim_file` (see the main README).
+- **Gameplay video summaries.** Besides the fields common to all games, the summary files of this game have the following fields.
+
+  | Field | Meaning |
+  |---|---|
+  | `ScoreGained` | Points gained during the gameplay video. |
+  | `HitsTaken` | Hits that cost a power-up or a life. Falls and timeouts are not hits. |
+  | `EnemiesStomped` | Number of enemies defeated by jumping on them. |
+  | `CoinsCollected` | Number of coins collected. |
+  | `PowerupsCollected` | Number of power-ups collected. |
+  | `StarsCollected` | Number of stars collected. |
+  | `BricksSmashed` | Number of bricks smashed. |
+  | `DistanceTraveled` | Horizontal distance covered in the level, in pixels. |
+  | `AverageSpeed` | `DistanceTraveled` / `Duration`, in pixels per second. |
+  | `FinalTimer` | Value of the level timer at the end of the gameplay video. |
+  | `FinalForm` | Form of the player at the end of the gameplay video (e.g. `small`). |
+  | `FlightsActivated` | Number of flights started. |
+  | `KuriboShoeUses` | Number of times Kuribo's Shoe was used. |
+  | `MaxPMeter` | Highest value reached by the run-up meter that allows flight. |
+
+  `Phase` is `discovery` or `practice`. `Outcome` counts in this dataset are `failed/killed` 2,738, `failed/fall` 926, `cleared` 277, `incomplete/interrupted` 71 and `failed/timeout` 19.
+
+## 7. Data completeness and limitations
+
+- 358 gameplay videos have no recording (`Missing File`, see above), so some level attempts are incomplete in the files.
+- The level is completed when the goal card is collected (`LevelCompleted`, with `GoalCardCollected/*` naming the card). Most gameplay videos end with a death, and 277 of 4,031 are `cleared`.
+- 71 gameplay videos have the outcome `incomplete/interrupted`. The gameplay video stopped before the life ended, usually because the fMRI run ended.
 - Because the game scrolls vertically, an object counts as on screen only when it is inside the picture both horizontally and vertically.
 - The suit rows (`PlayerState/Small`, `Super`, `Fire`, `Raccoon`, `Frog`, `Tanooki`) are mutually exclusive; `PlayerState/Flying`, `Statue`, `KuriboShoe`, `Star` and `HitRecovery` can overlap them.
+
+> [!IMPORTANT]
+> **MISSING INFORMATION (TO DO): MISSING DATA.** The main README points here for the list of missing data. Please add, for each subject, the 358 gameplay videos without a recording and the fMRI runs that are missing or incomplete (for example, gameplay without fMRI or fMRI without gameplay), with the reason where known, and any other known data issues.
+
+## 8. Challenge split
+
+**Challenge role.** *Super Mario Bros. 3* is one of the three model training games, together with *Super Mario Bros.* and *Shinobi III*. Its gameplay data and fMRI responses are released.
+
+## 9. References and related documentation
+
+- [Main README](../README.md) of the release, with the comparison of all four games and the challenge split
+- [Challenge website](https://algonautsproject.com/2027/)
+- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](TODO: paper link)
+- [Development Kit](TODO: Development Kit link)
+- **Source project.** [Courtois NeuroMod (CNeuroMod)](https://www.cneuromod.ca/)
+- **Dataset paper.** Paugam F, Pinsard B, St-Laurent M, Lajoie G, Bellec L (2025). Training neural networks from scratch in a videogame leads to brittle brain encoding. *bioRxiv*. [https://doi.org/10.1101/2025.11.28.691119](https://doi.org/10.1101/2025.11.28.691119)
+
+> [!IMPORTANT]
+> **MISSING INFORMATION (TO DO):**
+>
+> - Please confirm that the dataset paper above also covers *Super Mario Bros. 3*.
+> - Please add the CNeuroMod source dataset and its citation.
+> - Please add a gameplay reference for the original NES game.
+> - Please add the release version.
