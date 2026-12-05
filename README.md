@@ -34,9 +34,9 @@ The challenge has two competitive phases. During the Development Phase, challeng
 
 | Phase | Dates | Test data (fMRI withheld) | Submissions per team |
 |---|---|---|---|
-| Development | Dec 14, 2026 – Jun 13, 2027 | ID game (*Super Mario All-Stars*) | Unlimited |
-| Generalization | Jun 14 – Jun 20, 2027 | OOD games (hidden) | Up to 10 |
-| Post-Challenge | Jun 21, 2027 – Indefinite | ID and OOD games, separate leaderboards | Unlimited |
+| Development Phase | Dec 14, 2026 – Jun 13, 2027 | ID game (*Super Mario All-Stars*) | Unlimited |
+| Generalization Phase | Jun 14 – Jun 20, 2027 | OOD games (hidden) | Up to 10 |
+| Post-Challenge Phase | Jun 21, 2027 – Indefinite | ID and OOD games, separate leaderboards | Unlimited |
 
 #### Development Phase (6 months)
 
@@ -310,7 +310,7 @@ The `.tsv` files are found at `../<game>/gamelogs/sub-<subject>/ses-<session>/ga
 
 Each **row** of the `.tsv` file indicates a timed occurence within the run that matches one of three types:
 
-- **`Repetition` rows** mark level gameplays within the run. Each gameplay has one `Repetition` row, which gives its start time (`onset`) within the fMRI run, its duration (`duration`) and the path to its video file (`stim_file`). A gameplay with a video that was lost keeps its `Repetition` row to mark its onset, with `Missing File` replacing the video file path under `stim_file`, and no additional events (e.g., controller actions) listed under it (see the note on missing gameplay videos above).
+- **`Repetition` rows** mark level gameplay videos within the run. Each gameplay video has one `Repetition` row, which gives its start time (`onset`) within the fMRI run, its duration (`duration`) and the path to its video file (`stim_file`). A gameplay with a video that was lost keeps its `Repetition` row to mark its onset, with `Missing File` replacing the video file path under `stim_file`, and no additional events (e.g., controller actions) listed under it (see the note on missing gameplay videos above).
 - **Controller actions** indicates the subject's button presses and holds, including directional inputs. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
 - **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. Some game events are instantaneous; others describe sustained states. In *Super Mario Bros. 3*, where each life is saved as a separate gameplay video, `LevelStarted` marks the start of the level attempt and `LevelRestarted` marks the start of the next life.
 
