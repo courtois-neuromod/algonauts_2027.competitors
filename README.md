@@ -292,10 +292,7 @@ The file name without `.mp4` is the gameplay video's **recording ID** (e.g., `su
 
 
 > [!CAUTION]
-> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplay videos were lost during data collection. For these intervals, the fMRI responses are available, but there is no video, no summary and no game event annotation. The game READMEs list the missing gameplay videos for each game (TODO: fix for accuracy, the game readmes don't include missing level list at the moment):
->
-> - [*Super Mario Bros. 3*](mario3/README.md)
-> - [*Shinobi III: Return of the Ninja Master*](shinobi/README.md)
+> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplay videos were lost during data collection. For these intervals, the fMRI responses are available, but there is no video, no summary and no game event annotation. Gameplays with missing videos are identified with the `Missing File` tag in the events tables (see below).
 
 ##### Events tables (`game_events/*_desc-annotated_events.tsv`)
 
