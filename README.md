@@ -277,7 +277,7 @@ The gameplay data of the Algonauts 2027 challenge consist of gameplay videos (`.
 
 Each gameplay video is an `.mp4` file containing both video and audio. In *Super Mario Bros.*, *Super Mario All-Stars*, and *Shinobi III*, each gameplay video covers one level attempt, from the start of the level until the subject clears it or runs out of lives. In *Super Mario Bros. 3*, each life is saved as a separate video. For example, if a subject loses their first life and clears the level on their second, the two videos belong to the same attempt. See the game-specific documentation for further information.
 
-The video shows the game screen as the subject saw it. The frame size depends on the game. *Super Mario Bros.* and *Shinobi III* videos are at 60 frames per second; *Super Mario All-Stars* and *Super Mario Bros. 3* videos are at the consoles' native rate, about 60.1 frames per second. The audio is the game sound as the subject heard it, in stereo at 44.1 kHz.
+The video shows the game screen as the subject saw it. The frame size and rate depends on the game. *Super Mario Bros.* and *Shinobi III* videos are at 60 frames per second; *Super Mario All-Stars* and *Super Mario Bros. 3* videos are at the consoles' native rate, about 60.1 frames per second. The audio is the game sound as the subject heard it, in stereo at 44.1 kHz.
 
 The `.mp4` files are found at `../<game>/gamelogs/sub-<subject>/ses-<session>/game_replays/`, and have the naming convention `sub-<subject>_ses-<session>_task-<game>_run-<run>_level-<level>_rep-<repetition>_recording.mp4`, where:
 
@@ -288,7 +288,7 @@ The `.mp4` files are found at `../<game>/gamelogs/sub-<subject>/ses-<session>/ga
 - **`level`:** String indicating the game level, such as `w1l1` for World 1, Level 1 in the Mario games, or `1` in *Shinobi III*.
 - **`repetition`:** Number counting the gameplay videos of this level within the session, across fMRI runs, starting from `000`. Each gameplay video is new gameplay, not a repeat of the same stimulus.
 
-The file name without `.mp4` is the gameplay video's **recording ID** (e.g., `sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_recording`). It identifies the gameplay video in the events table and in your submission. (TODO: fix for accuracy)
+The file name without `.mp4` is the gameplay video's **recording ID** (e.g., `sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_recording`). It identifies the gameplay video in your submission.
 
 
 > [!CAUTION]
