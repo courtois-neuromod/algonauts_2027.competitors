@@ -84,7 +84,7 @@ The gameplay data of the Algonauts 2027 challenge consist of audio-visual gamepl
 Gameplay was acquired with a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gameplay data were exported as `.bk2` files in a format specific to gym-retro. We used `.bk2` files to extract button presses and to regenerate gameplay videos. We also reconstructed meaningful game events and variables by mapping the console's memory addresses across game steps, a process known as RAM mining. 
 
 > [!CAUTION]
-> **RAM mining can introduce annotation errors** Reconstructing game events from combinations of RAM variables requires reverse-engineering and a certain amount of educated guessing. Despite our best efforts, this process is vulnerable to edge cases that may have escaped our validation process. While the current set of game annotations is highly predictive of the brain's response to gaming, we cannot guarantee that every annotation is fully accurate in all cases. 
+> **RAM mining can introduce annotation errors.** Reconstructing game events from combinations of RAM variables requires reverse-engineering and a certain amount of educated guessing. Despite our best efforts, this process is vulnerable to edge cases that may have escaped our validation process. While the current set of game annotations is highly predictive of the brain's response to gaming, we cannot guarantee that every annotation is fully accurate in all cases. 
 
 ##### Gameplay videos (`game_replays/*_recording.mp4`)
 

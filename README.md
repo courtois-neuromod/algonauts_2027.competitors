@@ -199,7 +199,7 @@ and then download the new data with `datalad get`, as explained above.
 
 ### Data acquisition and preprocessing
 
-Tasks and data acquisition were based on the PsychoPy library (https://www.psychopy.org/). Gameplay was acquired using a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gym-retro integrates console emulators via the [Libretro API](https://www.libretro.com/index.php/api/). This setup allows to play retro games from saved states and provides access to the game’s rapid-access memory (RAM) through a Python API. 
+Tasks and data acquisition were managed with the PsychoPy library (https://www.psychopy.org/). Gameplay was acquired using a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gym-retro integrates console emulators via the [Libretro API](https://www.libretro.com/index.php/api/). This setup allows to play retro games from saved states and provides access to the game’s rapid-access memory (RAM) through a Python API. 
 
 Gaming responses were acquired with a custom MRI-compatible videogame controller.
 
