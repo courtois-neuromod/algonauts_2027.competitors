@@ -185,7 +185,7 @@ The `.json` files are found next to the gameplay videos, and have the naming con
 | `IndexInRun` | Position of the gameplay video among logged videos in its fMRI run, from 0 (including missing files). |
 | `IndexGlobal`, `IndexLevel` | Position among all gameplay videos of the subject, and among those of this level, in the order they were played, from 0. |
 | `Phase` | Data collection phase (`discovery`, `practice`, or `null` when the game has no phases; see below). |
-| `Outcome` | How play ended in this video, as `cleared` (level completed), `failed/killed` (killed by an enemy), `failed/fall` (fell into a pit), `failed/timeout` (time ran out), `incomplete/warp` (left through a warp zone), `incomplete/interrupted` (the video stopped before the end). |
+| `Outcome` | How play ended in this video, as `cleared` (level completed) or `failed` (either killed by an enemy, fell into a pit or ran out of time). |
 | `Duration`, `FrameCount` | Length of the gameplay video, in seconds and in video frames. |
 
 
