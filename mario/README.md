@@ -1,12 +1,12 @@
 # Super Mario Bros. (`mario`)
 
-*Super Mario Bros.* is a side-scrolling platformer released by Nintendo for the Nintendo Entertainment System (NES) in 1985. Five subjects of the Courtois NeuroMod Project (CNeuroMod) played 22 levels of the game in the MRI scanner.
+*Super Mario Bros.* is a side-scrolling platformer released by Nintendo for the Nintendo Entertainment System (NES) in 1985. Five subjects from the Courtois NeuroMod Project (CNeuroMod) played 22 levels of the game in the MRI scanner.
 
 <p align="center">
   <img src="game_overview_mario.png" alt="Super Mario Bros. levels and sessions" width="100%">
 </p>
 
-*Top, one frame from a sub-01 gameplay video of each included level. Bottom, the levels each subject played in each scanning session, with levels as rows (grouped by world) and sessions as columns. The darkest shade marks the first session in which a level appears, and lighter shades give the number of gameplay videos in that session. A level's first appearance in the data does not show whether the subject had played it before.*
+*Left, one frame from a sub-01 gameplay video for each included level. Right, the levels each subject played in each scanning session, with levels as rows (grouped by world) and sessions as columns. The darkest shade marks the first session in which a level appears, and lighter shades give the number of gameplay videos in that session. A level's first appearance in the data does not show whether the subject had played it before.*
 
 ## Dataset at a glance
 
@@ -28,18 +28,11 @@
 | Event rows | 577,702 |
 | Labels | 73 (6 controller actions, 66 game events, and `Repetition`) |
 
-> [!IMPORTANT]
-> **MISSING INFORMATION (TO DO):**
->
-> - Please confirm the video frame rate above. The four games currently give three different rates (60, 60.0988 and 60.0998 frames per second), and the NES and SNES both run at about 60.0988 Hz.
-
 > [!NOTE]
 > **What sets *Super Mario Bros.* apart**
 >
-> - **Levels.** The same 22 levels as *Super Mario All-Stars*, which remakes this game.
+> - **Levels.** The same 22 levels as *Super Mario All-Stars*, which is a remake with updated sounds and graphics.
 > - **Size.** *Super Mario Bros.* is the largest game in the dataset by gameplay time.
->
-> **Is anything missing here? Please add further differences from the other games.**
 
 > [!NOTE]
 > **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 8](#8-challenge-split).
@@ -50,7 +43,7 @@
 
 The player controls Mario as he makes his way through the Mushroom Kingdom to rescue Princess Peach from Bowser. Each level is a course of platforms, gaps, pipes and enemies, and the immediate goal is to reach the end before the timer runs out. Mario can walk, run and jump, using well-timed jumps both to cross obstacles and to defeat many enemies by landing on them. Coins and hidden items reward exploration, while power-ups can make Mario larger or let him throw fireballs. Taking damage while small, falling into a pit or running out of time costs a life. In the levels included in this dataset, reaching the flagpole marks the end of the level.
 
-- **Controls.** Directional pad (left, right, up, down), a jump button and a run button. The run button also throws fireballs when the player is Fire Mario.
+- **Controls.** Directional pad (left, right, up, down), a jump button and a run button. The run button also throws fireballs when the player is Fire Mario. See [mario/gamelogs/task-mario_events.json](mario/gamelogs/task-mario_events.json) under `button` for the game's button-to-action mapping.
 - **Player forms.** The player starts small. A mushroom makes the player Super (one extra hit), a fire flower gives fireballs, and a star gives a short period of invincibility. A hit removes the power-up; a hit when small, or a fall into a pit, costs a life.
 
 ## 2. Subjects and gameplay protocol
@@ -68,32 +61,24 @@ The levels were presented in two phases.
 - **Discovery.** Levels were played in the game's order. Within an fMRI run, a single level was repeated until the subject completed it at least once; the next fMRI run then moved on to the next level. 871 gameplay videos.
 - **Practice.** Each fMRI run presented different levels in a pseudo-random order, and a level was not presented again until all the other levels had been played. 2,344 gameplay videos.
 
-The phase of each gameplay video is given in its summary file (`Phase`).
-
-> [!IMPORTANT]
-> **MISSING INFORMATION (TO DO):**
->
-> - Please add familiarization (home training, orientation phase).
-> - Please add the instructions given to subjects.
-> - Please add prior familiarity with the game, if documented.
+The phase of each gameplay video is given in its summary file (`Phase`). Participants were given minimal instructions to "play *Super Mario Bros.*" and no training or familiarization before completing their first session. `sub-01` and `sub-02` reported prior gaming experience but games other than *Super Mario Bros.*, `sub-03` and `sub-05` reported no or very little prior gaming experience, and `sub-06` reported very little prior gaming experience but a lot of experience with *Super Mario Bros.* as a child.
 
 > [!NOTE]
-> **Across games.** All five subjects played the three Mario games. Only `sub-01`, `sub-02` and `sub-06` also played *Shinobi III*.
+> **Across games.** All five subjects played the three Mario games. `sub-01`, `sub-02` and `sub-06` also played *Shinobi III*.
 
 ## 3. Recording and processing
 
-Subjects played the emulated NES game in the scanner. The acquisition and the fMRI preprocessing are the same for all games and are described in the [main README](../README.md). What is specific to this game:
+The acquisition and the fMRI preprocessing are the same for all games and are described in the [main README](../README.md). What is specific to this game:
 
 - **Parcellated BOLD.** 463 fMRI runs, one array per run. Runs have 407 to 600 volumes (median 440).
 - **Videos.** 240 × 224 pixels, 60 frames per second, with the game's audio (stereo, 44.1 kHz).
 - **Timing.** Onsets and durations are computed at 60 frames per second, the rate of the videos. In the later sessions the game was displayed at the console's native rate (60.0998 Hz), so in those sessions an event can come up to about 0.1 s earlier per minute of gameplay video than its onset says.
 
 > [!IMPORTANT]
-> **MISSING INFORMATION (TO DO):**
+> **MISSING INFORMATION (TODO):**
 >
-> - Please confirm whether the acquisition, the fMRI preprocessing or the emulator settings of this game differ from the other games.
-> - Please add the in-scanner controller.
-> - Please add how the videos and annotations were produced.
+> - Please confirm whether the emulator settings of this game differ from the other games.
+
 
 ## 4. Levels, attempts, and gameplay videos
 
@@ -121,16 +106,16 @@ sub-01                              subject
 
 A level attempt starts with three lives and no power-up, and ends when the level is completed or the three lives are lost. After a death, the player resumes at the start of the level, or at its checkpoint when the level has one. An fMRI run holds 3 to 12 gameplay videos (median 7). `rep-NNN` counts the gameplay videos of a level within a session.
 
-22 of the 32 levels of the game were used. Water levels and castle (boss) levels were left out because their mechanics differ from the rest of the game. Levels are named `w<world>l<level>` in file names.
+22 of the 32 levels of the game were used. Water levels and castle (boss) levels were left out because their mechanics differ from the rest of the game. Levels are named `w<world>l<level>` in file names. The levels played are indicated below, with the total number of repetitions indicated between parentheses. 
 
-- World 1: `w1l1`, `w1l2`, `w1l3`
-- World 2: `w2l1`, `w2l3`
-- World 3: `w3l1`, `w3l2`, `w3l3`
-- World 4: `w4l1`, `w4l2`, `w4l3`
-- World 5: `w5l1`, `w5l2`, `w5l3`
-- World 6: `w6l1`, `w6l2`, `w6l3`
-- World 7: `w7l1`, `w7l3`
-- World 8: `w8l1`, `w8l2`, `w8l3`
+- World 1: `w1l1` (137), `w1l2` (128), `w1l3` (136)
+- World 2: `w2l1` (126), `w2l3` (148)
+- World 3: `w3l1` (131), `w3l2` (150), `w3l3` (143)
+- World 4: `w4l1` (144), `w4l2` (138), `w4l3` (146)
+- World 5: `w5l1` (141), `w5l2` (147), `w5l3` (139)
+- World 6: `w6l1` (147), `w6l2` (134), `w6l3` (145)
+- World 7: `w7l1` (149), `w7l3` (152)
+- World 8: `w8l1` (132), `w8l2` (195), `w8l3` (207)
 
 > [!NOTE]
 > **Across games.** In *Super Mario Bros. 3*, one gameplay video is one life, not one level attempt. Use gameplay or fMRI duration to compare data amounts across games; gameplay video counts use different units.
@@ -254,6 +239,11 @@ Items of this game (4), with the count of each label. The label is the column na
 
 **Annotation limitations**
 
+> [!IMPORTANT]
+> **MISSING INFORMATION (TODO):**
+>
+> - Expand section below to describe all edge cases!
+
 - A `LevelCompleted` event records a logged completion. It can be missed when a gameplay video stops before the fade-out, so the absence of this event does not establish that the player failed.
 
 > [!NOTE]
@@ -286,9 +276,6 @@ The folder layout, the file formats and the columns are the same for the four ga
 - A Piranha Plant counts as on screen only while it is out of its pipe.
 - `FlagpoleVisible` and `CastleVisible` mark the moment the object enters the game's memory near the end of the level, which can be slightly before it is visible on screen.
 
-> [!IMPORTANT]
-> **MISSING INFORMATION (TO DO): MISSING DATA.** The main README points here for the list of missing data. Please add, for each subject, the fMRI runs and gameplay videos that are missing or incomplete (for example, gameplay without fMRI or fMRI without gameplay), with the reason where known, and any other known data issues.
-
 ## 8. Challenge split
 
 **Challenge role.** *Super Mario Bros.* is one of the three model training games, together with *Super Mario Bros. 3* and *Shinobi III*. Its gameplay data and fMRI responses are released. The in-distribution (ID) test game, *Super Mario All-Stars*, is a visually enhanced remake of *Super Mario Bros.* that updates the graphics while preserving the original levels and basic actions.
@@ -302,9 +289,14 @@ The folder layout, the file formats and the columns are the same for the four ga
 - **Source project.** [Courtois NeuroMod (CNeuroMod)](https://www.cneuromod.ca/)
 - **Dataset paper.** Paugam F, Pinsard B, St-Laurent M, Lajoie G, Bellec L (2025). Training neural networks from scratch in a videogame leads to brittle brain encoding. *bioRxiv*. [https://doi.org/10.1101/2025.11.28.691119](https://doi.org/10.1101/2025.11.28.691119)
 
+
+### Citations
+
+Original NES game:
+> - Nintendo. (1985). Super Mario Bros. [Video game]. Nintendo.
+
 > [!IMPORTANT]
 > **MISSING INFORMATION (TO DO):**
 >
 > - Please add the CNeuroMod source dataset and its citation.
-> - Please add a gameplay reference for the original NES game.
 > - Please add the release version.
