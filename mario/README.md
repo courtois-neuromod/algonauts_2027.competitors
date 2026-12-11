@@ -66,7 +66,7 @@ The player controls Mario as he makes his way through the Mushroom Kingdom to re
 | sub-05 | 22 | 97 | 616 | 17.4 | 18.3 |
 | sub-06 | 25 | 99 | 583 | 17.5 | 18.5 |
 
-Subjects were given minimal instructions to "play *Super Mario Bros.*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay video started ~6 s after the end of the previous one (except for sub-05 sessions 017-022 that featured ~3 s intervals), up until the 10-minute mark after which subjects finished the ongoing level attempt, filled out a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration.
+Subjects were given minimal instructions to "play *Super Mario Bros.*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay attempt started ~6 s after the end of the previous one (except for sub-05 sessions 017-022 that featured ~3 s intervals), up until the 10-minute mark after which subjects finished the ongoing level attempt, filled out a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration.
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The fMRI samples acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series released for this challenge.
