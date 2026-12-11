@@ -72,7 +72,7 @@ The player controls Mario through a series of themed worlds on his way to confro
 | sub-05 | 10 | 65 | 996 | 8.6 | 9.4 |
 | sub-06 | 18 | 56 | 444 | 7.2 | 8.3 |
 
-Subjects were given minimal instructions to "play *Super Mario Bros. 3*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay video (one life) started ~2 s after the end of the previous one, up until the 10-minute mark after which subjects played the ongoing level (one life), filled out a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration.
+Subjects were given minimal instructions to "play *Super Mario Bros. 3*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay attempt (one life) started ~2 s after the end of the previous one, up until the 10-minute mark after which subjects played the ongoing level (one life), filled out a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration.
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The fMRI samples acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series released for this challenge.
