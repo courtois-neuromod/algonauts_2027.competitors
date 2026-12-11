@@ -1,6 +1,6 @@
 ## 🧠 The Algonauts 2027 dataset
 
-The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controller actions and game events while five subjects played the four retro video games [*Super Mario Bros.*](mario/README.md) (NES), [*Super Mario Bros. 3*](mario3/README.md) (NES), [*Shinobi III: Return of the Ninja Master*](shinobi/README.md) (Sega Genesis) and [*Super Mario All-Stars*](mariostars/README.md) (SNES). Functional magnetic resonance imaging (fMRI) measured their brain responses while they played. In total, the dataset contains over 190 hours of fMRI responses, including the withheld fMRI responses for *Super Mario All-Stars*.
+The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controller actions and game events while five subjects played the four retro video games [*Super Mario Bros.*](mario/) (NES), [*Super Mario Bros. 3*](mario3/) (NES), [*Shinobi III: Return of the Ninja Master*](shinobi/) (Sega Genesis) and [*Super Mario All-Stars*](mariostars/) (SNES). Functional magnetic resonance imaging (fMRI) measured their brain responses while they played. In total, the dataset contains over 190 hours of fMRI responses, including the withheld fMRI responses for *Super Mario All-Stars*.
 
 ![Figure 2: Scale and coverage of the gameplay and fMRI data](images/algonauts_2027_dataset_overview.png)
 
@@ -8,9 +8,9 @@ The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controll
 
 ### Data overview
 
-**Model training games.** We provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses across the three training games. In [*Super Mario Bros.*](mario/README.md) (SMB) and [*Super Mario Bros. 3*](mario3/README.md) (SMB3), subjects navigate levels by running, jumping and avoiding or defeating enemies. [*Shinobi III*](shinobi/README.md) combines platform navigation with ninja combat.
+**Model training games.** We provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses across the three training games. In [*Super Mario Bros.*](mario/) (SMB) and [*Super Mario Bros. 3*](mario3/) (SMB3), subjects navigate platform levels by running, jumping, and avoiding or defeating enemies. [*Shinobi III*](shinobi/) combines platform navigation with ninja combat.
 
-**In-distribution test game.** For ID testing, we use the visually enhanced remake of *Super Mario Bros.* from [*Super Mario All-Stars*](mariostars/README.md), a collection of four Mario game remakes. This remake preserves the original levels and their basic structure and actions, with redesigned graphics and updated sounds. We release gameplay data for all 22 recorded levels, comprising approximately 4 to 8 hours per subject, and keep the corresponding fMRI responses hidden.
+**In-distribution test game.** For ID testing, we use the version of *Super Mario Bros.* included in [*Super Mario All-Stars*](mariostars/), a collection of four Mario remakes. The remake updates the graphics and sounds while preserving the original game's levels and basic actions. We release gameplay data for all 22 recorded levels, comprising approximately 4 to 8 hours per subject, and keep the corresponding fMRI responses hidden.
 
 **OOD games.** The Generalization Phase tests the encoding models' generalization to out-of-distribution (OOD) games. We provide approximately 2 hours of gameplay data per subject, with the same gameplay data modalities, and keep the corresponding fMRI responses hidden. Model performance on these games determines the final challenge ranking.
 
@@ -21,7 +21,7 @@ The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controll
 
 For each game, the number of level attempts shown below is the total across all subjects. An attempt starts when a subject begins a level with a full set of lives and ends when they clear the level or lose their last life. Each game has its own README with game-specific details, such as video size, frame rate, the levels played and known annotation limitations.
 
-| | [*Super Mario Bros.*](mario/README.md) | [*Super Mario Bros. 3*](mario3/README.md) | [*Shinobi III*](shinobi/README.md) | [*Super Mario All-Stars*](mariostars/README.md) |
+| | [*Super Mario Bros.*](mario/) | [*Super Mario Bros. 3*](mario3/) | [*Shinobi III*](shinobi/) | [*Super Mario All-Stars*](mariostars/) |
 |---|---|---|---|---|
 | Game and platform | *Super Mario Bros.*, NES | *Super Mario Bros. 3*, NES | *Shinobi III: Return of the Ninja Master*, Sega Genesis | *Super Mario All-Stars* (SMB remake), SNES |
 | CNeuroMod subjects | 01, 02, 03, 05, 06 | 01, 02, 03, 05, 06 | 01, 02, 06 | 01, 02, 03, 05, 06 |

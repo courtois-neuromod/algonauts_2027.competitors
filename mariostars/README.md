@@ -280,7 +280,7 @@ The game events were extracted by RAM mining and are not ground truth (see the n
 
 ## 7. Challenge split
 
-**Challenge role.** *Super Mario All-Stars* is the in-distribution (ID) test game. It is the visually enhanced remake of *Super Mario Bros.* from the game collection *Super Mario All-Stars*, which updates the graphics and sounds while preserving the original game levels and basic actions. Gameplay data are released for all recorded levels, and the fMRI responses are withheld. Encoding models are trained on the three model training games, *Super Mario Bros.*, *Super Mario Bros. 3* and *Shinobi III*.
+**Challenge role.** *Super Mario All-Stars* is the in-distribution (ID) test game. We use the version of *Super Mario Bros.* included in *Super Mario All-Stars*, a collection of four Mario remakes. The remake updates the graphics and sounds while preserving the original game's levels and basic actions. Gameplay data are released for all recorded levels, and the fMRI responses are withheld. Encoding models are trained on the three model training games, *Super Mario Bros.*, *Super Mario Bros. 3* and *Shinobi III*.
 
 **Testing.** Challenge participants submit predicted fMRI responses for the five test subjects (`sub-01`, `sub-02`, `sub-03`, `sub-05`, `sub-06`) to Codabench during the Development Phase, where they are scored against the hidden responses and shown on a public leaderboard. The submission template is `fmri/submission_template.tsv` (see [DATASET](../DATASET.md)), and the scoring procedure is described under [Evaluation and submission](https://algonautsproject.com/2027/challenge.html#evaluation).
 

@@ -280,7 +280,7 @@ The game events were extracted by RAM mining and are not ground truth (see the n
 
 ## 7. Challenge split
 
-**Challenge role.** *Super Mario Bros.* is one of the three model training games, together with *Super Mario Bros. 3* and *Shinobi III*. Its gameplay data and fMRI responses are released. The in-distribution (ID) test game, *Super Mario All-Stars*, is a visually enhanced remake of *Super Mario Bros.* with updated graphics and sounds that preserves the original game levels and basic actions.
+**Challenge role.** *Super Mario Bros.* is one of the three model training games, together with *Super Mario Bros. 3* and *Shinobi III*. Its gameplay data and fMRI responses are released. For in-distribution (ID) testing, we use the version of *Super Mario Bros.* included in *Super Mario All-Stars*, a collection of four Mario remakes. The remake updates the graphics and sounds while preserving the original game's levels and basic actions.
 
 ## 8. References and related documentation
 

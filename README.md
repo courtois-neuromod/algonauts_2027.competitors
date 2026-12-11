@@ -4,6 +4,8 @@
 
 This GitHub repository contains data and code for the Algonauts Project 2027 challenge. For general inquiries about the Algonauts Project, please contact [algonauts.mit@gmail.com](mailto:algonauts.mit@gmail.com). For specific questions about the Algonauts Project 2027 challenge, please use the [Codabench Forum](https://www.codabench.org/forums/18296/).
 
+📄 **For a detailed description of the Algonauts 2027 dataset, see [DATASET.md](DATASET.md).**
+
 ## 🔍 Overview
 
 ### The Algonauts Project
@@ -18,7 +20,7 @@ Earlier Algonauts challenges asked how well encoding models could predict brain 
 
 Challenge participants train encoding models that predict human fMRI responses during video game play and that generalize across games. In collaboration with the [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/), we provide the following resources:
 
-- Gameplay data from three model training games: [*Super Mario Bros.*](mario/README.md), [*Super Mario Bros. 3*](mario3/README.md), and [*Shinobi III: Return of the Ninja Master*](shinobi/README.md). The gameplay data include audio-visual gameplay videos, controller actions, and game event annotations.
+- Gameplay data from three model training games: [*Super Mario Bros.*](mario/), [*Super Mario Bros. 3*](mario3/), and [*Shinobi III: Return of the Ninja Master*](shinobi/). The gameplay data include video, audio, controller actions, and game event annotations.
 - Brain responses recorded with functional magnetic resonance imaging (fMRI) while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels that cover the entire grey matter, including the cerebellum.
 - A [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing) and video tutorial showing how to explore the data, train the challenge baseline encoding model, and prepare a submission.
 
@@ -26,7 +28,7 @@ Open to all, this challenge provides transparent, directly comparable results th
 
 ![Figure 1: Overview of the Algonauts Project 2027 challenge](images/algonauts_2027_challenge_overview.png)
 
-**Figure 1 | Overview of the Algonauts Project 2027 challenge.** **(A-B)** Challenge participants receive gameplay data in the form of audio-visual gameplay videos, controller actions and game events from four challenge games: *Super Mario Bros.* (SMB), *Super Mario All-Stars*, *Super Mario Bros. 3* (SMB3), and *Shinobi III: Return of the Ninja Master*. **(C)** These data serve as input to encoding models that predict fMRI responses across 1,134 brain parcels. **(D)** During the challenge Development Phase, models are trained on released fMRI data from SMB, SMB3, and Shinobi III, and tested on all recorded levels from *Super Mario All-Stars* for in-distribution (ID) generalization. The brain maps show the prediction accuracy of the challenge baseline model on the ID test data, measured as Pearson's *r* for each brain parcel and averaged across the five test subjects. **(E)** During the Generalization Phase, models are tested on out-of-distribution (OOD) games for OOD generalization, with performance determining the final challenge ranking. **(D,E)** All gameplay data are released for both ID and OOD test sets, while the corresponding fMRI responses remain hidden. **(F)** During the Post-Challenge Phase, both ID and OOD testing remain available as public benchmarks.
+**Figure 1 | Overview of the Algonauts Project 2027 challenge.** **(A-B)** Challenge participants receive gameplay data in the form of video, audio, controller actions, and game events from four challenge games: *Super Mario Bros.* (SMB), *Super Mario Bros. 3* (SMB3), *Shinobi III: Return of the Ninja Master*, and *Super Mario All-Stars*. **(C)** This data serves as input to encoding models that predict fMRI responses across 1,134 brain parcels. **(D)** During the challenge Development Phase, models are trained on released fMRI data from SMB, SMB3, and Shinobi III, and tested on all recorded levels from *Super Mario All-Stars* for in-distribution (ID) generalization. The brain maps show the prediction accuracy of the challenge baseline model on the ID test data, measured as Pearson's *r* for each brain parcel and averaged across the five test subjects. **(E)** During the Generalization Phase, models are tested on out-of-distribution (OOD) games for OOD generalization, with performance determining the final challenge ranking. All gameplay data are released for both ID and OOD test sets, while the corresponding fMRI responses remain hidden. **(F)** During the Post-Challenge Phase, both ID and OOD testing continue as public benchmarks.
 
 ### Challenge phases
 
@@ -40,9 +42,9 @@ The challenge has two competition phases. During the Development Phase, challeng
 
 #### Development Phase (6 months)
 
-**Model training.** The three model training games are [*Super Mario Bros.*](mario/README.md), [*Super Mario Bros. 3*](mario3/README.md) and [*Shinobi III: Return of the Ninja Master*](shinobi/README.md). We provide approximately 25 to 33 hours of gameplay data per subject. We also release the corresponding fMRI responses for model training.
+**Model training.** The three model training games are [*Super Mario Bros.*](mario/), [*Super Mario Bros. 3*](mario3/) and [*Shinobi III: Return of the Ninja Master*](shinobi/). We provide approximately 25 to 33 hours of gameplay data per subject. We also release the corresponding fMRI responses for model training.
 
-**ID testing.** ID testing is based on the visually enhanced remake of *Super Mario Bros.* from [*Super Mario All-Stars*](mariostars/README.md), a collection of four Mario remakes. This remake preserves the original levels and basic actions, with redesigned graphics and updated sounds. We release approximately 4 to 8 hours of gameplay data per subject across all 22 recorded levels. The corresponding fMRI responses remain hidden. Challenge participants [submit predicted fMRI responses](https://algonautsproject.com/2027/challenge.html#submission) for the ID game to Codabench, where they are scored against the hidden responses (see [Evaluation and submission](https://algonautsproject.com/2027/challenge.html#evaluation)). Participants can use the ID scores to compare model variants during this phase.
+**ID testing.** ID testing is based on the version of *Super Mario Bros.* included in [*Super Mario All-Stars*](mariostars/), a collection of four Mario remakes. The remake updates the graphics and sounds while preserving the original game's levels and basic actions. We release approximately 4 to 8 hours of gameplay data per subject across all 22 recorded levels. The corresponding fMRI responses remain hidden. Challenge participants [submit predicted fMRI responses](https://algonautsproject.com/2027/challenge.html#submission) for the ID game to Codabench, where they are scored against the hidden responses (see [Evaluation and submission](https://algonautsproject.com/2027/challenge.html#evaluation)). Participants can use the ID scores to compare model variants during this phase.
 
 #### Generalization Phase (1 week)
 
@@ -104,20 +106,18 @@ The [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-o
 - [Development Kit tutorial video](TODO: video link)
 - [Codabench](https://www.codabench.org/competitions/18608/)
 - [Codabench submission walkthrough](https://youtu.be/MbkGq4xVBY4)
-- [Post-Challenge Phase ID leaderboard](TODO: Codabench ID leaderboard link)
-- [Post-Challenge Phase OOD leaderboard](TODO: Codabench OOD leaderboard link)
 - [CNeuroMod](https://www.cneuromod.ca/)
 
 
 ## 🧠 The Algonauts 2027 dataset
 
-The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controller actions and game events while five subjects played the four retro video games [*Super Mario Bros.*](mario/README.md) (NES), [*Super Mario Bros. 3*](mario3/README.md) (NES), [*Shinobi III: Return of the Ninja Master*](shinobi/README.md) (Sega Genesis) and [*Super Mario All-Stars*](mariostars/README.md) (SNES). Functional magnetic resonance imaging (fMRI) measured their brain responses while they played. In total, the dataset contains over 190 hours of fMRI responses, including the withheld fMRI responses for *Super Mario All-Stars*.
+The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controller actions and game events while five subjects played the four retro video games [*Super Mario Bros.*](mario/) (NES), [*Super Mario Bros. 3*](mario3/) (NES), [*Shinobi III: Return of the Ninja Master*](shinobi/) (Sega Genesis) and [*Super Mario All-Stars*](mariostars/) (SNES). Functional magnetic resonance imaging (fMRI) measured their brain responses while they played. In total, the dataset contains over 190 hours of fMRI responses, including the withheld fMRI responses for *Super Mario All-Stars*.
 
 ### Data overview
 
-**Model training games.** We provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses across the three training games. In [*Super Mario Bros.*](mario/README.md) (SMB) and [*Super Mario Bros. 3*](mario3/README.md) (SMB3), subjects navigate levels by running, jumping and avoiding or defeating enemies. [*Shinobi III*](shinobi/README.md) combines platform navigation with ninja combat.
+**Model training games.** We provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses across the three training games. In [*Super Mario Bros.*](mario/) (SMB) and [*Super Mario Bros. 3*](mario3/) (SMB3), subjects navigate platform levels by running, jumping, and avoiding or defeating enemies. [*Shinobi III*](shinobi/) combines platform navigation with ninja combat.
 
-**In-distribution test game.** For ID testing, we use the visually enhanced remake of *Super Mario Bros.* from [*Super Mario All-Stars*](mariostars/README.md), a collection of four Mario game remakes. This remake preserves the original levels and their basic structure and actions, with redesigned graphics and updated sounds. We release gameplay data for all 22 recorded levels, comprising approximately 4 to 8 hours per subject, and keep the corresponding fMRI responses hidden.
+**In-distribution test game.** For ID testing, we use the version of *Super Mario Bros.* included in [*Super Mario All-Stars*](mariostars/), a collection of four Mario remakes. The remake updates the graphics and sounds while preserving the original game's levels and basic actions. We release gameplay data for all 22 recorded levels, comprising approximately 4 to 8 hours per subject, and keep the corresponding fMRI responses hidden.
 
 **OOD games.** The Generalization Phase tests the encoding models' generalization to out-of-distribution (OOD) games. We provide approximately 2 hours of gameplay data per subject, with the same gameplay data modalities, and keep the corresponding fMRI responses hidden. Model performance on these games determines the final challenge ranking.
 
@@ -133,8 +133,6 @@ See [DATASET.md](./DATASET.md) for a detailed description of the Algonauts 2027 
 ### License and access
 
 The CNeuroMod data used in the Algonauts 2027 Challenge are shared openly under a [Creative Commons CC0 license](https://creativecommons.org/public-domain/cc0/) by five CNeuroMod participants through the Canadian Open Neuroscience Platform (CONP), funded by Brain Canada and based at McGill University, Canada. Participants provided informed consent both to participate in the CNeuroMod study conducted at CIUSSS du Centre-Sud-de-l’île-de-Montréal and, separately, to share their data through the CONP. The CC0 license enables the Algonauts 2027 team to freely create and distribute derivative works, without restrictions, and the Algonauts 2027 challenge data is likewise distributed under a CC0 license. Third-party video game material remains subject to its original copyright. See the game READMEs and [CNeuroMod's licensing documentation](https://docs.cneuromod.ca/contents/license.html) for details. For information about ethics oversight and participant consent documentation, see [CNeuroMod's ethics documentation](https://docs.cneuromod.ca/contents/ethics.html).
-
-By downloading and using the Algonauts Project 2027 challenge data, **you confirm that you are 18 or older**, and you understand that the content of certain challenge gameplay videos might be disturbing to some viewers.
 
 1. If you have not done so already, fill out the [data access form](https://docs.google.com/forms/d/e/1FAIpQLSetRtM00-cdlf_z0j2h44NewoeKhaDXNgZ1WZmFvmXC32bWTw/viewform).
 2. After filling out the form, you receive the link to this repository with the full challenge data, and another link with a subset of the challenge data used in the Development Kit.
