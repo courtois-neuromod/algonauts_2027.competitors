@@ -115,7 +115,7 @@ The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controll
 
 ### Data overview
 
-**Model training games.** We provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses across the three training games. In [*Super Mario Bros.*](mario/) (SMB) and [*Super Mario Bros. 3*](mario3/) (SMB3), subjects navigate platform levels by running, jumping, and avoiding or defeating enemies. [*Shinobi III*](shinobi/) combines platform navigation with ninja combat.
+**Model training games.** We provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses across the three model training games. In [*Super Mario Bros.*](mario/) (SMB) and [*Super Mario Bros. 3*](mario3/) (SMB3), subjects navigate platform levels by running, jumping, and avoiding or defeating enemies. [*Shinobi III*](shinobi/) combines platform navigation with ninja combat.
 
 **In-distribution test game.** For ID testing, we use the version of *Super Mario Bros.* included in [*Super Mario All-Stars*](mariostars/), a collection of four Mario remakes. The remake updates the graphics and sounds while preserving the original game's levels and basic actions. We release gameplay data for all 22 recorded levels, comprising approximately 4 to 8 hours per subject, and keep the corresponding fMRI responses hidden.
 
