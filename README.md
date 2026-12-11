@@ -21,7 +21,7 @@ Earlier Algonauts challenges asked how well encoding models could predict brain 
 Challenge participants train encoding models that predict human functional magnetic resonance imaging (fMRI) responses during gameplay and that generalize across games. In collaboration with the [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/), we provide the following resources:
 
 - Gameplay data from three model training games: [*Super Mario Bros.*](mario/), [*Super Mario Bros. 3*](mario3/), and [*Shinobi III: Return of the Ninja Master*](shinobi/). The gameplay data include video, audio, controller actions, and game event annotations.
-- fMRI responses recorded while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels that cover the entire grey matter, including the cerebellum.
+- fMRI responses recorded while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels that cover the entire grey matter, including in the cerebellum.
 - A [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing) and video tutorial showing how to explore the data, train the challenge baseline encoding model, and prepare a submission.
 
 Open to all, this challenge provides transparent, directly comparable results through public leaderboards. For more details on the challenge, you can visit the [website](https://algonautsproject.com/2027/), read the [paper](https://arxiv.org/abs/2612.12155), or watch [this video](https://youtu.be/PQc-sn6AQFA).
