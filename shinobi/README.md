@@ -67,10 +67,10 @@
 
 Before the first scanning session, the subjects trained on the same three *Shinobi III* levels at home, at their own pace and with no imposed schedule. Those training sessions are not part of the challenge data. Among the subjects, only `sub-01` had prior experience with the game.
 
-The fMRI runs were not divided into phases. Subjects were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay video started ~6 s after the end of the previous one, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies. 
+The fMRI runs were not divided into phases. Subjects were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay video started ~6 s after the end of the previous one, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies.
 
 > [!NOTE]
-> **Across games.** `sub-03` and `sub-05` did not play *Shinobi III* so they do not have data in this dataset.
+> **Across games.** `sub-03` and `sub-05` did not play *Shinobi III*, so they do not have data in this dataset. All five subjects played the three Mario games.
 
 ## 3. Acquisition and processing
 
@@ -107,7 +107,7 @@ A level attempt has a single life (one full health bar). It ends when the level 
 
 Three levels were selected because their core mechanics are similar. They are labeled `1`, `4`, and `5` in file names.
 
-| Level | In the original game | Bosses | 
+| Level | In the original game | Bosses |
 |---|---|---|
 | `1` | Round 1 | one mini-boss and one boss |
 | `4` | beginning of Round 4 | none |
@@ -122,11 +122,11 @@ Gameplay videos per level, not counting lost ones, are 208 for level 1, 158 for 
 
 Each `events.tsv` file lists timed occurrences like gameplay videos, controller actions, and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
-- **`Repetition` rows** mark a gameplay video within the run, its start time (`onset`), its duration (`duration`), and the path to its video file (`stim_file`). 
+- **`Repetition` rows** mark a gameplay video within the run, its start time (`onset`), its duration (`duration`), and the path to its video file (`stim_file`).
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
 - **Game events** indicate events that happened during play, such as `ItemCollected/Shurikens`, `EnemyDefeated`, `PlayerDamaged`, `HealthGained`, or `LevelCompleted`. There are 18 game event labels in *Shinobi III*, documented in `gamelogs/task-shinobi_events.json`.
 
-The conventions of the `trial_type` labels are described under "Event labels" in [DATASET](../DATASET.md#event-labels) at the root of this repository. The tables below list every label in the *Shinobi III* game. 
+The conventions of the `trial_type` labels are described under "Event labels" in [DATASET](../DATASET.md#event-labels) at the root of this repository. The tables below list every label in the *Shinobi III* game.
 
 **Container**
 
@@ -206,23 +206,21 @@ Actions log the onset and duration of subjects' button presses. The button-to-ac
 |---|---:|---|---|
 | `WeaponPowerupStarted/Ninjutsu` | 8 | point | The player casts ninjutsu magic using an available spell. |
 
-**Annotation limitations**
-
-The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). The known limitations of this game's annotations are listed below.
-
-- **The annotations of this game are less detailed than those of the Mario games**, because much less is documented about how the game stores its state. In particular, there is no information on which enemies appear on screen, and there is no `EnemyOnScreen` label.
-- `EnemyDefeated` events do not specify which enemy was defeated. Those are detected from the points the game awards and cover only the four documented enemy values, so about a third of the scoring events (bosses and bonuses among them) are not captured.
-- `LevelCompleted` is detected from the screen fade out at the end of the level. A gameplay video that stopped just before the fade out has no `LevelCompleted` event despite being cleared.
-- `PlayerState/Normal` covers every stretch of play in which the player is alive. 
-
 > [!NOTE]
 > **Across games.** `Action/Attack` and `Action/Ninjutsu` exist only in *Shinobi III*, while *Shinobi III* has no `Action/Run` like the Mario games.
 
 ## 6. Data completeness and limitations
 
-**Missing gameplay videos.** 114 gameplay videos have no video file. A bug affected the exportation of some gameplay states into gym-retro replay files (`.bk2`) during data acquisition. As the gameplay videos, controller actions, and game events are reconstructed from `.bk2` files, some gameplay videos have no annotations listed in their run's `.tsv` file, no video, and no low-level features (`*_lowlevel.npy`). These missing gameplay videos are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 4 and 5 disproportionately.
+**Missing gameplay videos.** 114 gameplay videos have no video file. A bug affected the exportation of some gameplay states into gym-retro replay files (`.bk2`) during data acquisition. As the gameplay videos, controller actions, and game events are reconstructed from `.bk2` files, these gameplay videos have no annotations listed in their run's `.tsv` file, no video, and no low-level features (`*_lowlevel.npy`). These missing gameplay videos are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 4 and 5 disproportionately.
 
 **Missing fMRI samples.** One gameplay video, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 2 fMRI samples to achieve full coverage (the play finished after the scanner offset).
+
+**Annotation limitations.** The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). The known limitations of this game's annotations are listed below.
+
+- **The annotations of this game are less detailed than those of the Mario games**, because much less is documented about how the game stores its state. In particular, there is no information on which enemies appear on screen, and there is no `EnemyOnScreen` label.
+- `EnemyDefeated` events do not specify which enemy was defeated. Those are detected from the points the game awards and cover only the four documented enemy values, so about a third of the scoring events (bosses and bonuses among them) are not captured.
+- `LevelCompleted` is detected from the screen fade out at the end of the level. A gameplay video that stopped just before the fade out has no `LevelCompleted` event despite being cleared.
+- `PlayerState/Normal` covers every stretch of play in which the player is alive.
 
 ## 7. Challenge split
 

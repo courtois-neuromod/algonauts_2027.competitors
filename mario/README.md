@@ -66,7 +66,7 @@ The player controls Mario as he makes his way through the Mushroom Kingdom to re
 | sub-05 | 22 | 97 | 616 | 17.4 | 18.3 |
 | sub-06 | 25 | 99 | 583 | 17.5 | 18.5 |
 
-Subjects were given minimal instructions to "play *Super Mario Bros.*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay video started ~6 s after the end of the previous one (except for sub-05 sessions 017-022 that featured ~3 s intervals), up until the 10-minute mark after which subjects finished the ongoing level attempt, filled out a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration. 
+Subjects were given minimal instructions to "play *Super Mario Bros.*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay video started ~6 s after the end of the previous one (except for sub-05 sessions 017-022 that featured ~3 s intervals), up until the 10-minute mark after which subjects finished the ongoing level attempt, filled out a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration.
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The fMRI samples acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series released for this challenge.
@@ -80,7 +80,7 @@ The game levels were presented in two phases.
 `sub-01` and `sub-02` reported prior gaming experience with games other than *Super Mario Bros.*, `sub-03` and `sub-05` reported no or very little prior gaming experience, and `sub-06` reported very little prior gaming experience but a lot of experience with *Super Mario Bros.* as a child.
 
 > [!NOTE]
-> **Across games.** All five subjects played the three Mario games. `sub-01`, `sub-02`, and `sub-06` also played *Shinobi III* about a year earlier.
+> **Across games.** All five subjects played the three Mario games. Only `sub-01`, `sub-02`, and `sub-06` also played *Shinobi III*, about a year before *Super Mario Bros.*
 
 ## 3. Acquisition and processing
 
@@ -116,7 +116,7 @@ sub-01                              subject
 
 A level attempt starts with three lives and no power-up, and ends when the level is completed or the last life is lost when Mario is killed, falls, or runs out of time. After a death, the player resumes at the start of the level, or at its checkpoint when the level has one. An fMRI run holds 3 to 12 gameplay videos (median 7). `rep-NNN` counts the gameplay videos of a given level within a session.
 
-22 of the 32 levels of the game were used. Water levels and castle (boss) levels were left out because their mechanics differ from the rest of the game. Levels are named `w<world>l<level>` in file names. The levels played are listed below, with the total number of gameplay videos indicated between parentheses. 
+22 of the 32 levels of the game were used. Water levels and castle (boss) levels were left out because their mechanics differ from the rest of the game. Levels are named `w<world>l<level>` in file names. The levels played are listed below, with the total number of gameplay videos indicated between parentheses.
 
 - World 1: `w1l1` (137), `w1l2` (128), `w1l3` (136)
 - World 2: `w2l1` (126), `w2l3` (148)
@@ -128,13 +128,13 @@ A level attempt starts with three lives and no power-up, and ends when the level
 - World 8: `w8l1` (132), `w8l2` (195), `w8l3` (207)
 
 > [!NOTE]
-> **Across games.** In *Super Mario Bros. 3*, one gameplay video is one life, not one level attempt. Use gameplay or fMRI duration to compare data amounts across games, as gameplay video counts use different units.
+> **Across games.** In *Super Mario Bros. 3*, one gameplay video is one life. In *Shinobi III*, one gameplay video is one level attempt, which has a single life. In *Super Mario Bros.* and *Super Mario All-Stars*, one gameplay video is one level attempt that starts with three lives. Use gameplay or fMRI duration to compare data amounts across games; gameplay video counts use different units.
 
 ## 5. Controller actions and game events
 
 Each `events.tsv` file lists timed occurrences like gameplay videos, controller actions, and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
-- **`Repetition` rows** mark a gameplay video within the run, its start time (`onset`), its duration (`duration`), and the path to its video file (`stim_file`). 
+- **`Repetition` rows** mark a gameplay video within the run, its start time (`onset`), its duration (`duration`), and the path to its video file (`stim_file`).
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
 - **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. There are 66 game event labels in *Super Mario Bros.*, documented in `gamelogs/task-mario_events.json`.
 
@@ -253,17 +253,6 @@ Items of this game (4), with the count of each label. The label is the column na
 | `PipeEntered` | 965 | point | The player enters a pipe. |
 | `TimerWarningStarted` | 223 | point | The game warns that the level timer is about to run out. |
 
-**Annotation limitations**
-
-The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). The known limitations of this game's annotations are listed below.
-
-> [!IMPORTANT]
-> **MISSING INFORMATION (TODO):**
->
-> - Expand section below to describe all edge cases!
-
-- A `LevelCompleted` event records a logged completion. It can be missed when a gameplay video stops before reaching the end-of-level castle, for example by reaching a warp zone, so the absence of this event does not establish that the player failed.
-
 > [!NOTE]
 > **Across games.** *Super Mario All-Stars* and *Super Mario Bros. 3* use the same six action labels, although *Super Mario All-Stars* has a different button-to-action mapping. *Shinobi III* has `Action/Attack` and `Action/Ninjutsu` but no `Action/Run`.
 
@@ -271,9 +260,14 @@ The game events were extracted by [random-access memory (RAM) mining](../DATASET
 
 **Missing fMRI samples.** One gameplay video, `sub-05_ses-011_task-mario_run-04_level-w8l2_rep-001_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 44 fMRI samples to achieve full coverage (the play finished after the scanner offset).
 
-**Game events.**
+**Annotation limitations.** The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). The known limitations of this game's annotations are listed below.
 
-- Two levels (`w1l2` and `w4l2`) contain a warp zone. A level cleared by reaching a warp zone rather than a castle is marked with a `LevelExited/Warp` event rather than a `LevelCompleted` event despite being cleared.
+> [!IMPORTANT]
+> **MISSING INFORMATION (TODO):**
+>
+> - Expand section below to describe all edge cases!
+
+- A `LevelCompleted` event records a logged completion. It can be missed when a gameplay video stops before reaching the end-of-level castle, so the absence of this event does not establish that the player failed. In particular, two levels (`w1l2` and `w4l2`) contain a warp zone: a level cleared by reaching a warp zone rather than a castle is marked with a `LevelExited/Warp` event rather than a `LevelCompleted` event despite being cleared.
 - A death by falling into a pit (`PlayerDied/Fall`) is a sustained event. It starts when the player leaves the screen and lasts until the game takes the life away, about 4 s later.
 - A Piranha Plant counts as on screen only while it is out of its pipe.
 - `FlagpoleVisible` and `CastleVisible` mark the moment the object enters the game's memory near the end of the level, which can be slightly before it is visible on screen.
