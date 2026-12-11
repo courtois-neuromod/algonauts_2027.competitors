@@ -223,7 +223,7 @@ The [`code/challenge_baseline_model`](code/challenge_baseline_model/) folder con
 If you use the resources provided by the Algonauts Project 2027 challenge, please cite the following papers:
 
 > - Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games. *Preprint link to be added.*
-> - CNeuroMod publication. *To be added.*
+> - Boyle JA, Pinsard B, St-Laurent M, et al. (2026). The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour. *bioRxiv*. [https://doi.org/10.64898/2026.12.02.770826](https://doi.org/10.64898/2026.12.02.770826)
 
 The *Super Mario Bros.* and *Shinobi III* datasets and the videogame controller are described in the following papers. 
 

@@ -34,7 +34,7 @@ For each game, the number of level attempts shown below is the total across all 
 | Game event labels | 66 | 213 | 18 | 65 |
 | Challenge role | Model training | Model training | Model training | ID test (fMRI withheld) |
 
-Gameplay video counts, lengths and gameplay hours cover the gameplay videos that have a recording; 358 *Super Mario Bros. 3* and 114 *Shinobi III* gameplay videos have none (`Missing File` in the events tables). All games share the acquisition (TR = 1.49 s), the fMRI preprocessing (1,134 parcels) and the recording format (one `.mp4` file per gameplay video at about 60 frames per second, one events table per fMRI run).
+Gameplay video counts, lengths and gameplay hours cover the gameplays  that have a recording; 358 *Super Mario Bros. 3* and 114 *Shinobi III* gameplays have no replay video (`Missing File` replaces the video file path in the events tables; see below). All games share the acquisition (TR = 1.49 s), the fMRI preprocessing (1,134 parcels) and the recording format (one `.mp4` file per gameplay video at about 60 frames per second, one events table per fMRI run).
 
 #### Differences that matter when using the data
 
@@ -63,9 +63,8 @@ algonauts_2027.competitors/
 │   │   └── sub-01/ses-001/
 │   │       ├── game_events/                               # one events table per fMRI run
 │   │       │   └── sub-01_ses-001_task-mario_run-01_desc-annotated_events.tsv
-│   │       └── game_replays/                              # three files per gameplay video
+│   │       └── game_replays/                              # two files per gameplay video
 │   │           ├── sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_recording.mp4
-│   │           ├── sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_summary.json
 │   │           └── sub-01_ses-001_task-mario_run-01_level-w1l1_rep-000_lowlevel.npy
 │   └── fmri/                                              # parcellated BOLD, one file per subject
 │       └── sub-01_task-mario_space-MNI152NLin2009cAsym_atlas-cneuromod2026_desc-1134Parcels_timeseries.h5
@@ -77,14 +76,14 @@ algonauts_2027.competitors/
 
 #### Gameplay data
 
-The gameplay data of the Algonauts 2027 challenge consist of audio-visual gameplay videos (`.mp4`), and of events tables (`.tsv` ) that list the timestamped controller actions and game events. Each gameplay video also has a summary of game-wise metrics (`.json`), and a series of frame-wise low-level features (`.npy`). The data are organized by subject, scanning session, and fMRI run. An fMRI run is a continuous scan that includes several gameplay videos. For each run, a single events table lists when each gameplay video starts and when controller actions and game events occur.
+The gameplay data of the Algonauts 2027 challenge consist of audio-visual gameplay videos (`.mp4`), and of events tables (`.tsv` ) that list the timestamped controller actions and game events. Each gameplay video also has a series of frame-wise low-level features (`.npy`). The data are organized by subject, scanning session, and fMRI run. An fMRI run is a continuous scan that includes several gameplay videos. For each run, a single events table lists when each gameplay video starts and when controller actions and game events occur.
 
 ##### Memory (RAM) mining
 
-Gameplay was acquired with a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gameplay data were exported as `.bk2` files in a format specific to gym-retro. We used `.bk2` files to extract button presses and to regenerate gameplay videos. We also reconstructed meaningful game events and variables by mapping the console's memory addresses across game steps, a process known as RAM mining. 
+Gameplay was acquired with a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gameplay data were exported as `.bk2` files in a format specific to gym-retro. We used `.bk2` files to extract button presses and to regenerate gameplay videos with scripts from the CNeuroMod [videogames_utils](https://github.com/courtois-neuromod/videogames_utils) library. We also reconstructed meaningful game events and variables by mapping the console's memory addresses across game steps, a process known as RAM mining. 
 
 > [!CAUTION]
-> **RAM mining can introduce annotation errors.** Reconstructing game events from combinations of RAM variables requires reverse-engineering and a certain amount of educated guessing. Despite our best efforts, this process is vulnerable to edge cases that may have escaped our validation process. While the current set of game annotations is highly predictive of the brain's response to gaming, we cannot guarantee that every annotation is fully accurate in all cases. 
+> **RAM mining can introduce annotation errors.** Reconstructing game events by combining RAM variables in the absence of proprietary source code requires reverse-engineering and a fair amount of educated guessing. Despite our best efforts, this process is vulnerable to edge cases that may have escaped our validation process. While the current set of game annotations is highly predictive of the brain's response to gaming, they are not ground truth. Competitors are advised to exert caution while using them, as we cannot guarantee their accuracy in all cases.
 
 ##### Gameplay videos (`game_replays/*_recording.mp4`)
 
@@ -105,7 +104,7 @@ The file name without `.mp4` is the gameplay video's **recording ID** (e.g., `su
 
 
 > [!CAUTION]
-> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplay videos were lost during data collection. For these intervals, the fMRI responses are available, but there is no video, no summary and no game event annotation. Gameplays with missing videos are identified with the `Missing File` tag in the events tables (see below).
+> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplays were lost during data collection due to a bug that affected the exportation of game states into .bk2 files. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, there are no metrics available to predict fMRI responses for those gameplays. Gameplays with missing videos are identified with the `Missing File` tag in the events tables (see below).
 
 ##### Events tables (`game_events/*_desc-annotated_events.tsv`)
 
@@ -120,7 +119,7 @@ The `.tsv` files are found at `../<game>/gamelogs/sub-<subject>/ses-<session>/ga
 
 Each **row** of the `.tsv` file indicates a timed occurence within the run that matches one of three types:
 
-- **`Repetition` rows** mark level gameplay videos within the run. Each gameplay video has one `Repetition` row, which gives its start time (`onset`) within the fMRI run, its duration (`duration`) and the path to its video file (`stim_file`). A gameplay with a video that was lost keeps its `Repetition` row to mark its onset, with `Missing File` replacing the video file path under `stim_file`, and no additional events (e.g., controller actions) listed under it (see the note on missing gameplay videos above).
+- **`Repetition` rows** mark level gameplays within the run. Each gameplay has one `Repetition` row, which gives its start time (`onset`) within the fMRI run, its duration (`duration`) and the path to its video file (`stim_file`). A gameplay with a video that was lost keeps its `Repetition` row to mark its onset, with `Missing File` replacing the video file path under `stim_file`, and no additional events (e.g., controller actions) listed under it (see the note on missing gameplay videos above).
 - **Controller actions** indicates the subject's button presses and holds, including directional inputs. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
 - **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. Some game events are instantaneous; others describe sustained states. In *Super Mario Bros. 3*, where each life is saved as a separate gameplay video, `LevelStarted` marks the start of the level attempt and `LevelRestarted` marks the start of the next life.
 
@@ -171,27 +170,10 @@ Across the four games, there are 258 distinct game event labels excluding contro
 
 Each game's README lists all its labels with their counts and meanings.
 
-##### Gameplay video summaries (`game_replays/*_summary.json`)
-
-Each summary file contains level-wise data for one gameplay video (e.g., level, play outcome). The fields listed here are common to the four games; each game adds its own (such as score or lives lost), listed in its README. 
-
-The `.json` files are found next to the gameplay videos, and have the naming convention `sub-<subject>_ses-<session>_task-<game>_run-<run>_level-<level>_rep-<repetition>_summary.json`, with the same naming parts as the `.mp4` files. 
-
-| Field | Meaning |
-|---|---|
-| `Subject`, `Session`, `Run` | Labels of the subject, scanning session and fMRI run, e.g., `sub-01`, `ses-002`, `run-01`. |
-| `Level` | The level played, as in the file name. |
-| `MP4File` | Path of the gameplay video; the same value as `stim_file` on its `Repetition` row. |
-| `IndexInRun` | Position of the gameplay video among logged videos in its fMRI run, from 0 (including missing files). |
-| `IndexGlobal`, `IndexLevel` | Position among all gameplay videos of the subject, and among those of this level, in the order they were played, from 0. |
-| `Phase` | Data collection phase (`discovery`, `practice`, or `null` when the game has no phases; see below). |
-| `Outcome` | How play ended in this video, as `cleared` (level completed) or `failed` (either killed by an enemy, fell into a pit or ran out of time). |
-| `Duration`, `FrameCount` | Length of the gameplay video, in seconds and in video frames. |
-
 
 ###### Protocol and level sequence
 
-The sequence of the levels played differed across phases and games. Each gameplay's phase is stored as `Phase` in its summary. In *Super Mario Bros.* and *Super Mario Bros. 3*, subjects progressed from one level and world to the next during the discovery phase. During the practice phase, they replayed levels they had already encountered.
+The sequence of the levels played differed across phases and games. In *Super Mario Bros.* and *Super Mario Bros. 3*, subjects progressed from one level and world to the next during the discovery phase. During the practice phase, they replayed levels they had already encountered.
 
 - ***Super Mario Bros.*** had a `discovery` phase, in which the levels were played in the game's order and each level was retried until it was cleared before moving to the next one, followed by a `practice` phase, in which the levels were presented randomly (871 / 2,344 gameplay videos).
 - ***Super Mario All-Stars*** had a `practice` phase only, in which an enhanced version of the 22 *Super Mario Bros.* levels were presented randomly.
@@ -256,7 +238,7 @@ print(responses.shape)  # (number of samples in the fMRI run, 1134)
 > [!CAUTION]
 > **MISSING fMRI DATA:** 
 
-A few gameplays were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894s, i.e. 600 BOLD samples acquired every 1.49s), meaning that the tail end of those gameplays does not have corresponding BOLD data (the play finished after the scanner offset). These levels, and the number of BOLD samples missing to achieve full game coverage, are listed in the table below.
+A few gameplays were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894s, i.e. 600 BOLD samples acquired every 1.49s), meaning that the tail end of those gameplays does not have corresponding BOLD data (the play finished after the scanner offset). These levels, and the number of BOLD samples missing to achieve full gameplay coverage, are listed in the table below.
 
 | Game | Subject | Session | Run | Level | Repetition | Missing BOLD samples |
 |---|---|---|---|---|---|---|
