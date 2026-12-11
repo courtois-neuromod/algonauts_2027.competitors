@@ -43,7 +43,7 @@
 
 The player controls Mario as he makes his way through the Mushroom Kingdom to rescue Princess Peach from Bowser. Each level is a course of platforms, gaps, pipes, and enemies, and the immediate goal is to reach the end before the timer runs out. Mario can walk, run, and jump, using well-timed jumps both to cross obstacles and to defeat many enemies by landing on them. Coins and hidden items reward exploration, while power-ups can make Mario larger or let him throw fireballs. Taking damage while small, falling into a pit, or running out of time costs a life. In the levels included in this dataset, reaching the flagpole (most levels) or a warp zone (two levels) marks the end of the level.
 
-- **Controls.** Directional pad (left, right, up, down), a jump button, and a run button. The run button also throws fireballs when the player is Fire Mario. The game's button-to-action mapping is:
+**Controls.** Directional pad (left, right, up, down), a jump button, and a run button. The run button also throws fireballs when the player is Fire Mario. The game's button-to-action mapping is:
 
 | Button | Action |
 |---|:---|
@@ -54,8 +54,7 @@ The player controls Mario as he makes his way through the Mushroom Kingdom to re
 | `LEFT` | Action/Left |
 | `RIGHT` | Action/Right |
 
-
-- **Player forms.** The player starts small. A mushroom makes the player Super (one extra hit), a fire flower gives fireballs, and a star gives a short period of invincibility to enemies. A hit removes the power-up; a hit when small, or a fall into a pit, costs a life.
+**Player forms.** The player starts small. A mushroom makes the player Super (one extra hit), a fire flower gives fireballs, and a star gives a short period of invincibility to enemies. A hit removes the power-up; a hit when small, or a fall into a pit, costs a life.
 
 ## 2. Subjects and gameplay protocol
 

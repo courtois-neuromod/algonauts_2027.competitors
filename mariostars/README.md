@@ -44,7 +44,7 @@
 
 The player controls Mario on his journey to rescue Princess Peach, guiding him through courses of platforms, pipes, gaps, and enemies. The immediate goal is to reach the flagpole (most levels) or warp zone (two levels) at the end of the level before the timer runs out. Mario can walk, run, and jump, avoid enemies or defeat many of them by landing on them, and collect coins and power-ups along the way. Taking damage while small, falling into a pit, or running out of time costs a life. The remake updates the graphics and sounds while preserving the original game's levels and basic actions, making it a similar gameplay environment with a different audiovisual presentation.
 
-- **Controls.** Directional pad (left, right, up, down), a jump button, and a run button. The run button also throws fireballs when the player is Fire Mario. Due to controller differences between NES and SNES games, the button-to-action mapping differs from the original *Super Mario Bros.* game for the `Action/Run` and `Action/Jump` actions, and is the following:
+**Controls.** Directional pad (left, right, up, down), a jump button, and a run button. The run button also throws fireballs when the player is Fire Mario. Due to controller differences between NES and SNES games, the button-to-action mapping differs from the original *Super Mario Bros.* game for the `Action/Run` and `Action/Jump` actions, and is the following:
 
 | Button | Action |
 |---|:---|
@@ -55,8 +55,7 @@ The player controls Mario on his journey to rescue Princess Peach, guiding him t
 | `LEFT` | Action/Left |
 | `RIGHT` | Action/Right |
 
-
-- **Player forms.** The player starts small. A mushroom makes the player Super (one extra hit), a fire flower gives fireballs, and a star gives a short period of invincibility to enemies. A hit removes the power-up; a hit when small, or a fall into a pit, costs a life.
+**Player forms.** The player starts small. A mushroom makes the player Super (one extra hit), a fire flower gives fireballs, and a star gives a short period of invincibility to enemies. A hit removes the power-up; a hit when small, or a fall into a pit, costs a life.
 
 **Differences from the NES original (*Super Mario Bros.*)**
 

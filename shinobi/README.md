@@ -46,7 +46,7 @@
 
 *Shinobi III* is a side-scrolling action game. The player controls Joe Musashi, a ninja fighting his way through enemy-filled stages to stop the Neo Zeed organization. The immediate task is to advance through each stage, cross obstacles, and survive encounters with enemies. Movement includes running, jumping, and a second jump in mid-air, while combat combines throwing stars called shurikens with close-range attacks. Special techniques called ninjutsu provide additional abilities, such as damaging enemies or temporarily protecting the player. Enemy attacks reduce a health bar, and collecting health items restores it; losing all health or suffering a fatal fall costs a life. The gameplay therefore combines navigating the environment with choosing when to attack, avoid danger, or recover health.
 
-- **Controls.** Directional pad (left, right, up, down), a jump button, an attack button (shuriken throw, or sword when an enemy is close), and a ninjutsu button (a special attack with very few uses, rarely pressed). The game's button-to-action mapping is:
+**Controls.** Directional pad (left, right, up, down), a jump button, an attack button (shuriken throw, or sword when an enemy is close), and a ninjutsu button (a special attack with very few uses, rarely pressed). The game's button-to-action mapping is:
 
 | Button | Action |
 |---|:---|

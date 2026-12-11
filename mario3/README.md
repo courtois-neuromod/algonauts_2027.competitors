@@ -32,6 +32,7 @@
 > **What sets *Super Mario Bros. 3* apart**
 >
 > - **Levels and gameplay videos.** One gameplay video is one life, so one level attempt can span up to three gameplay videos. The game has far more levels than the other games (80), and its gameplay videos are typically short (median 24 s).
+> - **Player forms and mechanics.** Suits (Raccoon, Tanooki, Frog, Kuribo's Shoe), P-Switches, levels that scroll on their own or vertically, and the goal card occur in no other game of the dataset.
 > - **Annotations.** The largest game event vocabulary of the four games, with 213 labels. 182 of them occur in no other game, so an encoding model trained on the other games has never seen them.
 > - **Missing gameplay videos.** 358 gameplay videos have no video file or annotations.
 
@@ -44,9 +45,9 @@
 
 The player controls Mario through a series of themed worlds on his way to confront Bowser and rescue Princess Peach. In the original game, a world map connects the individual levels; within each level, the player navigates platforms and hazards while avoiding or defeating enemies. Running and jumping remain central, but power-ups introduce additional ways to move and attack, including a raccoon form that allows brief flight and a slower descent. Coins and items can be collected along the way, and some objects, such as enemy shells, can be picked up and thrown. Most regular levels end at a goal card or warp zone, while fortresses and airships include boss encounters. Taking damage while small, falling into a pit, or running out of time costs a life.
 
-*Super Mario Bros. 3* keeps the character and the core controls of *Super Mario Bros.* and adds new mechanics, longer and more varied levels, and boss fights.
+*Super Mario Bros. 3* shares the character and the core controls of *Super Mario Bros.*; its levels are longer and more varied, and some end in boss fights.
 
-- **Controls.** Directional pad (left, right, up, down), a jump button, and a run button. The run button also throws fireballs, carries shells, and, with some suits, attacks with the tail. The game's button-to-action mapping is the same as for *Super Mario Bros.*:
+**Controls.** Directional pad (left, right, up, down), a jump button, and a run button. The run button also throws fireballs, carries shells, and, with some suits, attacks with the tail. The game's button-to-action mapping is the same as for *Super Mario Bros.*:
 
 | Button | Action |
 |---|:---|
@@ -57,9 +58,9 @@ The player controls Mario through a series of themed worlds on his way to confro
 | `LEFT` | Action/Left |
 | `RIGHT` | Action/Right |
 
-- **Classic player forms.** The player starts small. A mushroom makes the player Super (one extra hit), a fire flower gives fireballs, and a star gives a short period of invincibility to enemies. A hit removes the power-up; a hit when small, or a fall into a pit, costs a life. 
-- **New player forms.** Besides Small, Super, Fire, and the star, *Super Mario Bros. 3* also has suits with their own abilities, Raccoon and Tanooki (flight after a run-up, tail attack, statue form for Tanooki), Frog, and Kuribo's Shoe. A hit in a suit brings the player back to Super.
-- **Other new mechanics.** P-Switches (temporarily change blocks and coins), levels that scroll on their own, levels that scroll vertically, shells that can be kicked, and a goal card to grab at the end of each level.
+**Player forms.** The player starts small. A mushroom makes the player Super (one extra hit), a fire flower gives fireballs, and a star gives a short period of invincibility to enemies. Suits give their own abilities: Raccoon and Tanooki (flight after a run-up, tail attack, statue form for Tanooki), Frog, and Kuribo's Shoe. A hit removes the power-up, and a hit in a suit brings the player back to Super; a hit when small, or a fall into a pit, costs a life.
+
+**Other mechanics.** P-Switches (temporarily change blocks and coins), levels that scroll on their own, levels that scroll vertically, shells that can be kicked, and a goal card to grab at the end of each level.
 
 ## 2. Subjects and gameplay protocol
 
