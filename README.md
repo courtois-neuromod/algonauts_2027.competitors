@@ -2,7 +2,7 @@
 
 ![The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games](images/algonauts2027_banner_no_label.png)
 
-This GitHub repository contains data and code for the Algonauts Project 2027 challenge. For general inquiries about the Algonauts Project, please contact [algonauts.mit@gmail.com](mailto:algonauts.mit@gmail.com). For specific questions about the Algonauts Project 2027 challenge, please use the [Codabench Forum](TODO: Codabench forum link).
+This GitHub repository contains data and code for the Algonauts Project 2027 challenge. For general inquiries about the Algonauts Project, please contact [algonauts.mit@gmail.com](mailto:algonauts.mit@gmail.com). For specific questions about the Algonauts Project 2027 challenge, please use the [Codabench Forum](https://www.codabench.org/forums/18296/).
 
 ## 🔍 Overview
 
@@ -16,13 +16,13 @@ Understanding how the human brain works is one of the key challenges that scienc
 
 Earlier Algonauts challenges asked how well encoding models could predict brain responses during passive perception. The 2027 challenge takes the next step from passive perception to active interaction. When playing video games, perception and action form a closed loop: what players see and hear guides their decisions and actions, and those actions shape what they see and hear next.
 
-Challenge participants train encoding models that predict human fMRI responses during videogame play and that generalize across games. In collaboration with the [Courtois NeuroMod Project (CNeuroMod)](https://www.cneuromod.ca/), we provide the following resources:
+Challenge participants train encoding models that predict human fMRI responses during videogame play and that generalize across games. In collaboration with the [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/), we provide the following resources:
 
 - Gameplay data from three model training games: [*Super Mario Bros.*](mario/README.md), [*Super Mario Bros. 3*](mario3/README.md), and [*Shinobi III: Return of the Ninja Master*](shinobi/README.md). The gameplay data include audio-visual gameplay videos, controller actions, and game event annotations.
-- Brain responses recorded with functional magnetic resonance imaging (fMRI) while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels that cover the entire grey matter, including cerebellar.
-- A [Development Kit](TODO: Development Kit link) and video tutorial showing how to explore the data, train the challenge baseline encoding model, and prepare a submission.
+- Brain responses recorded with functional magnetic resonance imaging (fMRI) while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels that cover the entire grey matter, including the cerebellum.
+- A [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing) and video tutorial showing how to explore the data, train the challenge baseline encoding model, and prepare a submission.
 
-Open to all, this challenge provides transparent, directly comparable results through public leaderboards. For more details on the challenge, you can visit the [website](https://algonautsproject.com/2027/), read the [paper](TODO: paper link), or watch [this video](TODO: video link).
+Open to all, this challenge provides transparent, directly comparable results through public leaderboards. For more details on the challenge, you can visit the [website](https://algonautsproject.com/2027/), read the [paper](https://arxiv.org/abs/2612.12155), or watch [this video](https://youtu.be/PQc-sn6AQFA).
 
 ![Figure 1: Overview of the Algonauts Project 2027 challenge](images/algonauts_2027_challenge_overview.png)
 
@@ -46,7 +46,7 @@ The challenge has two competitive phases. During the Development Phase, challeng
 
 #### Generalization Phase (1 week)
 
-**OOD testing.** At the start of this phase, we will reveal the [OOD games](https://algonautsproject.com/2027/data.html#ood-games) and release approximately 2 hours of gameplay data per test subject. We provide the same gameplay data modalities as during the Development Phase and keep the corresponding fMRI responses hidden. To limit game-specific preparation, we will withhold the game identities until this phase begins. Challenge participants submit predicted fMRI responses for the OOD games to Codabench, where they are scored against the hidden responses. The resulting OOD generalization scores will determine the final challenge ranking.
+**OOD testing.** At the start of this phase, we will reveal the [OOD games](https://algonautsproject.com/2027/data.html#ood-games) and release approximately 2 hours of gameplay data per test subject. We provide the same gameplay data modalities as during the Development Phase and keep the corresponding fMRI responses hidden. Note that the OOD games may introduce new controller actions and game events, so models should not rely on a fixed set of action or event labels. The updated lists of controller actions and game events will be released together with the OOD gameplay data. To limit game-specific preparation, we will withhold the game identities until this phase begins. Challenge participants submit predicted fMRI responses for the OOD games to Codabench, where they are scored against the hidden responses. The resulting OOD generalization scores will determine the final challenge ranking.
 
 #### Post-Challenge Phase (indefinite)
 
@@ -74,11 +74,11 @@ The Algonauts challenge 2027 Prizes are sponsored by [Karavela](https://karavela
 - 2nd place: €4,500
 - 3rd place: €3,000
 
-Each of the top three teams will also receive €1,500 in travel reimbursement from The Hessian Center for Artificial Intelligence (hessian.AI)[https://www.hessian.ai/] to present at CCN 2027.
+Each of the top three teams will also receive €1,500 in travel reimbursement from the [Hessian Center for Artificial Intelligence (hessian.AI)](https://hessian.ai/) to present at CCN 2027.
 
 ### Challenge Development Kit
 
-The [Development Kit](TODO: Development Kit link) is an interactive Python notebook that runs on Google Colab or locally as a Jupyter Notebook, and includes the following sections:
+The [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing) is an interactive Python notebook that runs on Google Colab or locally as a Jupyter Notebook, and includes the following sections:
 
 1. **Setup:** Install the required libraries and access the tutorial data.
 2. **Data familiarization:** Explore the gameplay videos, controller actions and game events alongside the corresponding fMRI responses.
@@ -96,14 +96,14 @@ The [Development Kit](TODO: Development Kit link) is an interactive Python noteb
 ### Challenge resources
 
 - [Website](https://algonautsproject.com/2027/)
-- [Challenge Paper](TODO: paper link)
-- [Challenge overview video](TODO: video link)
+- [Challenge Paper](https://arxiv.org/abs/2612.12155)
+- [Challenge overview video](https://youtu.be/PQc-sn6AQFA)
 - [Challenge Data](https://algonautsproject.com/2027/data.html)
 - [Data access form](https://docs.google.com/forms/d/e/1FAIpQLSetRtM00-cdlf_z0j2h44NewoeKhaDXNgZ1WZmFvmXC32bWTw/viewform)
-- [Development Kit](TODO: Development Kit link)
+- [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
 - [Development Kit tutorial video](TODO: video link)
-- [Codabench](TODO: Codabench link)
-- [Codabench submission walkthrough](TODO: video link)
+- [Codabench](https://www.codabench.org/competitions/18608/)
+- [Codabench submission walkthrough](https://youtu.be/MbkGq4xVBY4)
 - [Post-Challenge Phase ID leaderboard](TODO: Codabench ID leaderboard link)
 - [Post-Challenge Phase OOD leaderboard](TODO: Codabench OOD leaderboard link)
 - [CNeuroMod](https://www.cneuromod.ca/)
@@ -121,6 +121,9 @@ The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controll
 
 **OOD games.** The Generalization Phase tests the encoding models' generalization to out-of-distribution (OOD) games. We provide approximately 2 hours of gameplay data per subject, with the same gameplay data modalities, and keep the corresponding fMRI responses hidden. Model performance on these games determines the final challenge ranking.
 
+> [!IMPORTANT]
+> **Important note.** The OOD games are entirely new games, distinct from the model training games and the ID test game. Their gameplay data may therefore contain controller actions and game events that do not occur in the released games, and the set of action and event labels may grow or change. Encoding models should not assume that the same actions and events occur across all games. The updated lists of controller actions and game events will be released together with the OOD gameplay data.
+
 **Subjects.** Subject coverage differs across games. All five subjects have gameplay data for the three Mario games. Three of them (`sub-01`, `sub-02` and `sub-06`) also have data for *Shinobi III*. All have data for both the ID and OOD test games.
 
 See [DATASET.md](./DATASET.md) for a detailed description of the Algonauts 2027 dataset. 
@@ -135,7 +138,7 @@ By downloading and using the Algonauts Project 2027 challenge data, **you confir
 
 1. Fill out the [data access form](https://docs.google.com/forms/d/e/1FAIpQLSetRtM00-cdlf_z0j2h44NewoeKhaDXNgZ1WZmFvmXC32bWTw/viewform).
 2. You will receive a link to the repository with the full challenge data, and another link with a subset of the challenge data used in the Development Kit.
-3. Follow the [Development Kit](TODO: Development Kit link) to explore the tutorial data.
+3. Follow the [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing) to explore the tutorial data.
 
 ### Install DataLad
 
@@ -160,7 +163,7 @@ To download the data, first change directory to the challenge repository you jus
 cd algonauts_2027.competitors
 ```
 
-You can now download the challenge dataset using the `datalad get` command:
+You can now download the full challenge dataset (about 27.8 GB) using the `datalad get` command:
 
 ```shell
 datalad get -r -J8 .
@@ -199,15 +202,15 @@ and then download the new data with `datalad get`, as explained above.
 
 ### Data acquisition and preprocessing
 
-Tasks and data acquisition were managed with the PsychoPy library (https://www.psychopy.org/). Gameplay was acquired using a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gym-retro integrates console emulators via the [Libretro API](https://www.libretro.com/index.php/api/). This setup allows to play retro games from saved states and provides access to the game’s rapid-access memory (RAM) through a Python API. Gaming responses were acquired with a custom [MRI-compatible videogame controller](https://doi.org/10.1371/journal.pone.0290158).
+Tasks and data acquisition were managed with the PsychoPy library (https://www.psychopy.org/). Gameplay was acquired using a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gym-retro integrates console emulators via the [Libretro API](https://www.libretro.com/index.php/api/). This setup allows to play retro games from saved states and provides access to the game’s random-access memory (RAM) through a Python API. Gaming responses were acquired with a custom [MRI-compatible videogame controller](https://doi.org/10.1371/journal.pone.0290158).
 
 <p align="left">
   <img src="images/controller.png" alt="MRI-compatible controller" width="40%">
 </p>
 
-The [CNeuroMod time series extraction pipeline](https://docs.cneuromod.ca/contents/timeseries.html#code) was used to extract timeseries from fMRI signal preprocessed with the fMRIprep pipeline (versions `20.2.3` for shinobi, `20.2.5` for mario, and `20.2.6` for mariostars and mario3; https://doi.org/10.1038/s41592-018-0235-4). Game annotations and game replays were produced with the CNeuroMod [videogames_utils](https://github.com/courtois-neuromod/videogames_utils) library.
+The [CNeuroMod time series extraction pipeline](https://docs.cneuromod.ca/contents/timeseries.html#code) was used to extract timeseries from fMRI signal preprocessed with the fMRIPrep pipeline (versions `20.2.3` for shinobi, `20.2.5` for mario, and `20.2.6` for mariostars and mario3; https://doi.org/10.1038/s41592-018-0235-4). Game annotations and game replays were produced with the CNeuroMod [videogames_utils](https://github.com/courtois-neuromod/videogames_utils) library.
 
-All [CNeuroMod](https://www.cneuromod.ca/) data acquisition and data preprocessing scripts are available on the CNeuroMod GitHub (https://github.com/courtois-neuromod)
+All [CNeuroMod](https://www.cneuromod.ca/) data acquisition and data preprocessing scripts are available on the CNeuroMod GitHub (https://github.com/courtois-neuromod).
 
 ### Challenge baseline encoding model
 
@@ -222,7 +225,7 @@ The [`code/challenge_baseline_model`](code/challenge_baseline_model/) folder con
 
 If you use the resources provided by the Algonauts Project 2027 challenge, please cite the following papers:
 
-> - Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games. *Preprint link to be added.*
+> - Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games. *arXiv*. [https://arxiv.org/abs/2612.12155](https://arxiv.org/abs/2612.12155)
 > - Boyle JA, Pinsard B, St-Laurent M, et al. (2026). The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour. *bioRxiv*. [https://doi.org/10.64898/2026.12.02.770826](https://doi.org/10.64898/2026.12.02.770826)
 
 The *Super Mario Bros.* and *Shinobi III* datasets and the videogame controller are described in the following papers. 

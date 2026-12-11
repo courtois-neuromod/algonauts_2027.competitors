@@ -1,6 +1,6 @@
 # Shinobi III: Return of the Ninja Master (`shinobi`)
 
-*Shinobi III: Return of the Ninja Master* is a side-scrolling action game released by Sega for the Sega Genesis (Mega Drive) in 1993. Three subjects from the Courtois NeuroMod Project (CNeuroMod) played three levels of the game in the MRI scanner. It was the first of the four games to be acquired.
+*Shinobi III: Return of the Ninja Master* is a side-scrolling action game released by Sega for the Sega Genesis (Mega Drive) in 1993. Three subjects from the Courtois Project on Neural Modelling (CNeuroMod) played three levels of the game in the MRI scanner. It was the first of the four games to be acquired.
 
 <p align="center">
   <img src="game_overview_shinobi.png" alt="Shinobi III levels and sessions" width="100%">
@@ -39,7 +39,7 @@
 
 
 > [!NOTE]
-> **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 8](#8-challenge-split).
+> **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 7](#7-challenge-split).
 
 ---
 
@@ -73,7 +73,8 @@ Before the first scanning session, the subjects trained on the same three *Shino
 The scanning runs were not divided into phases. Participants were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay started ~6s after the previous gameplay offset, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies. 
 
 > [!NOTE]
-> **Missing fMRI data.** One gameplay, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894s, i.e. 600 BOLD samples acquired every 1.49s), meaning that the tail end of that gameplay is missing 2 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
+> **Missing fMRI data.** One gameplay, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of that gameplay is missing 2 BOLD volumes to achieve full coverage (the play finished after the scanner offset).
+>
 > **Across games.** `sub-03` and `sub-05` did not play *Shinobi III* so they do not have data in this dataset.
 
 
@@ -126,7 +127,7 @@ Gameplay videos with a recording, per level, are 208 for level 1, 158 for level 
 
 ## 5. Controller actions and game events
 
-Each `events.tsv` file lists timed occurences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurence types are specified under the `trial_type` column. These types fall under one of three categories:
+Each `events.tsv` file lists timed occurrences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
 - **`Repetition` rows** mark a gameplay attempt within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
@@ -152,7 +153,7 @@ The conventions of the `trial_type` labels are described under "Event labels" in
 
 **Actions**
 
-Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Shinobi III*  is described in section 1.
+Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Shinobi III* is described in section 1.
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
@@ -214,6 +215,8 @@ Actions log the onset and duration of subjects' button presses. The button-to-ac
 
 **Annotation limitations**
 
+The game events were extracted by RAM mining and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md)). The known limitations of this game's annotations are listed below.
+
 - **The annotations of this game are less detailed than those of the Mario games**, because much less is documented about how the game stores its state. In particular, there is no information on which enemies appear on screen, and there is no `EnemyOnScreen` label.
 - `EnemyDefeated` events do not specify which enemy was defeated. Those are detected from the points the game awards and cover only the four documented enemy values, so about a third of the scoring events (bosses and bonuses among them) are not captured.
 - `LevelCompleted` is detected from the screen fade out at the end of the level. A gameplay video whose recording stopped just before the fade out has no `LevelCompleted` event despite being cleared.
@@ -224,7 +227,7 @@ Actions log the onset and duration of subjects' button presses. The button-to-ac
 
 ## 6. Data completeness and limitations
 
-> - **Missing gameplay videos.** 114 gameplays have no recording. A bug affected the exportation of some gameplay states into .bk2 files during data acquisition. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, some gameplays have no annotations listed in their run's `.tsv` file, no video and no low level features. These missing gameplays are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 5 and 4 disproportionally.
+- **Missing gameplay videos.** 114 gameplays have no recording. A bug affected the exportation of some gameplay states into .bk2 files during data acquisition. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, some gameplays have no annotations listed in their run's `.tsv` file, no video and no low level features. These missing gameplays are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 5 and 4 disproportionally.
  
 
 ## 7. Challenge split
@@ -235,11 +238,11 @@ Actions log the onset and duration of subjects' button presses. The button-to-ac
 
 ## 8. References and related documentation
 
-- [Main README](../README.md) and [DATASET](../DATASET.md) compare of all four games and detail the challenge split
+- [Main README](../README.md) and [DATASET](../DATASET.md) compare all four games and detail the challenge split
 - [Challenge website](https://algonautsproject.com/2027/)
-- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](TODO: paper link)
-- [Development Kit](TODO: Development Kit link)
-- **Source project.** [Courtois NeuroMod (CNeuroMod)](https://www.cneuromod.ca/)
+- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](https://arxiv.org/abs/2612.12155)
+- [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
+- **Source project.** [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/)
 - **CNeuroMod paper.** Boyle JA, Pinsard B, St-Laurent M, et al. (2026). The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour. *bioRxiv*. [https://doi.org/10.64898/2026.12.02.770826](https://doi.org/10.64898/2026.12.02.770826)
 - **Dataset paper.** Harel Y, Pinsard B, Boyle J, et al. (2026). Gamer in the scanner: Event-related analysis of fMRI activity during retro videogame play guided by automated annotations of game content. *Imaging Neuroscience*. [https://doi.org/10.1162/IMAG.a.1256](https://doi.org/10.1162/IMAG.a.1256)
 - **Original Sega game.** Sega. (1993). Shinobi III: Return of the Ninja Master [Video game]. Sega. (Sega Genesis)

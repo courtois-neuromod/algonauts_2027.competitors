@@ -1,6 +1,6 @@
 # Super Mario Bros. 3 (`mario3`)
 
-*Super Mario Bros. 3* is a side-scrolling platformer released by Nintendo for the Nintendo Entertainment System (NES) in 1988. Five subjects from the Courtois NeuroMod Project (CNeuroMod) played 80 levels of the game in the MRI scanner. It was the last of the four games to be acquired, after *Shinobi III*, *Super Mario Bros.* and *Super Mario All-Stars*.
+*Super Mario Bros. 3* is a side-scrolling platformer released by Nintendo for the Nintendo Entertainment System (NES) in 1988. Five subjects from the Courtois Project on Neural Modelling (CNeuroMod) played 80 levels of the game in the MRI scanner. It was the last of the four games to be acquired, after *Shinobi III*, *Super Mario Bros.* and *Super Mario All-Stars*.
 
 <p align="center">
   <img src="game_overview_mario3.png" alt="Super Mario Bros. 3 levels and sessions" width="100%">
@@ -37,7 +37,7 @@
 > - **Missing gameplay videos.** 358 gameplays have no video recording or annotations.
 
 > [!NOTE]
-> **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 8](#8-challenge-split).
+> **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 7](#7-challenge-split).
 
 ---
 
@@ -76,7 +76,8 @@ Participants were given minimal instructions to "play *Super Mario Bros. 3*" and
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The BOLD volumes acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI timeseries released for this competition.
-> **Missing fMRI data.** A few gameplays were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894s, i.e. 600 BOLD samples acquired every 1.49s), meaning that the tail end of those gameplays does not have corresponding BOLD data (the play finished after the scanner offset). These levels, and the number of BOLD samples missing to achieve full gameplay coverage, are listed in the table below.
+>
+> **Missing fMRI data.** A few gameplays were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of those gameplays does not have corresponding BOLD data (the play finished after the scanner offset). These levels, and the number of BOLD samples missing to achieve full gameplay coverage, are listed in the table below.
 
 | Subject | Session | Run | Level | Repetition | Missing BOLD samples |
 |---|---|---|---|---|---|
@@ -88,11 +89,11 @@ Participants were given minimal instructions to "play *Super Mario Bros. 3*" and
 Game levels were played in two phases.
 
 - **Discovery.** Every level was played in the game's order, with one level attempt per level (one life). The subject moved on to the next level after that attempt, whether the level was completed or not. The discovery phase includes 786 gameplay videos.
-- **Practice.** Levels were presented in a pseudo-random order, so that every level was played once before any level was repeated. The practice phase includes  3,245 gameplay videos.
+- **Practice.** Levels were presented in a pseudo-random order, so that every level was played once before any level was repeated. The practice phase includes 3,245 gameplay videos.
 
-The dataset includes a few deviations from this planned order. `sub-03` started the game order again from `w1l1` in their second session, and sub-05 played the same 7 levels of one fMRI run in two consecutive runs (`ses-002`, `run-05` and `run-06`). Both players then resumed playing following the game's order until they played all 80 game levels. During the practice phase, the level order was sometimes restarted (for instance after an interrupted session), so some levels were repeated before all 80 had been played.
+The dataset includes a few deviations from this planned order. `sub-03` started the game order again from `w1l1` in their second session, and `sub-05` played the same 7 levels of one fMRI run in two consecutive runs (`ses-002`, `run-05` and `run-06`). Both players then resumed playing following the game's order until they played all 80 game levels. During the practice phase, the level order was sometimes restarted (for instance after an interrupted session), so some levels were repeated before all 80 had been played.
 
-Beside their gaming experience from acquiring the *Super Mario Bros.* (~a year prior) and *Super Mario All-Stars* datasets (a few months prior), `sub-01` and `sub-02` reported prior gaming experience with games outside the *Super Mario* series, `sub-03` and `sub-05` reported no or very little prior gaming experience, and `sub-06` reported very little prior gaming experience but a lot of experience with *Super Mario Bros.* as a child.
+Besides their gaming experience from acquiring the *Super Mario Bros.* (~a year prior) and *Super Mario All-Stars* datasets (a few months prior), `sub-01` and `sub-02` reported prior gaming experience with games outside the *Super Mario* series, `sub-03` and `sub-05` reported no or very little prior gaming experience, and `sub-06` reported very little prior gaming experience but a lot of experience with *Super Mario Bros.* as a child.
 
 > [!NOTE]
 > **Across games.** All five subjects played the three Mario games. Only `sub-01`, `sub-02` and `sub-06` also played *Shinobi III*.
@@ -159,7 +160,7 @@ Fortresses and airships include boss fights.
 
 ## 5. Controller actions and game events
 
-Each `events.tsv` file lists timed occurences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurence types are specified under the `trial_type` column. These types fall under one of three categories:
+Each `events.tsv` file lists timed occurrences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
 - **`Repetition` rows** mark a gameplay attempt within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
@@ -184,7 +185,7 @@ The conventions of the `trial_type` labels are described under "Event labels" in
 
 **Actions**
 
-Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Super Mario Bros. 3*  is described in section 1.
+Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Super Mario Bros. 3* is described in section 1.
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
@@ -401,6 +402,8 @@ Goal cards of this game (3), with the count of each label. The label is the colu
 
 **Annotation limitations**
 
+The game events were extracted by RAM mining and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md)). The known limitations of this game's annotations are listed below.
+
 > [!IMPORTANT]
 > **MISSING INFORMATION (TODO):**
 >
@@ -414,7 +417,7 @@ Goal cards of this game (3), with the count of each label. The label is the colu
 ## 6. Data completeness and limitations
 
 - 358 gameplay videos have no recording. A bug affected the exportation of some gameplay states into .bk2 files during data acquisition. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, some gameplays have no annotations listed in their run's `.tsv` file, no video and no low level features. These missing gameplays are identified with the `Missing File` tag under the `stim_file` column in the events tables. 
-- The level is completed when the goal card is collected (`LevelCompleted`, with `GoalCardCollected/*` naming the card). Most gameplay videos end with a death, and 277 of 4,031 are `cleared`.
+- The level is completed when the goal card is collected (`LevelCompleted`, with `GoalCardCollected/*` naming the card). Most gameplay videos end with a death, and 277 of 4,031 end with the level cleared.
 - 71 gameplays that ended with a warp zone or a boss fight rather than by collecting a goal card were cleared without a `LevelCompleted` event being logged.
 - Because the game scrolls vertically, an object counts as on screen only when it is inside the picture both horizontally and vertically.
 - The suit rows (`PlayerState/Small`, `Super`, `Fire`, `Raccoon`, `Frog`, `Tanooki`) are mutually exclusive; `PlayerState/Flying`, `Statue`, `KuriboShoe`, `Star` and `HitRecovery` can overlap them.
@@ -426,10 +429,10 @@ Goal cards of this game (3), with the count of each label. The label is the colu
 
 ## 8. References and related documentation
 
-- [Main README](../README.md) and [DATASET](../DATASET.md) compare of all four games and detail the challenge split
+- [Main README](../README.md) and [DATASET](../DATASET.md) compare all four games and detail the challenge split
 - [Challenge website](https://algonautsproject.com/2027/)
-- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](TODO: paper link)
-- [Development Kit](TODO: Development Kit link)
-- **Source project.** [Courtois NeuroMod (CNeuroMod)](https://www.cneuromod.ca/)
+- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](https://arxiv.org/abs/2612.12155)
+- [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
+- **Source project.** [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/)
 - **CNeuroMod paper.** Boyle JA, Pinsard B, St-Laurent M, et al. (2026). The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour. *bioRxiv*. [https://doi.org/10.64898/2026.12.02.770826](https://doi.org/10.64898/2026.12.02.770826)
 - **Original NES game.** Nintendo. (1988). Super Mario Bros. 3 [Video game]. Nintendo.

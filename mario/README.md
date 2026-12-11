@@ -1,6 +1,6 @@
 # Super Mario Bros. (`mario`)
 
-*Super Mario Bros.* is a side-scrolling platformer released by Nintendo for the Nintendo Entertainment System (NES) in 1985. Five subjects from the Courtois NeuroMod Project (CNeuroMod) played 22 levels of the game in the MRI scanner.
+*Super Mario Bros.* is a side-scrolling platformer released by Nintendo for the Nintendo Entertainment System (NES) in 1985. Five subjects from the Courtois Project on Neural Modelling (CNeuroMod) played 22 levels of the game in the MRI scanner.
 
 <p align="center">
   <img src="game_overview_mario.png" alt="Super Mario Bros. levels and sessions" width="100%">
@@ -35,7 +35,7 @@
 > - **Size.** *Super Mario Bros.* is the largest game in the dataset by gameplay time.
 
 > [!NOTE]
-> **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 8](#8-challenge-split).
+> **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 7](#7-challenge-split).
 
 ---
 
@@ -71,7 +71,8 @@ Participants were given minimal instructions to "play *Super Mario Bros.*" and n
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The BOLD volumes acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI timeseries released for this competition.
-> **Missing fMRI data.** One gameplay, `sub-05_ses-011_task-mario_run-04_level-w8l2_rep-001_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894s, i.e. 600 BOLD samples acquired every 1.49s), meaning that the tail end of that gameplay is missing 44 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
+>
+> **Missing fMRI data.** One gameplay, `sub-05_ses-011_task-mario_run-04_level-w8l2_rep-001_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of that gameplay is missing 44 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
 
 The game levels were presented in two phases.
 
@@ -135,7 +136,7 @@ A level attempt starts with three lives and no power-up, and ends when the level
 
 ## 5. Controller actions and game events
 
-Each `events.tsv` file lists timed occurences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurence types are specified under the `trial_type` column. These types fall under one of three categories:
+Each `events.tsv` file lists timed occurrences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
 - **`Repetition` rows** mark a gameplay attempt within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
@@ -161,7 +162,7 @@ The conventions of the `trial_type` labels are described under "Event labels" in
 
 **Actions**
 
-Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Super Mario Bros.*  is described in section 1.
+Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Super Mario Bros.* is described in section 1.
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
@@ -258,6 +259,8 @@ Items of this game (4), with the count of each label. The label is the column na
 
 **Annotation limitations**
 
+The game events were extracted by RAM mining and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md)). The known limitations of this game's annotations are listed below.
+
 > [!IMPORTANT]
 > **MISSING INFORMATION (TODO):**
 >
@@ -270,7 +273,7 @@ Items of this game (4), with the count of each label. The label is the column na
 
 ## 6. Data completeness and limitations
 
-- Two levels (`w1l2` and `w4l2`) contain a warp zone. A level cleared by reaching a warp zone rather than a castle is marked with a a `LevelExited/Warp` event rather than a `LevelCompleted` event despite being cleared.
+- Two levels (`w1l2` and `w4l2`) contain a warp zone. A level cleared by reaching a warp zone rather than a castle is marked with a `LevelExited/Warp` event rather than a `LevelCompleted` event despite being cleared.
 - A death by falling into a pit (`PlayerDied/Fall`) is a durational event. It starts when the player leaves the screen and lasts until the game takes the life away, about 4 s later.
 - A Piranha Plant counts as on screen only while it is out of its pipe.
 - `FlagpoleVisible` and `CastleVisible` mark the moment the object enters the game's memory near the end of the level, which can be slightly before it is visible on screen.
@@ -281,11 +284,11 @@ Items of this game (4), with the count of each label. The label is the column na
 
 ## 8. References and related documentation
 
-- [Main README](../README.md) and [DATASET](../DATASET.md) compare of all four games and detail the challenge split
+- [Main README](../README.md) and [DATASET](../DATASET.md) compare all four games and detail the challenge split
 - [Challenge website](https://algonautsproject.com/2027/)
-- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle JA, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](TODO: paper link)
-- [Development Kit](TODO: Development Kit link)
-- **Source project.** [Courtois NeuroMod (CNeuroMod)](https://www.cneuromod.ca/)
+- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](https://arxiv.org/abs/2612.12155)
+- [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
+- **Source project.** [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/)
 - **CNeuroMod paper.** Boyle JA, Pinsard B, St-Laurent M, et al. (2026). The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour. *bioRxiv*. [https://doi.org/10.64898/2026.12.02.770826](https://doi.org/10.64898/2026.12.02.770826)
 - **Dataset paper.** Paugam F, Pinsard B, St-Laurent M, Lajoie G, Bellec L (2025). Training neural networks from scratch in a videogame leads to brittle brain encoding. *bioRxiv*. [https://doi.org/10.1101/2025.11.28.691119](https://doi.org/10.1101/2025.11.28.691119)
 - **Original NES game.** Nintendo. (1985). Super Mario Bros. [Video game]. Nintendo.

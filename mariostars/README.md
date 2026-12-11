@@ -1,6 +1,6 @@
 # Super Mario All-Stars (`mariostars`)
 
-*Super Mario All-Stars* is a 1993 Nintendo compilation for the Super Nintendo Entertainment System (SNES) that remakes the NES Mario games. This dataset uses its version of *Super Mario Bros.,* which maintains the level layouts while introducing updated graphics and sound. Five subjects from the Courtois NeuroMod Project (CNeuroMod) played 22 levels of the *Super Mario Bros.* remake in the MRI scanner. All subjects had completed these levels before in their original form when acquiring the *Super Mario Bros.* dataset.
+*Super Mario All-Stars* is a 1993 Nintendo compilation for the Super Nintendo Entertainment System (SNES) that remakes the NES Mario games. This dataset uses its version of *Super Mario Bros.*, which maintains the level layouts while introducing updated graphics and sound. Five subjects from the Courtois Project on Neural Modelling (CNeuroMod) played 22 levels of the *Super Mario Bros.* remake in the MRI scanner. All subjects had completed these levels before in their original form when acquiring the *Super Mario Bros.* dataset.
 
 <p align="center">
   <img src="game_overview_mariostars.png" alt="Super Mario All-Stars levels and sessions" width="100%">
@@ -36,7 +36,7 @@
 > - **Protocol.** Only a practice phase. All subjects had learned the levels before while acquiring the *Super Mario Bros.* dataset.
 
 > [!NOTE]
-> **Challenge role.** The in-distribution (ID) test game. Its gameplay data are released and its fMRI responses are withheld. See [section 8](#8-challenge-split).
+> **Challenge role.** The in-distribution (ID) test game. Its gameplay data are released and its fMRI responses are withheld. See [section 7](#7-challenge-split).
 
 ---
 
@@ -74,11 +74,12 @@ The player controls Mario on his journey to rescue Princess Peach, guiding him t
 | sub-05 | 6 | 40 | 255 | 7.2 | 7.6 |
 | sub-06 | 13 | 46 | 274 | 7.9 | 8.4 |
 
-Participants were given minimal instructions to "play the *Super Mario AllStars*'s remake of *Super Mario Bros.*". Within the same fMRI run, a new gameplay attempt started ~5s after the previous gameplay offset, up until the 10-minute mark after which subjects played the ongoing level (up to three lives), filled a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration. 
+Participants were given minimal instructions to "play the *Super Mario All-Stars* remake of *Super Mario Bros.*". Within the same fMRI run, a new gameplay attempt started ~5s after the previous gameplay offset, up until the 10-minute mark after which subjects played the ongoing level (up to three lives), filled a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration. 
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The BOLD volumes acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI timeseries released for this competition.
-> **Missing fMRI data.** One gameplay, `sub-05_ses-003_task-mariostars_run-07_level-w8l2_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894s, i.e. 600 BOLD samples acquired every 1.49s), meaning that the tail end of that gameplay is missing 5 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
+>
+> **Missing fMRI data.** One gameplay, `sub-05_ses-003_task-mariostars_run-07_level-w8l2_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of that gameplay is missing 5 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
 
 All five subjects were familiar with the 22 game levels from acquiring the *Super Mario Bros.* dataset ~a year prior. There was only one phase, **practice**, for which different levels were presented in a pseudo-random order during each fMRI run. Every level was played once before any level was repeated. The dataset includes 1,212 gameplay videos.
 
@@ -136,11 +137,11 @@ The 22 levels match those of the *Super Mario Bros.* dataset: all levels from th
 
 ## 5. Controller actions and game events
 
-Each `events.tsv` file lists timed occurences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurence types are specified under the `trial_type` column. These types fall under one of three categories:
+Each `events.tsv` file lists timed occurrences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
 - **`Repetition` rows** mark a gameplay attempt within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
-- **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. There are 65 game-event labels in *Super Mario All-Stars.*, documented in `gamelogs/task-mariostars_events.json`.
+- **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. There are 65 game-event labels in *Super Mario All-Stars*, documented in `gamelogs/task-mariostars_events.json`.
 
 The conventions of the `trial_type` labels are described under "Event labels" in [DATASET](../DATASET.md) at the root of this repository. The tables below list every label in the *Super Mario All-Stars* game. For labels written with `<enemy>` or `<item>`, the placeholder is filled with the name of an object, e.g. `EnemyOnScreen/Goomba`.
 
@@ -162,7 +163,7 @@ The conventions of the `trial_type` labels are described under "Event labels" in
 
 **Actions**
 
-Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Super Mario All-Stars*  is described in section 1.
+Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Super Mario All-Stars* is described in section 1.
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
@@ -257,6 +258,8 @@ Items of this game (2), with the count of each label. The label is the column na
 
 **Annotation limitations**
 
+The game events were extracted by RAM mining and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md)). The known limitations of this game's annotations are listed below.
+
 > [!IMPORTANT]
 > **MISSING INFORMATION (TODO):**
 >
@@ -285,10 +288,10 @@ Items of this game (2), with the count of each label. The label is the column na
 
 ## 8. References and related documentation
 
-- [Main README](../README.md) and [DATASET](../DATASET.md) compare of all four games and detail the challenge split
+- [Main README](../README.md) and [DATASET](../DATASET.md) compare all four games and detail the challenge split
 - [Challenge website](https://algonautsproject.com/2027/)
-- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](TODO: paper link)
-- [Development Kit](TODO: Development Kit link)
-- **Source project.** [Courtois NeuroMod (CNeuroMod)](https://www.cneuromod.ca/)
+- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](https://arxiv.org/abs/2612.12155)
+- [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
+- **Source project.** [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/)
 - **CNeuroMod paper.** Boyle JA, Pinsard B, St-Laurent M, et al. (2026). The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour. *bioRxiv*. [https://doi.org/10.64898/2026.12.02.770826](https://doi.org/10.64898/2026.12.02.770826)
-- **Original NES game.** Nintendo. (1993). Super Mario All-Stars [Video game]. Nintendo of America Inc. (Super Nintendo Entertainment System)
+- **Original SNES game.** Nintendo. (1993). Super Mario All-Stars [Video game]. Nintendo of America Inc. (Super Nintendo Entertainment System)
