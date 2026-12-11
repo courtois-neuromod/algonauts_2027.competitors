@@ -6,7 +6,7 @@
   <img src="game_overview_mariostars.png" alt="Super Mario All-Stars levels and sessions" width="100%">
 </p>
 
-*Left, one frame from a sub-01 gameplay video of each included level. Right, the levels each subject played in each scanning session, with levels as rows (grouped by world) and sessions as columns. The darkest shade marks the first session in which a level appears, and lighter shades give the number of gameplay videos in that session. A level's first appearance in the data does not show whether the subject had played it before.*
+*Left, one frame from a sub-01 gameplay video of each included level. Right, the levels each subject played in each scanning session, with levels as rows (grouped by world) and sessions as columns. The darkest shade marks the first session in which a level appears, and lighter shades give the number of gameplay videos in that session. All sessions belong to the practice phase (see [Protocol and level sequence](../DATASET.md#protocol-and-level-sequence)). A level's first appearance in the data does not show whether the subject had played it before.*
 
 ## Dataset at a glance
 

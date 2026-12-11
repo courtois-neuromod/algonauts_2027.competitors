@@ -6,7 +6,7 @@
   <img src="game_overview_mario.png" alt="Super Mario Bros. levels and sessions" width="100%">
 </p>
 
-*Left, one frame from a sub-01 gameplay video for each included level. Right, the levels each subject played in each scanning session, with levels as rows (grouped by world) and sessions as columns. The darkest shade marks the first session in which a level appears, and lighter shades give the number of gameplay videos in that session. A level's first appearance in the data does not show whether the subject had played it before.*
+*Left, one frame from a sub-01 gameplay video for each included level. Right, the levels each subject played in each scanning session, with levels as rows (grouped by world) and sessions as columns. The darkest shade marks the first session in which a level appears, and lighter shades give the number of gameplay videos in that session. The staircase of dark cells is the discovery phase, and the sessions after it are the practice phase (see [Protocol and level sequence](../DATASET.md#protocol-and-level-sequence)). A level's first appearance in the data does not show whether the subject had played it before.*
 
 ## Dataset at a glance
 
