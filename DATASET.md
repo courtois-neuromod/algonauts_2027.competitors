@@ -45,14 +45,25 @@ Each game has its own README with game-specific details, such as video size, fra
 | Game event labels | 66 | 213 | 18 | 65 |
 | Challenge role | Model training | Model training | Model training | ID test (fMRI withheld) |
 
-Gameplay video counts, lengths, and gameplay hours do not include lost gameplay videos; 358 *Super Mario Bros. 3* and 114 *Shinobi III* gameplay videos were lost during data collection (`Missing File` replaces the video file path in the events tables; see below). All games share the acquisition (repetition time, TR = 1.49 s), the fMRI preprocessing (1,134 parcels) and the recording format (one `.mp4` file per gameplay video at about 60 frames per second, one events table per fMRI run).
+Gameplay video counts, lengths, and gameplay hours do not include lost gameplay videos; 358 *Super Mario Bros. 3* and 114 *Shinobi III* gameplay videos were lost during data collection (`Missing File` replaces the video file path in the events tables; see below). The [*Super Mario Bros. 3*](mario3/README.md#6-data-completeness-and-limitations) and [*Shinobi III*](shinobi/README.md#6-data-completeness-and-limitations) READMEs give details. All games share the acquisition (repetition time, TR = 1.49 s), the fMRI preprocessing (1,134 parcels) and the recording format (one `.mp4` file per gameplay video at about 60 frames per second, one events table per fMRI run).
+
+#### Protocol and level sequence
+
+The order in which the levels were played differed across games and across two data collection phases (not to be confused with the challenge phases). In the **discovery phase**, subjects worked through the levels in the game's order, progressing from one level and world to the next. In the **practice phase**, they replayed levels they had already encountered, presented in a pseudo-random order so that every level was played once before any level was repeated. *Super Mario Bros.* and *Super Mario Bros. 3* had both phases, *Super Mario All-Stars* only a practice phase, and *Shinobi III* neither. The protocols differed as follows.
+
+- ***Super Mario Bros.*** had a discovery phase, in which the levels were played in the game's order and each level was retried until it was cleared before moving to the next one, followed by a practice phase, in which the levels were presented in a pseudo-random order (871 gameplay videos in the discovery phase, 2,344 in the practice phase).
+- ***Super Mario All-Stars*** had a practice phase only, in which the remade versions of the 22 *Super Mario Bros.* levels were presented in a pseudo-random order.
+- ***Super Mario Bros. 3*** also had a discovery phase, but subjects moved on to the next level after each level attempt (starting with three lives), whether or not they cleared it. It was followed by a practice phase with levels in a pseudo-random order (786 gameplay videos in the discovery phase, 3,245 in the practice phase).
+- ***Shinobi III*** had a self-paced training phase outside the scanner. In the scanner, the three levels were played in a fixed order, in a loop (levels 1, 4, 5).
+
+The games were recorded in the order *Shinobi III*, *Super Mario Bros.*, *Super Mario All-Stars*, *Super Mario Bros. 3*.
 
 #### Differences that matter when using the data
 
 - **Gameplay video counts are not comparable across games.** In *Super Mario Bros. 3*, one gameplay video is one life; in the other games, it is one level attempt. Compare data amounts in hours.
 - ***Super Mario Bros.* and *Super Mario All-Stars* share the same levels.** *Super Mario All-Stars* includes a remake of *Super Mario Bros.* The remake updates the graphics and sounds while preserving the original game's 22 levels, basic actions, and game dynamics.
 - **Vocabularies differ in size.** The Mario games share most labels, but 182 of the *Super Mario Bros. 3* labels occur in no other game. *Shinobi III* has its own action buttons (`Attack`, `Ninjutsu`).
-- **Frame rates differ slightly.** *Super Mario Bros.* and *Shinobi III* videos and events are at 60 frames per second; *Super Mario All-Stars* and *Super Mario Bros. 3* are at the consoles' native rate, about 60.1 frames per second.
+- **Frame rates differ slightly.** *Super Mario Bros.* and *Shinobi III* videos and events are at 60 frames per second, *Super Mario Bros. 3* at 60.0998 frames per second, and *Super Mario All-Stars* at 60.0988 frames per second. In later *Super Mario Bros.* sessions, the game itself was displayed at 60.0998 Hz, so an event can occur up to ~0.1 s earlier per minute of gameplay than its onset indicates (see the [*Super Mario Bros.* README](mario/README.md#3-acquisition-and-processing)).
 
 
 #### Data organization
@@ -97,7 +108,7 @@ Gameplay was acquired with a retro console emulator generated with OpenAI's gym-
 
 Each gameplay video is an `.mp4` file containing both video and audio. In *Super Mario Bros.*, *Super Mario All-Stars*, and *Shinobi III*, each gameplay video covers one level attempt, from the start of the level until the subject clears it or runs out of lives. In *Super Mario Bros. 3*, each life is saved as a separate video. For example, if a subject loses their first life and clears the level on their second, the two videos belong to the same attempt. See the game-specific documentation for further information.
 
-The video shows the game screen as the subject saw it. The frame size and rate depend on the game. *Super Mario Bros.* and *Shinobi III* videos are at 60 frames per second; *Super Mario All-Stars* and *Super Mario Bros. 3* videos are at the consoles' native rate, about 60.1 frames per second. The audio is the game sound as the subject heard it, in stereo at 44.1 kHz.
+The video shows the game screen as the subject saw it. The frame size and rate depend on the game. *Super Mario Bros.* and *Shinobi III* videos are at 60 frames per second, *Super Mario Bros. 3* videos at 60.0998 frames per second, and *Super Mario All-Stars* videos at 60.0988 frames per second (the consoles' native rates). The game READMEs give the details for each game. The audio is the game sound as the subject heard it, in stereo at 44.1 kHz.
 
 The `.mp4` files are found at `<game>/gamelogs/sub-<subject>/ses-<session>/game_replays/`, and have the naming convention `sub-<subject>_ses-<session>_task-<game>_run-<run>_level-<level>_rep-<repetition>_recording.mp4`, where:
 
@@ -112,7 +123,7 @@ The file name without `.mp4` is the gameplay video's **recording ID** (e.g., `su
 
 
 > [!CAUTION]
-> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplay videos were lost during data collection due to a bug that affected the exportation of game states into gym-retro replay files (`.bk2`). As the gameplay videos, controller actions, and game events are reconstructed from `.bk2` files, no gameplay data are available for them. Missing gameplay videos are identified with the `Missing File` tag in the events tables (see below).
+> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplay videos were lost during data collection due to a bug that affected the exportation of game states into gym-retro replay files (`.bk2`). As the gameplay videos, controller actions, and game events are reconstructed from `.bk2` files, no gameplay data are available for them. Missing gameplay videos are identified with the `Missing File` tag in the events tables (see below). See the [*Super Mario Bros. 3*](mario3/README.md#6-data-completeness-and-limitations) and [*Shinobi III*](shinobi/README.md#6-data-completeness-and-limitations) READMEs for details.
 
 ##### Events tables (`game_events/*_desc-annotated_events.tsv`)
 
@@ -132,21 +143,22 @@ Each **row** of the `.tsv` file indicates a timed occurrence within the run that
 - **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. Some game events are instantaneous; others describe sustained states. In *Super Mario Bros. 3*, where each life is saved as a separate gameplay video, `LevelStarted` marks the start of the level attempt and `LevelRestarted` marks the start of the next life.
 
 > [!CAUTION]
-> **Annotation accuracy.** The game events were extracted by RAM mining, which reconstructs events from the game's memory variables without access to the game's source code. Despite our best efforts, this process is vulnerable to edge cases that may have escaped our validation. The game event annotations are therefore not ground truth, and we advise challenge participants to use them with caution, as we cannot guarantee their accuracy in all cases.
+> **Annotation accuracy.** The game events were extracted by RAM mining, which reconstructs events from the game's memory variables without access to the game's source code. Despite our best efforts, this process is vulnerable to edge cases that may have escaped our validation. The game event annotations are therefore not ground truth, and we advise challenge participants to use them with caution, as we cannot guarantee their accuracy in all cases. Each game README lists the known limitations of its annotations.
 
 The table is sorted by `onset`. Each `Repetition` row is followed by the controller actions and game events from its gameplay video, up to the next `Repetition` row. Every row other than a `Repetition` row belongs to the gameplay video whose time window (`onset` to `onset + duration`) contains it.
 
-The **columns** of the `.tsv` files are listed below. Empty cells mean "not applicable".
+The **columns** of the `.tsv` files are listed below.
 
-| Column | Content |
+| Column | Meaning |
 |---|---|
-| `trial_type` | The label of the event (see the event labels below), or `Repetition` for a gameplay video. |
-| `onset` | Start of the event, in seconds from the start of the fMRI run. Time point `i` of the fMRI array (from 0) covers `i × 1.49` to `(i + 1) × 1.49` seconds. |
-| `duration` | Duration in seconds; 0 for an event that marks a moment. On a `Repetition` row, the length of the gameplay video. |
-| `onset_in_video` | Start of the event in its gameplay video, in seconds from the video's first frame. |
-| `frame_start`, `frame_stop` | First and last video frame of the event, counted from the start of its gameplay video, so frame `k` of the video has `frame_start` = `k`. |
-| `button` | For an `Action/*` event, the controller button that was pressed, such as `A`. |
-| `stim_file` | Path of the gameplay video, populated on a `Repetition` row only, relative to the game's `gamelogs/` folder, or `Missing File` if the video was lost. |
+| `trial_type` | Identifies the controller action or game event (see [Event labels](#event-labels)), or marks a gameplay video with `Repetition`. |
+| `onset` | Starting time in seconds from the beginning of the fMRI run. fMRI sample `i` (counted from 0) covers `i × 1.49` to `(i + 1) × 1.49` seconds. |
+| `duration` | Duration in seconds. Instantaneous events have a duration of 0. For a `Repetition` row, the length of its gameplay video. |
+| `onset_in_video` | Starting time in seconds from the beginning of the gameplay video that contains the annotation. |
+| `frame_start` | Index of the annotation's first frame within its gameplay video, counted from 0. |
+| `frame_stop` | Index of the annotation's last frame within its gameplay video, counted from 0. |
+| `button` | Controller button underlying an `Action/...` row, such as `A`. The button-to-action mapping can differ across games, so use the `Action/...` label in `trial_type` to identify the controller action. |
+| `stim_file` | For a `Repetition` row, the path of its gameplay video, relative to the game's `gamelogs/` folder, or `Missing File` if the video was lost. |
 
 The fMRI run has one continuous timeline, while each gameplay video starts at zero. Each event therefore has two timestamps, both in seconds. `onset` tells you how far into the fMRI run the event begins, and `onset_in_video` tells you how far into the corresponding gameplay video it begins. Each gameplay video has a `Repetition` row in the events table that links the two timelines. Its `onset` gives the video's start time within the fMRI run, and its `duration` gives the video's length. `stim_file` gives the path to the `.mp4` file containing the video and audio, and frame numbers are counted from the start of that video.
 
@@ -181,17 +193,6 @@ Across the four games, there are 258 distinct game event labels, excluding contr
 
 Each game's README lists all its labels with their counts and meanings.
 
-
-###### Protocol and level sequence
-
-The order in which the levels were played differed across games and across two data collection phases (not to be confused with the challenge phases). In the **discovery phase**, subjects worked through the levels in the game's order, progressing from one level and world to the next. In the **practice phase**, they replayed levels they had already encountered, presented in a pseudo-random order so that every level was played once before any level was repeated. *Super Mario Bros.* and *Super Mario Bros. 3* had both phases, *Super Mario All-Stars* only a practice phase, and *Shinobi III* neither. The protocols differed as follows.
-
-- ***Super Mario Bros.*** had a discovery phase, in which the levels were played in the game's order and each level was retried until it was cleared before moving to the next one, followed by a practice phase, in which the levels were presented in a pseudo-random order (871 gameplay videos in the discovery phase, 2,344 in the practice phase).
-- ***Super Mario All-Stars*** had a practice phase only, in which the remade versions of the 22 *Super Mario Bros.* levels were presented in a pseudo-random order.
-- ***Super Mario Bros. 3*** also had a discovery phase, but subjects moved on to the next level after each level attempt (starting with three lives), whether or not they cleared it. It was followed by a practice phase with levels in a pseudo-random order (786 gameplay videos in the discovery phase, 3,245 in the practice phase).
-- ***Shinobi III*** had a self-paced training phase outside the scanner. In the scanner, the three levels were played in a fixed order, in a loop (levels 1, 4, 5).
-
-The games were recorded in the order *Shinobi III*, *Super Mario Bros.*, *Super Mario All-Stars*, *Super Mario Bros. 3*.
 
 ##### Low-level features (`game_replays/*_lowlevel.npy`)
 
@@ -248,7 +249,7 @@ print(responses.shape)  # (number of samples in the fMRI run, 1134)
 ```
 
 > [!CAUTION]
-> **MISSING fMRI DATA:** A few gameplay videos were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of those gameplay videos does not have corresponding fMRI data (the play finished after the scanner offset). These gameplay videos, and the number of fMRI samples missing to achieve full gameplay coverage, are listed in the table below.
+> **MISSING fMRI DATA:** A few gameplay videos were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of those gameplay videos does not have corresponding fMRI data (the play finished after the scanner offset). These gameplay videos, and the number of fMRI samples missing to achieve full gameplay coverage, are listed in the table below. The game READMEs describe the affected gameplay videos for each game.
 
 | Game | Subject | Session | Run | Level | Repetition | Missing fMRI samples |
 |---|---|---|---|---|---|---|
