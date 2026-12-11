@@ -73,7 +73,7 @@ The player controls Mario on his journey to rescue Princess Peach, guiding him t
 | sub-05 | 6 | 40 | 255 | 7.2 | 7.6 |
 | sub-06 | 13 | 46 | 274 | 7.9 | 8.4 |
 
-Subjects were given minimal instructions to "play the *Super Mario All-Stars* remake of *Super Mario Bros.*". Within the same fMRI run, a new gameplay video started ~5 s after the end of the previous one, up until the 10-minute mark after which subjects finished the ongoing level attempt, filled out a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration.
+Subjects were given minimal instructions to "play the *Super Mario All-Stars* remake of *Super Mario Bros.*". Within the same fMRI run, a new gameplay attempt started ~5 s after the end of the previous one, up until the 10-minute mark after which subjects finished the ongoing level attempt, filled out a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration.
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The fMRI samples acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series, which are withheld for this game.
