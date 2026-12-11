@@ -67,7 +67,7 @@
 
 Before the first scanning session, the subjects trained on the same three *Shinobi III* levels at home, at their own pace and with no imposed schedule. Those training sessions are not part of the challenge data. Among the subjects, only `sub-01` had prior experience with the game.
 
-The fMRI runs were not divided into phases. Subjects were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay video started ~6 s after the end of the previous one, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies.
+The fMRI runs were not divided into phases. Subjects were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay attempt started ~6 s after the end of the previous one, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies.
 
 > [!NOTE]
 > **Across games.** `sub-03` and `sub-05` did not play *Shinobi III*, so they do not have data in this dataset. All five subjects played the three Mario games.
