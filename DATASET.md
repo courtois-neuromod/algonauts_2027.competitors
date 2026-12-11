@@ -45,7 +45,7 @@ Each game has its own README with game-specific details, such as video size, fra
 | Game event labels | 66 | 213 | 18 | 65 |
 | Challenge role | Model training | Model training | Model training | ID test (fMRI withheld) |
 
-Gameplay video counts, lengths, and gameplay hours do not include lost gameplay videos; 358 *Super Mario Bros. 3* and 114 *Shinobi III* gameplay videos were lost during data collection (`Missing File` replaces the video file path in the events tables; see below). The [*Super Mario Bros. 3*](mario3/README.md#6-data-completeness-and-limitations) and [*Shinobi III*](shinobi/README.md#6-data-completeness-and-limitations) READMEs give details. All games share the acquisition (repetition time, TR = 1.49 s), the fMRI preprocessing (1,134 parcels) and the recording format (one `.mp4` file per gameplay video at about 60 frames per second, one events table per fMRI run).
+Gameplay video counts, lengths, and gameplay hours do not include lost gameplay videos; 358 *Super Mario Bros. 3* and 114 *Shinobi III* gameplay videos were lost during data collection (`Missing File` replaces the video file path in the events tables; see below). The [*Super Mario Bros. 3*](mario3/README.md#6-data-completeness-and-limitations) and [*Shinobi III*](shinobi/README.md#6-data-completeness-and-limitations) READMEs give details. All games share the acquisition (repetition time, TR = 1.49 s), the fMRI preprocessing (1,134 parcels) and the recording format (one `.mp4` file per gameplay video, one events table per fMRI run).
 
 #### Protocol and level sequence
 
