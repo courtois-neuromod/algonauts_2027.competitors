@@ -77,8 +77,6 @@ Subjects were given minimal instructions to "play the *Super Mario All-Stars* re
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The fMRI samples acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series, which are withheld for this game.
->
-> **Missing fMRI data.** One gameplay video, `sub-05_ses-003_task-mariostars_run-07_level-w8l2_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 5 fMRI samples to achieve full coverage (the play finished after the scanner offset). 
 
 All five subjects were familiar with the 22 game levels from acquiring the *Super Mario Bros.* dataset about a year earlier. There was only one phase, **practice**, for which different levels were presented in a pseudo-random order during each fMRI run. Every level was played once before any level was repeated. The dataset includes 1,212 gameplay videos.
 
@@ -92,7 +90,6 @@ Subjects played the emulated SNES game in the scanner. The acquisition and the f
 - **Parcellated blood-oxygen-level-dependent (BOLD) signal.** 178 fMRI runs, one array per run. Runs have 407 to 600 fMRI samples (median 439). The fMRI responses of this game are the ID test set of the challenge and are withheld.
 - **Videos.** 256 × 224 pixels, 60.0988 frames per second (the console's native rate), with the game's audio (stereo, 44.1 kHz).
 - **Timing.** Onsets and durations are computed at 60.0988 frames per second, the rate at which the game was displayed and the rate of the videos.
-
 
 ## 4. Levels, level attempts, and gameplay videos
 
@@ -129,7 +126,6 @@ The 22 levels match those of the *Super Mario Bros.* dataset: all levels from th
 - World 6: `w6l1` (54), `w6l2` (55), `w6l3` (54)
 - World 7: `w7l1` (56), `w7l3` (53)
 - World 8: `w8l1` (57), `w8l2` (55), `w8l3` (54)
-
 
 > [!NOTE]
 > **Across games.** In *Super Mario Bros. 3*, one gameplay video is one life, not one level attempt. Use gameplay or fMRI duration to compare data amounts across games, as gameplay video counts use different units.
@@ -271,6 +267,10 @@ The game events were extracted by [random-access memory (RAM) mining](../DATASET
 
 ## 6. Data completeness and limitations
 
+**Missing fMRI samples.** One gameplay video, `sub-05_ses-003_task-mariostars_run-07_level-w8l2_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 5 fMRI samples to achieve full coverage (the play finished after the scanner offset).
+
+**Game events.**
+
 - Two levels (`w1l2` and `w4l2`) contain a warp zone. A level cleared by reaching a warp zone rather than a castle is marked with a `LevelExited/Warp` event rather than a `LevelCompleted` event despite being cleared.
 - A death by falling into a pit (`PlayerDied/Fall`) is a sustained event. It starts when the player leaves the screen (estimated within 0.4 s) and lasts until the game takes the life away, about 4 s later.
 - The start and end of the level's title card (`Screen/LevelIntro`) are accurate to about 0.5 s, because this version fades the screen in and out.
@@ -298,4 +298,4 @@ The game events were extracted by [random-access memory (RAM) mining](../DATASET
 - [Main README](../README.md) and [DATASET.md](../DATASET.md) compare all four games and detail the challenge split.
 - [Challenge website](https://algonautsproject.com/2027/)
 - [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
-- **Source project.** [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/)
+- [Courtois Project on Neural Modelling (CNeuroMod) website](https://www.cneuromod.ca/)

@@ -76,15 +76,6 @@ Subjects were given minimal instructions to "play *Super Mario Bros. 3*" and no 
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The fMRI samples acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series released for this challenge.
->
-> **Missing fMRI data.** A few gameplay videos were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of those gameplay videos does not have corresponding fMRI samples (the play finished after the scanner offset). These gameplay videos, and the number of fMRI samples missing to achieve full gameplay coverage, are listed in the table below.
-
-| Subject | Session | Run | Level | Repetition | Missing fMRI samples |
-|---|---|---|---|---|---|
-| sub-01 | ses-016 | run-03 | level-w6l5 | rep-002 | 32 |
-| sub-01 | ses-017 | run-02 | level-w6l5 | rep-002 | 24 |
-| sub-02 | ses-019 | run-01 | level-w6l5 | rep-002 | 10 |
-| sub-05 | ses-002 | run-05 | level-w6l5 | rep-001 | 2 |
 
 Game levels were played in two phases.
 
@@ -399,7 +390,6 @@ Goal cards of this game (3), with the count of each label. The label is the colu
 | `PSwitchExpired` | 67 | point | The P-Switch effect wears off and the coins turn back into bricks. |
 | `AutoScrollStarted` | 955 | point | The screen starts scrolling on its own and pushes the player forward. |
 
-
 **Annotation limitations**
 
 The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). The known limitations of this game's annotations are listed below.
@@ -416,12 +406,23 @@ The game events were extracted by [random-access memory (RAM) mining](../DATASET
 
 ## 6. Data completeness and limitations
 
-- 358 gameplay videos have no video file. A bug affected the exportation of some gameplay states into gym-retro replay files (`.bk2`) during data acquisition. As the gameplay videos, controller actions, and game events are reconstructed from `.bk2` files, some gameplay videos have no annotations listed in their run's `.tsv` file, no video, and no low-level features (`*_lowlevel.npy`). These missing gameplay videos are identified with the `Missing File` tag under the `stim_file` column in the events tables. 
+**Missing gameplay videos.** 358 gameplay videos have no video file. A bug affected the exportation of some gameplay states into gym-retro replay files (`.bk2`) during data acquisition. As the gameplay videos, controller actions, and game events are reconstructed from `.bk2` files, some gameplay videos have no annotations listed in their run's `.tsv` file, no video, and no low-level features (`*_lowlevel.npy`). These missing gameplay videos are identified with the `Missing File` tag under the `stim_file` column in the events tables. 
+
+**Missing fMRI samples.** A few gameplay videos were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of those gameplay videos does not have corresponding fMRI samples (the play finished after the scanner offset). These gameplay videos, and the number of fMRI samples missing to achieve full gameplay coverage, are listed in the table below.
+
+| Subject | Session | Run | Level | Repetition | Missing fMRI samples |
+|---|---|---|---|---|---|
+| sub-01 | ses-016 | run-03 | level-w6l5 | rep-002 | 32 |
+| sub-01 | ses-017 | run-02 | level-w6l5 | rep-002 | 24 |
+| sub-02 | ses-019 | run-01 | level-w6l5 | rep-002 | 10 |
+| sub-05 | ses-002 | run-05 | level-w6l5 | rep-001 | 2 |
+
+**Game events.**
+
 - The level is completed when the goal card is collected (`LevelCompleted`, with `GoalCardCollected/*` naming the card). Most gameplay videos end with a death, and 277 of 4,031 end with the level cleared.
 - 71 gameplay videos that ended with a warp zone or a boss fight rather than by collecting a goal card were cleared without a `LevelCompleted` event being logged.
 - Because the game scrolls vertically, an object counts as on screen only when it is inside the picture both horizontally and vertically.
 - The suit rows (`PlayerState/Small`, `Super`, `Fire`, `Raccoon`, `Frog`, `Tanooki`) are mutually exclusive; `PlayerState/Flying`, `Statue`, `KuriboShoe`, `Star`, and `HitRecovery` can overlap them.
-
 
 ## 7. Challenge split
 
@@ -440,4 +441,4 @@ The game events were extracted by [random-access memory (RAM) mining](../DATASET
 - [Main README](../README.md) and [DATASET.md](../DATASET.md) compare all four games and detail the challenge split.
 - [Challenge website](https://algonautsproject.com/2027/)
 - [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
-- **Source project.** [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/)
+- [Courtois Project on Neural Modelling (CNeuroMod) website](https://www.cneuromod.ca/)

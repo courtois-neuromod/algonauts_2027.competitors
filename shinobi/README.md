@@ -36,7 +36,6 @@
 > - **Annotations.** Less detailed than in the Mario games, with no `EnemyOnScreen` label and enemy defeats that do not name the enemy.
 > - **At-home training.** *Shinobi III* is the only game for which subjects completed at-home training prior to their first fMRI session.
 
-
 > [!NOTE]
 > **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 7](#7-challenge-split).
 
@@ -58,7 +57,6 @@
 | `LEFT` | Action/Left |
 | `RIGHT` | Action/Right |
 
-
 ## 2. Subjects and gameplay protocol
 
 | Subject | Scanning sessions | fMRI runs | Gameplay videos | Hours of gameplay | Hours of fMRI |
@@ -72,10 +70,7 @@ Before the first scanning session, the subjects trained on the same three *Shino
 The fMRI runs were not divided into phases. Subjects were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay video started ~6 s after the end of the previous one, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies. 
 
 > [!NOTE]
-> **Missing fMRI data.** One gameplay video, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 2 fMRI samples to achieve full coverage (the play finished after the scanner offset).
->
 > **Across games.** `sub-03` and `sub-05` did not play *Shinobi III* so they do not have data in this dataset.
-
 
 ## 3. Acquisition and processing
 
@@ -84,7 +79,6 @@ Subjects played the emulated Sega Genesis game in the scanner. The acquisition a
 - **Parcellated blood-oxygen-level-dependent (BOLD) signal.** 153 fMRI runs, one array per run. Runs have 169 to 551 fMRI samples (median 443).
 - **Videos.** 320 × 224 pixels, 60 frames per second, with the game's audio (stereo, 44.1 kHz).
 - **Timing.** Onsets and durations are computed at 60 frames per second, the rate at which the game was displayed and the rate of the videos.
-
 
 ## 4. Levels, level attempts, and gameplay videos
 
@@ -226,8 +220,9 @@ The game events were extracted by [random-access memory (RAM) mining](../DATASET
 
 ## 6. Data completeness and limitations
 
-- **Missing gameplay videos.** 114 gameplay videos have no video file. A bug affected the exportation of some gameplay states into gym-retro replay files (`.bk2`) during data acquisition. As the gameplay videos, controller actions, and game events are reconstructed from `.bk2` files, some gameplay videos have no annotations listed in their run's `.tsv` file, no video, and no low-level features (`*_lowlevel.npy`). These missing gameplay videos are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 4 and 5 disproportionately.
- 
+**Missing gameplay videos.** 114 gameplay videos have no video file. A bug affected the exportation of some gameplay states into gym-retro replay files (`.bk2`) during data acquisition. As the gameplay videos, controller actions, and game events are reconstructed from `.bk2` files, some gameplay videos have no annotations listed in their run's `.tsv` file, no video, and no low-level features (`*_lowlevel.npy`). These missing gameplay videos are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 4 and 5 disproportionately.
+
+**Missing fMRI samples.** One gameplay video, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 2 fMRI samples to achieve full coverage (the play finished after the scanner offset).
 
 ## 7. Challenge split
 
@@ -249,4 +244,4 @@ The game events were extracted by [random-access memory (RAM) mining](../DATASET
 - [Main README](../README.md) and [DATASET.md](../DATASET.md) compare all four games and detail the challenge split.
 - [Challenge website](https://algonautsproject.com/2027/)
 - [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
-- **Source project.** [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/)
+- [Courtois Project on Neural Modelling (CNeuroMod) website](https://www.cneuromod.ca/)

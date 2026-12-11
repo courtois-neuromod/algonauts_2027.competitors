@@ -70,8 +70,6 @@ Subjects were given minimal instructions to "play *Super Mario Bros.*" and no tr
 
 > [!NOTE]
 > **Questionnaire-filling fMRI data.** The fMRI samples acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series released for this challenge.
->
-> **Missing fMRI data.** One gameplay video, `sub-05_ses-011_task-mario_run-04_level-w8l2_rep-001_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 44 fMRI samples to achieve full coverage (the play finished after the scanner offset). 
 
 The game levels were presented in two phases.
 
@@ -91,7 +89,6 @@ Subjects played the emulated NES game in the scanner. The acquisition and the fM
 - **Parcellated blood-oxygen-level-dependent (BOLD) signal.** 463 fMRI runs, one array per run. Runs have 407 to 600 fMRI samples (median 440).
 - **Videos.** 240 × 224 pixels, 60 frames per second, with the game's audio (stereo, 44.1 kHz).
 - **Timing.** Onsets and durations are computed at 60 frames per second, the rate of the gameplay videos (`.mp4`). In later sessions, the game was displayed at the console's native rate (60.0998 Hz), so in those sessions an event can occur up to ~0.1 s earlier per minute of gameplay than its onset indicates in the `events.tsv` file. Given the slow-rise and delayed properties of fMRI signal, this slight temporal misalignment's impact on modelling should be minimal.
-
 
 ## 4. Levels, level attempts, and gameplay videos
 
@@ -272,6 +269,10 @@ The game events were extracted by [random-access memory (RAM) mining](../DATASET
 
 ## 6. Data completeness and limitations
 
+**Missing fMRI samples.** One gameplay video, `sub-05_ses-011_task-mario_run-04_level-w8l2_rep-001_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 44 fMRI samples to achieve full coverage (the play finished after the scanner offset).
+
+**Game events.**
+
 - Two levels (`w1l2` and `w4l2`) contain a warp zone. A level cleared by reaching a warp zone rather than a castle is marked with a `LevelExited/Warp` event rather than a `LevelCompleted` event despite being cleared.
 - A death by falling into a pit (`PlayerDied/Fall`) is a sustained event. It starts when the player leaves the screen and lasts until the game takes the life away, about 4 s later.
 - A Piranha Plant counts as on screen only while it is out of its pipe.
@@ -295,4 +296,4 @@ The game events were extracted by [random-access memory (RAM) mining](../DATASET
 - [Main README](../README.md) and [DATASET.md](../DATASET.md) compare all four games and detail the challenge split.
 - [Challenge website](https://algonautsproject.com/2027/)
 - [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
-- **Source project.** [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/)
+- [Courtois Project on Neural Modelling (CNeuroMod) website](https://www.cneuromod.ca/)
