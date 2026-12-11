@@ -4,7 +4,7 @@
 
 This GitHub repository contains data and code for the Algonauts Project 2027 challenge. For general inquiries about the Algonauts Project, please contact [algonauts.mit@gmail.com](mailto:algonauts.mit@gmail.com). For specific questions about the Algonauts Project 2027 challenge, please use the [Codabench Forum](https://www.codabench.org/forums/18296/).
 
-📄 **For a detailed description of the Algonauts 2027 dataset, see [DATASET.md](DATASET.md).**
+**For a detailed description of the Algonauts 2027 dataset, see [DATASET.md](DATASET.md).**
 
 ## 🔍 Overview
 
