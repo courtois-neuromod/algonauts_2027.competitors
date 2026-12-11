@@ -8,7 +8,7 @@ The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controll
 
 ### Data overview
 
-**Model training games.** We provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses across the three training games. In [*Super Mario Bros.*](mario/) (SMB) and [*Super Mario Bros. 3*](mario3/) (SMB3), subjects navigate platform levels by running, jumping, and avoiding or defeating enemies. [*Shinobi III*](shinobi/) combines platform navigation with ninja combat.
+**Model training games.** We provide approximately 25 to 33 hours of gameplay per subject and corresponding fMRI responses across the three model training games. In [*Super Mario Bros.*](mario/) (SMB) and [*Super Mario Bros. 3*](mario3/) (SMB3), subjects navigate platform levels by running, jumping, and avoiding or defeating enemies. [*Shinobi III*](shinobi/) combines platform navigation with ninja combat.
 
 **In-distribution test game.** For ID testing, we use the version of *Super Mario Bros.* included in [*Super Mario All-Stars*](mariostars/), a collection of four Mario remakes. The remake updates the graphics and sounds while preserving the original game's levels and basic actions. We release gameplay data for all 22 recorded levels, comprising approximately 4 to 8 hours per subject, and keep the corresponding fMRI responses hidden.
 
@@ -19,7 +19,15 @@ The Courtois Project on Neural Modelling (CNeuroMod) recorded gameplay, controll
 
 **Subjects.** Subject coverage differs across games. All five subjects have gameplay data for the three Mario games. Three of them (`sub-01`, `sub-02` and `sub-06`) also have data for *Shinobi III*. All have data for both the ID and OOD test games.
 
-For each game, the number of level attempts shown below is the total across all subjects. An attempt starts when a subject begins a level with a full set of lives and ends when they clear the level or lose their last life. Each game has its own README with game-specific details, such as video size, frame rate, the levels played and known annotation limitations.
+The table below compares the four games. Its counts are totals across all subjects and use the following units:
+
+- **Scanning session:** One visit to the MRI scanner, which contains several fMRI runs separated by short breaks.
+- **fMRI run:** One continuous fMRI scan, which can include several gameplay videos.
+- **Level:** One stage of a game, such as World 1, Level 1 (`w1l1`) in the Mario games.
+- **Level attempt:** Starts when a subject begins a level with a full set of lives and ends when they clear the level or lose their last life. Losing a life and continuing does not start a new attempt.
+- **Gameplay video:** One `.mp4` file with the video and audio of the gameplay. In *Super Mario Bros.*, *Super Mario All-Stars* and *Shinobi III*, one gameplay video covers one level attempt. In *Super Mario Bros. 3*, each life is saved as a separate video.
+
+Each game has its own README with game-specific details, such as video size, frame rate, the levels played and known annotation limitations.
 
 | | [*Super Mario Bros.*](mario/) | [*Super Mario Bros. 3*](mario3/) | [*Shinobi III*](shinobi/) | [*Super Mario All-Stars*](mariostars/) |
 |---|---|---|---|---|
@@ -49,7 +57,7 @@ Gameplay video counts, lengths and gameplay hours cover the gameplay videos that
 
 #### Data organization
 
-The current repository contains one folder per game (`mario/`, `mario3/`, `shinobi/` and `mariostars/`), a shared `atlases/` folder, and the code of the [challenge baseline encoding model](#challenge-baseline-encoding-model) in `code/`. At the top level, `event_vocabulary.json` lists the controller actions and game events of all four games with their descriptions.
+The current repository contains one folder per game (`mario/`, `mario3/`, `shinobi/` and `mariostars/`), a shared `atlases/` folder, and the code of the [challenge baseline encoding model](README.md#challenge-baseline-encoding-model) in `code/`. At the top level, `event_vocabulary.json` lists the controller actions and game events of all four games with their descriptions.
 
 Each game uses the same folder layout, file names and file formats. Each game folder contains its own `README.md` and the gameplay data in `gamelogs/`. For the three model training games, `fmri/` contains the corresponding fMRI responses. For the ID test game, *Super Mario All-Stars*, `mariostars/fmri/` contains the submission template. We withhold the corresponding fMRI responses.
 
@@ -83,7 +91,7 @@ The gameplay data of the Algonauts 2027 challenge consist of audio-visual gamepl
 
 ##### Memory (RAM) mining
 
-Gameplay was acquired with a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gameplay data were exported as `.bk2` files in a format specific to gym-retro. We used `.bk2` files to extract button presses and to regenerate gameplay videos with scripts from the CNeuroMod [videogames_utils](https://github.com/courtois-neuromod/videogames_utils) library. We also reconstructed meaningful game events and variables by mapping the console's memory addresses across game steps, a process known as RAM mining. Because RAM mining can introduce annotation errors, read the note on annotation accuracy under [Events tables](#events-tables-game_eventsdesc-annotated_eventstsv) before using the game events.
+Gameplay was acquired with a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gameplay data were exported as `.bk2` files in a format specific to gym-retro. We used `.bk2` files to extract button presses and to regenerate gameplay videos with scripts from the CNeuroMod [videogames_utils](https://github.com/courtois-neuromod/videogames_utils) library. We also reconstructed meaningful game events and variables by mapping the console's memory addresses across game steps, a process known as RAM mining. Because RAM mining can introduce annotation errors, read the note on annotation accuracy under [Events tables](#events-tables-game_events_desc-annotated_eventstsv) before using the game events.
 
 ##### Gameplay videos (`game_replays/*_recording.mp4`)
 
@@ -153,7 +161,7 @@ Across the four games, there are 258 distinct game event labels excluding contro
 
 | Category | Labels | What it marks | Games |
 |---|---|---|---|
-| Container | `Repetition` | One row per gameplay, with the path to its video; every other event fits inside a `Repetition` | all |
+| Container | `Repetition` | One row per gameplay video, with the path to its video; every other event fits inside a `Repetition` | all |
 | Screens | `Screen/*` | What the screen shows; exactly one is active at any frame (`Gameplay`, `LevelIntro`, `Death`, `LevelEnd`, `Transition`, `GameOver`) | all |
 | Actions | `Action/*` | Button presses and holds, named by their function in the game | all |
 | Level progress | `LevelStarted`, `LevelRestarted`, `LevelCompleted`, `LevelExited/*` | Start, restart after a death, completion, exit through a warp | all |
