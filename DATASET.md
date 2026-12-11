@@ -249,7 +249,7 @@ print(responses.shape)  # (number of samples in the fMRI run, 1134)
 ```
 
 > [!CAUTION]
-> **MISSING fMRI DATA:** A few gameplay videos were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of those gameplay videos does not have corresponding fMRI data (the play finished after the scanner offset). These gameplay videos, and the number of fMRI samples missing to achieve full gameplay coverage, are listed in the table below. The game READMEs describe the affected gameplay videos for each game.
+> **MISSING fMRI DATA:** A few gameplay videos were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of those gameplay videos does not have corresponding fMRI samples (the play finished after the scanner offset). These gameplay videos, and the number of fMRI samples missing to achieve full gameplay coverage, are listed in the table below. The game, subject, session, run, level, and repetition identify the gameplay video as in its [file name](#gameplay-videos-game_replays_recordingmp4). The game READMEs describe the affected gameplay videos for each game.
 
 | Game | Subject | Session | Run | Level | Repetition | Missing fMRI samples |
 |---|---|---|---|---|---|---|
