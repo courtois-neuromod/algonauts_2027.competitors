@@ -70,10 +70,10 @@
 
 Before the first scanning session, the subjects trained on the same three *Shinobi III* levels at home, at their own pace and with no imposed schedule. Those training sessions are not part of the challenge data. Among the participants, only `sub-01` had prior experience with the game.
 
-The scanning runs were not divided into phases. Participants were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay started ~6s after the previous gameplay offset, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies. 
+The scanning runs were not divided into phases. Participants were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay video started ~6 s after the end of the previous one, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies. 
 
 > [!NOTE]
-> **Missing fMRI data.** One gameplay, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of that gameplay is missing 2 BOLD volumes to achieve full coverage (the play finished after the scanner offset).
+> **Missing fMRI data.** One gameplay video, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 2 BOLD volumes to achieve full coverage (the play finished after the scanner offset).
 >
 > **Across games.** `sub-03` and `sub-05` did not play *Shinobi III* so they do not have data in this dataset.
 
@@ -106,7 +106,7 @@ sub-01                              subject
 | Unit | Meaning |
 |---|---|
 | Scanning session | One visit to the scanner, containing several fMRI runs |
-| fMRI run | One continuous fMRI scan (about 11 minutes), containing several gameplays |
+| fMRI run | One continuous fMRI scan (about 11 minutes), containing several gameplay videos |
 | Level | A game environment that can be played repeatedly across fMRI runs and sessions |
 | Gameplay video | One `.mp4` file, marked by a `Repetition` row in the events table; one level attempt in this game |
 
@@ -127,9 +127,9 @@ Gameplay videos with a recording, per level, are 208 for level 1, 158 for level 
 
 ## 5. Controller actions and game events
 
-Each `events.tsv` file lists timed occurrences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
+Each `events.tsv` file lists timed occurrences like gameplay videos, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
-- **`Repetition` rows** mark a gameplay attempt within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
+- **`Repetition` rows** mark a gameplay video within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
 - **Game events** indicate events that happened during play, such as `ItemCollected/Shurikens`, `EnemyDefeated`, `PlayerDamaged`, `HealthGained`, or `LevelCompleted`. There are 18 game-event labels in *Shinobi III*, documented in `gamelogs/task-shinobi_events.json`.
 
@@ -139,7 +139,7 @@ The conventions of the `trial_type` labels are described under "Event labels" in
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
-| `Repetition` | 598 | duration | One gameplay attempt (one life starting with a full health bar). Carries the path of its video in `stim_file`; every other event falls inside a repetition. |
+| `Repetition` | 598 | duration | One gameplay video (one level attempt, one life starting with a full health bar). Carries the path of its video in `stim_file`; every other event falls inside a repetition. |
 
 **Screen**
 
@@ -227,7 +227,7 @@ The game events were extracted by RAM mining and are not ground truth (see the n
 
 ## 6. Data completeness and limitations
 
-- **Missing gameplay videos.** 114 gameplays have no recording. A bug affected the exportation of some gameplay states into .bk2 files during data acquisition. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, some gameplays have no annotations listed in their run's `.tsv` file, no video and no low level features. These missing gameplays are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 5 and 4 disproportionally.
+- **Missing gameplay videos.** 114 gameplay videos have no recording. A bug affected the exportation of some gameplay states into .bk2 files during data acquisition. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, some gameplay videos have no annotations listed in their run's `.tsv` file, no video and no low level features. These missing gameplay videos are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 5 and 4 disproportionally.
  
 
 ## 7. Challenge split

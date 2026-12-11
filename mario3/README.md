@@ -34,7 +34,7 @@
 >
 > - **Levels and gameplay videos.** One gameplay video is one life, so one level attempt can span up to three gameplay videos. The game has far more levels than the other games (80), and its gameplay videos are typically short (median 24 s).
 > - **Annotations.** The largest game-event vocabulary of the four games, with 213 labels. 182 of them occur in no other game, so an encoding model trained on the other games has never seen them.
-> - **Missing gameplay videos.** 358 gameplays have no video recording or annotations.
+> - **Missing gameplay videos.** 358 gameplay videos have no recording or annotations.
 
 > [!NOTE]
 > **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 7](#7-challenge-split).
@@ -72,12 +72,12 @@ The player controls Mario through a series of themed worlds on his way to confro
 | sub-05 | 10 | 65 | 996 | 8.6 | 9.4 |
 | sub-06 | 18 | 56 | 444 | 7.2 | 8.3 |
 
-Participants were given minimal instructions to "play *Super Mario Bros. 3*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay attempt (one life) started ~2s after the previous gameplay offset, up until the 10-minute mark after which subjects played the ongoing level (one life), filled a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration. 
+Participants were given minimal instructions to "play *Super Mario Bros. 3*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay video (one life) started ~2 s after the end of the previous one, up until the 10-minute mark after which subjects played the ongoing level (one life), filled a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration. 
 
 > [!NOTE]
-> **Questionnaire-filling fMRI data.** The BOLD volumes acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI timeseries released for this competition.
+> **Questionnaire-filling fMRI data.** The BOLD volumes acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series released for this challenge.
 >
-> **Missing fMRI data.** A few gameplays were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of those gameplays does not have corresponding BOLD data (the play finished after the scanner offset). These levels, and the number of BOLD samples missing to achieve full gameplay coverage, are listed in the table below.
+> **Missing fMRI data.** A few gameplay videos were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of those gameplay videos does not have corresponding BOLD data (the play finished after the scanner offset). These levels, and the number of BOLD samples missing to achieve full gameplay coverage, are listed in the table below.
 
 | Subject | Session | Run | Level | Repetition | Missing BOLD samples |
 |---|---|---|---|---|---|
@@ -88,12 +88,12 @@ Participants were given minimal instructions to "play *Super Mario Bros. 3*" and
 
 Game levels were played in two phases.
 
-- **Discovery.** Every level was played in the game's order, with one level attempt per level (one life). The subject moved on to the next level after that attempt, whether the level was completed or not. The discovery phase includes 786 gameplay videos.
+- **Discovery.** Every level was played in the game's order, with one level attempt per level (up to three lives). The subject moved on to the next level after that attempt, whether the level was completed or not. The discovery phase includes 786 gameplay videos.
 - **Practice.** Levels were presented in a pseudo-random order, so that every level was played once before any level was repeated. The practice phase includes 3,245 gameplay videos.
 
 The dataset includes a few deviations from this planned order. `sub-03` started the game order again from `w1l1` in their second session, and `sub-05` played the same 7 levels of one fMRI run in two consecutive runs (`ses-002`, `run-05` and `run-06`). Both players then resumed playing following the game's order until they played all 80 game levels. During the practice phase, the level order was sometimes restarted (for instance after an interrupted session), so some levels were repeated before all 80 had been played.
 
-Besides their gaming experience from acquiring the *Super Mario Bros.* (~a year prior) and *Super Mario All-Stars* datasets (a few months prior), `sub-01` and `sub-02` reported prior gaming experience with games outside the *Super Mario* series, `sub-03` and `sub-05` reported no or very little prior gaming experience, and `sub-06` reported very little prior gaming experience but a lot of experience with *Super Mario Bros.* as a child.
+Besides their gaming experience from acquiring the *Super Mario Bros.* (about a year earlier) and *Super Mario All-Stars* datasets (a few months earlier), `sub-01` and `sub-02` reported prior gaming experience with games outside the *Super Mario* series, `sub-03` and `sub-05` reported no or very little prior gaming experience, and `sub-06` reported very little prior gaming experience but a lot of experience with *Super Mario Bros.* as a child.
 
 > [!NOTE]
 > **Across games.** All five subjects played the three Mario games. Only `sub-01`, `sub-02` and `sub-06` also played *Shinobi III*.
@@ -130,7 +130,7 @@ sub-01                              subject
 | Unit | Meaning |
 |---|---|
 | Scanning session | One visit to the scanner, containing several fMRI runs |
-| fMRI run | One continuous fMRI scan (about 8 minutes at the median), containing several gameplays |
+| fMRI run | One continuous fMRI scan (about 8 minutes at the median), containing several gameplay videos |
 | Level | A game environment that can be played repeatedly across fMRI runs and sessions |
 | Gameplay video | One `.mp4` file, marked by a `Repetition` row in the events table; one life in this game |
 
@@ -160,9 +160,9 @@ Fortresses and airships include boss fights.
 
 ## 5. Controller actions and game events
 
-Each `events.tsv` file lists timed occurrences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
+Each `events.tsv` file lists timed occurrences like gameplay videos, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
-- **`Repetition` rows** mark a gameplay attempt within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
+- **`Repetition` rows** mark a gameplay video within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
 - **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. There are 213 game-event labels in *Super Mario Bros. 3*, documented in `gamelogs/task-mario3_events.json`.
 
@@ -172,7 +172,7 @@ The conventions of the `trial_type` labels are described under "Event labels" in
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
-| `Repetition` | 4,389 | duration | One gameplay attempt (one life). Carries the path of its video in `stim_file`; every other event falls inside a repetition. |
+| `Repetition` | 4,389 | duration | One gameplay video (one life). Carries the path of its video in `stim_file`; every other event falls inside a repetition. |
 
 **Screen**
 
@@ -409,16 +409,16 @@ The game events were extracted by RAM mining and are not ground truth (see the n
 >
 > - Expand section below to describe all edge cases!
 
-- A `LevelCompleted` event records a logged completion. It can be missed when a gameplay video stops before reaching the end-of-level castle, for example by reaching a warp zone, so the absence of this event does not establish that the player failed.
+- A `LevelCompleted` event records a logged completion. It can be missed when a gameplay video ends without a goal card being collected, for example through a warp zone or after a boss fight (see section 6), so the absence of this event does not establish that the player failed.
 
 > [!NOTE]
 > **Across games.** *Super Mario Bros. 3* has more game-event labels than the other games, including detailed enemy and projectile categories. Use an explicit vocabulary mapping or shared representation when combining games.
 
 ## 6. Data completeness and limitations
 
-- 358 gameplay videos have no recording. A bug affected the exportation of some gameplay states into .bk2 files during data acquisition. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, some gameplays have no annotations listed in their run's `.tsv` file, no video and no low level features. These missing gameplays are identified with the `Missing File` tag under the `stim_file` column in the events tables. 
+- 358 gameplay videos have no recording. A bug affected the exportation of some gameplay states into .bk2 files during data acquisition. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, some gameplay videos have no annotations listed in their run's `.tsv` file, no video and no low level features. These missing gameplay videos are identified with the `Missing File` tag under the `stim_file` column in the events tables. 
 - The level is completed when the goal card is collected (`LevelCompleted`, with `GoalCardCollected/*` naming the card). Most gameplay videos end with a death, and 277 of 4,031 end with the level cleared.
-- 71 gameplays that ended with a warp zone or a boss fight rather than by collecting a goal card were cleared without a `LevelCompleted` event being logged.
+- 71 gameplay videos that ended with a warp zone or a boss fight rather than by collecting a goal card were cleared without a `LevelCompleted` event being logged.
 - Because the game scrolls vertically, an object counts as on screen only when it is inside the picture both horizontally and vertically.
 - The suit rows (`PlayerState/Small`, `Super`, `Fire`, `Raccoon`, `Frog`, `Tanooki`) are mutually exclusive; `PlayerState/Flying`, `Statue`, `KuriboShoe`, `Star` and `HitRecovery` can overlap them.
 

@@ -1,6 +1,6 @@
 # Super Mario All-Stars (`mariostars`)
 
-*Super Mario All-Stars* is a 1993 Nintendo compilation for the Super Nintendo Entertainment System (SNES) that remakes the NES Mario games. This dataset uses its version of *Super Mario Bros.*, which maintains the level layouts while introducing updated graphics and sound. Five subjects from the Courtois Project on Neural Modelling (CNeuroMod) played 22 levels of the *Super Mario Bros.* remake in the MRI scanner. All subjects had completed these levels before in their original form when acquiring the *Super Mario Bros.* dataset.
+*Super Mario All-Stars* is a 1993 Nintendo compilation for the Super Nintendo Entertainment System (SNES) that remakes the NES Mario games. This dataset uses its version of *Super Mario Bros.*, which maintains the level layouts while introducing updated graphics and sound. Five subjects from the Courtois Project on Neural Modelling (CNeuroMod) played 22 levels of the *Super Mario Bros.* remake in the MRI scanner. All subjects had played these levels before in their original form when acquiring the *Super Mario Bros.* dataset.
 
 <p align="center">
   <img src="game_overview_mariostars.png" alt="Super Mario All-Stars levels and sessions" width="100%">
@@ -74,14 +74,14 @@ The player controls Mario on his journey to rescue Princess Peach, guiding him t
 | sub-05 | 6 | 40 | 255 | 7.2 | 7.6 |
 | sub-06 | 13 | 46 | 274 | 7.9 | 8.4 |
 
-Participants were given minimal instructions to "play the *Super Mario All-Stars* remake of *Super Mario Bros.*". Within the same fMRI run, a new gameplay attempt started ~5s after the previous gameplay offset, up until the 10-minute mark after which subjects played the ongoing level (up to three lives), filled a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration. 
+Participants were given minimal instructions to "play the *Super Mario All-Stars* remake of *Super Mario Bros.*". Within the same fMRI run, a new gameplay video started ~5 s after the end of the previous one, up until the 10-minute mark after which subjects played the ongoing level (up to three lives), filled a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration. 
 
 > [!NOTE]
-> **Questionnaire-filling fMRI data.** The BOLD volumes acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI timeseries released for this competition.
+> **Questionnaire-filling fMRI data.** The BOLD volumes acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series released for this challenge.
 >
-> **Missing fMRI data.** One gameplay, `sub-05_ses-003_task-mariostars_run-07_level-w8l2_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of that gameplay is missing 5 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
+> **Missing fMRI data.** One gameplay video, `sub-05_ses-003_task-mariostars_run-07_level-w8l2_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 5 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
 
-All five subjects were familiar with the 22 game levels from acquiring the *Super Mario Bros.* dataset ~a year prior. There was only one phase, **practice**, for which different levels were presented in a pseudo-random order during each fMRI run. Every level was played once before any level was repeated. The dataset includes 1,212 gameplay videos.
+All five subjects were familiar with the 22 game levels from acquiring the *Super Mario Bros.* dataset about a year earlier. There was only one phase, **practice**, for which different levels were presented in a pseudo-random order during each fMRI run. Every level was played once before any level was repeated. The dataset includes 1,212 gameplay videos.
 
 > [!NOTE]
 > **Across games.** All five subjects played the three Mario games. Only `sub-01`, `sub-02` and `sub-06` also played *Shinobi III*.
@@ -90,7 +90,7 @@ All five subjects were familiar with the 22 game levels from acquiring the *Supe
 
 Subjects played the emulated SNES game in the scanner. The acquisition and the fMRI preprocessing are the same for all games and are described in the [main README](../README.md). What is specific to this game:
 
-- **Parcellated BOLD.** 178 fMRI runs, one array per run. Runs have 407 to 600 volumes (median 439). The fMRI responses of this game are the ID test set of the challenge and are not given to participants during the challenge.
+- **Parcellated BOLD.** 178 fMRI runs, one array per run. Runs have 407 to 600 volumes (median 439). The fMRI responses of this game are the ID test set of the challenge and are withheld.
 - **Videos.** 256 × 224 pixels, 60.0988 frames per second (the console's native rate), with the game's audio (stereo, 44.1 kHz).
 - **Timing.** Onsets and durations are computed at 60.0988 frames per second, the rate at which the game was displayed and the rate of the videos.
 
@@ -114,11 +114,11 @@ sub-01                              subject
 | Unit | Meaning |
 |---|---|
 | Scanning session | One visit to the scanner, containing several fMRI runs |
-| fMRI run | One continuous fMRI scan (about 11 minutes), containing several gameplays |
+| fMRI run | One continuous fMRI scan (about 11 minutes), containing several gameplay videos |
 | Level | A game environment that can be played repeatedly across fMRI runs and sessions |
 | Gameplay video | One `.mp4` file, marked by a `Repetition` row in the events table; one level attempt in this game |
 
-A level attempt starts with three lives and no power-up, and ends when the level is completed or the three lives are lost when Mario is killed, falls or runs out of time. After a death, the player resumes at the start of the level, or at its checkpoint when the level has one. An fMRI run holds 4 to 11 gameplay videos (median 7). `rep-NNN` counts the gameplays of a given level within a session.
+A level attempt starts with three lives and no power-up, and ends when the level is completed or the three lives are lost when Mario is killed, falls or runs out of time. After a death, the player resumes at the start of the level, or at its checkpoint when the level has one. An fMRI run holds 4 to 11 gameplay videos (median 7). `rep-NNN` counts the gameplay videos of a given level within a session.
 
 The 22 levels match those of the *Super Mario Bros.* dataset: all levels from the eight worlds except the water levels (2-2, 7-2) and the castle levels (x-4). Levels are named `w<world>l<level>` in file names. The levels played are listed below, with the total number of repetitions indicated between parentheses.  
 
@@ -137,9 +137,9 @@ The 22 levels match those of the *Super Mario Bros.* dataset: all levels from th
 
 ## 5. Controller actions and game events
 
-Each `events.tsv` file lists timed occurrences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
+Each `events.tsv` file lists timed occurrences like gameplay videos, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
-- **`Repetition` rows** mark a gameplay attempt within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
+- **`Repetition` rows** mark a gameplay video within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
 - **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. There are 65 game-event labels in *Super Mario All-Stars*, documented in `gamelogs/task-mariostars_events.json`.
 
@@ -149,7 +149,7 @@ The conventions of the `trial_type` labels are described under "Event labels" in
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
-| `Repetition` | 1,212 | duration | One gameplay attempt (up to three lives). Carries the path of its video in `stim_file`; every other event falls inside a repetition. |
+| `Repetition` | 1,212 | duration | One gameplay video (one level attempt, up to three lives). Carries the path of its video in `stim_file`; every other event falls inside a repetition. |
 
 **Screen**
 

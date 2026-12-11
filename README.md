@@ -16,7 +16,7 @@ Understanding how the human brain works is one of the key challenges that scienc
 
 Earlier Algonauts challenges asked how well encoding models could predict brain responses during passive perception. The 2027 challenge takes the next step from passive perception to active interaction. When playing video games, perception and action form a closed loop: what players see and hear guides their decisions and actions, and those actions shape what they see and hear next.
 
-Challenge participants train encoding models that predict human fMRI responses during videogame play and that generalize across games. In collaboration with the [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/), we provide the following resources:
+Challenge participants train encoding models that predict human fMRI responses during video game play and that generalize across games. In collaboration with the [Courtois Project on Neural Modelling (CNeuroMod)](https://www.cneuromod.ca/), we provide the following resources:
 
 - Gameplay data from three model training games: [*Super Mario Bros.*](mario/README.md), [*Super Mario Bros. 3*](mario3/README.md), and [*Shinobi III: Return of the Ninja Master*](shinobi/README.md). The gameplay data include audio-visual gameplay videos, controller actions, and game event annotations.
 - Brain responses recorded with functional magnetic resonance imaging (fMRI) while subjects played the three model training games. The encoding models use the gameplay data to predict these fMRI responses across 1,134 brain parcels that cover the entire grey matter, including the cerebellum.
@@ -136,8 +136,8 @@ The CNeuroMod data used in the Algonauts 2027 Challenge are shared openly under 
 
 By downloading and using the Algonauts Project 2027 challenge data, **you confirm that you are 18 or older**, and you understand that the content of certain challenge gameplay videos might be disturbing to some viewers.
 
-1. Fill out the [data access form](https://docs.google.com/forms/d/e/1FAIpQLSetRtM00-cdlf_z0j2h44NewoeKhaDXNgZ1WZmFvmXC32bWTw/viewform).
-2. You will receive a link to the repository with the full challenge data, and another link with a subset of the challenge data used in the Development Kit.
+1. If you have not done so already, fill out the [data access form](https://docs.google.com/forms/d/e/1FAIpQLSetRtM00-cdlf_z0j2h44NewoeKhaDXNgZ1WZmFvmXC32bWTw/viewform).
+2. After filling out the form, you receive the link to this repository with the full challenge data, and another link with a subset of the challenge data used in the Development Kit.
 3. Follow the [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing) to explore the tutorial data.
 
 ### Install DataLad
@@ -202,7 +202,7 @@ and then download the new data with `datalad get`, as explained above.
 
 ### Data acquisition and preprocessing
 
-Tasks and data acquisition were managed with the PsychoPy library (https://www.psychopy.org/). Gameplay was acquired using a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gym-retro integrates console emulators via the [Libretro API](https://www.libretro.com/index.php/api/). This setup allows to play retro games from saved states and provides access to the game’s random-access memory (RAM) through a Python API. Gaming responses were acquired with a custom [MRI-compatible videogame controller](https://doi.org/10.1371/journal.pone.0290158).
+Tasks and data acquisition were managed with the PsychoPy library (https://www.psychopy.org/). Gameplay was acquired using a retro console emulator generated with OpenAI’s gym-retro library (Nichol et al., 2018, [doi.org/10.48550/arXiv.1804.03720](https://doi.org/10.48550/arXiv.1804.03720)), a Python-based platform. Gym-retro integrates console emulators via the [Libretro API](https://www.libretro.com/index.php/api/). This setup allows playing retro games from saved states and provides access to the game’s random-access memory (RAM) through a Python API. Button presses were recorded with a custom [MRI-compatible video game controller](https://doi.org/10.1371/journal.pone.0290158).
 
 <p align="left">
   <img src="images/controller.png" alt="MRI-compatible controller" width="40%">
@@ -228,7 +228,7 @@ If you use the resources provided by the Algonauts Project 2027 challenge, pleas
 > - Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games. *arXiv*. [https://arxiv.org/abs/2612.12155](https://arxiv.org/abs/2612.12155)
 > - Boyle JA, Pinsard B, St-Laurent M, et al. (2026). The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour. *bioRxiv*. [https://doi.org/10.64898/2026.12.02.770826](https://doi.org/10.64898/2026.12.02.770826)
 
-The *Super Mario Bros.* and *Shinobi III* datasets and the videogame controller are described in the following papers. 
+The *Super Mario Bros.* and *Shinobi III* datasets and the video game controller are described in the following papers. 
 
 > - Harel Y, Pinsard B, Boyle J, et al. (2026). Gamer in the scanner: Event-related analysis of fMRI activity during retro videogame play guided by automated annotations of game content. *Imaging Neuroscience*. [https://doi.org/10.1162/IMAG.a.1256](https://doi.org/10.1162/IMAG.a.1256) (*Shinobi III* dataset)
 > - Paugam F, Pinsard B, St-Laurent M, Lajoie G, Bellec L (2025). Training neural networks from scratch in a videogame leads to brittle brain encoding. *bioRxiv*. [https://doi.org/10.1101/2025.11.28.691119](https://doi.org/10.1101/2025.11.28.691119) (*Super Mario Bros.* datasets)

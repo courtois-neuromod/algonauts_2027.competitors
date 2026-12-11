@@ -67,12 +67,12 @@ The player controls Mario as he makes his way through the Mushroom Kingdom to re
 | sub-05 | 22 | 97 | 616 | 17.4 | 18.3 |
 | sub-06 | 25 | 99 | 583 | 17.5 | 18.5 |
 
-Participants were given minimal instructions to "play *Super Mario Bros.*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay attempt started ~6s after the previous gameplay offset (except for sub-05 sessions 017-022 that featured ~3s intervals), up until the 10-minute mark after which subjects played the ongoing level (up to three lives), filled a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration. 
+Participants were given minimal instructions to "play *Super Mario Bros.*" and no training or familiarization before completing their first session. Within the same fMRI run, a new gameplay video started ~6 s after the end of the previous one (except for sub-05 sessions 017-022 that featured ~3s intervals), up until the 10-minute mark after which subjects played the ongoing level (up to three lives), filled a questionnaire, and then the run was stopped. The length of each run varies due to variability in gameplay duration. 
 
 > [!NOTE]
-> **Questionnaire-filling fMRI data.** The BOLD volumes acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI timeseries released for this competition.
+> **Questionnaire-filling fMRI data.** The BOLD volumes acquired while subjects answered the end-of-run questionnaire are excluded from the fMRI time series released for this challenge.
 >
-> **Missing fMRI data.** One gameplay, `sub-05_ses-011_task-mario_run-04_level-w8l2_rep-001_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of that gameplay is missing 44 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
+> **Missing fMRI data.** One gameplay video, `sub-05_ses-011_task-mario_run-04_level-w8l2_rep-001_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 44 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
 
 The game levels were presented in two phases.
 
@@ -83,7 +83,7 @@ The game levels were presented in two phases.
 `sub-01` and `sub-02` reported prior gaming experience with games other than *Super Mario Bros.*, `sub-03` and `sub-05` reported no or very little prior gaming experience, and `sub-06` reported very little prior gaming experience but a lot of experience with *Super Mario Bros.* as a child.
 
 > [!NOTE]
-> **Across games.** All five subjects played the three Mario games. `sub-01`, `sub-02` and `sub-06` also played *Shinobi III* ~one year prior.
+> **Across games.** All five subjects played the three Mario games. `sub-01`, `sub-02` and `sub-06` also played *Shinobi III* about a year earlier.
 
 ## 3. Recording and processing
 
@@ -114,11 +114,11 @@ sub-01                              subject
 | Unit | Meaning |
 |---|---|
 | Scanning session | One visit to the scanner, containing several fMRI runs |
-| fMRI run | One continuous fMRI scan (about 11 minutes), containing several gameplays |
+| fMRI run | One continuous fMRI scan (about 11 minutes), containing several gameplay videos |
 | Level | A game environment that can be played repeatedly across fMRI runs and sessions |
 | Gameplay video | One `.mp4` file, marked by a `Repetition` row in the events table; one level attempt in this game |
 
-A level attempt starts with three lives and no power-up, and ends when the level is completed or the three lives are lost when Mario is killed, falls or runs out of time. After a death, the player resumes at the start of the level, or at its checkpoint when the level has one. An fMRI run holds 3 to 12 gameplay videos (median 7). `rep-NNN` counts the gameplays of a given level within a session.
+A level attempt starts with three lives and no power-up, and ends when the level is completed or the three lives are lost when Mario is killed, falls or runs out of time. After a death, the player resumes at the start of the level, or at its checkpoint when the level has one. An fMRI run holds 3 to 12 gameplay videos (median 7). `rep-NNN` counts the gameplay videos of a given level within a session.
 
 22 of the 32 levels of the game were used. Water levels and castle (boss) levels were left out because their mechanics differ from the rest of the game. Levels are named `w<world>l<level>` in file names. The levels played are listed below, with the total number of repetitions indicated between parentheses. 
 
@@ -136,9 +136,9 @@ A level attempt starts with three lives and no power-up, and ends when the level
 
 ## 5. Controller actions and game events
 
-Each `events.tsv` file lists timed occurrences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
+Each `events.tsv` file lists timed occurrences like gameplay videos, controller actions and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
-- **`Repetition` rows** mark a gameplay attempt within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
+- **`Repetition` rows** mark a gameplay video within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
 - **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. There are 66 game-event labels in *Super Mario Bros.*, documented in `gamelogs/task-mario_events.json`.
 
@@ -148,7 +148,7 @@ The conventions of the `trial_type` labels are described under "Event labels" in
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
-| `Repetition` | 3,215 | duration | One gameplay attempt (up to three lives). Carries the path of its video in `stim_file`; every other event falls inside a repetition. |
+| `Repetition` | 3,215 | duration | One gameplay video (one level attempt, up to three lives). Carries the path of its video in `stim_file`; every other event falls inside a repetition. |
 
 **Screen**
 

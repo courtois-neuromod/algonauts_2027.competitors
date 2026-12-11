@@ -37,7 +37,7 @@ For each game, the number of level attempts shown below is the total across all 
 | Game event labels | 66 | 213 | 18 | 65 |
 | Challenge role | Model training | Model training | Model training | ID test (fMRI withheld) |
 
-Gameplay video counts, lengths and gameplay hours cover the gameplays that have a recording; 358 *Super Mario Bros. 3* and 114 *Shinobi III* gameplays have no replay video (`Missing File` replaces the video file path in the events tables; see below). All games share the acquisition (TR = 1.49 s), the fMRI preprocessing (1,134 parcels) and the recording format (one `.mp4` file per gameplay video at about 60 frames per second, one events table per fMRI run).
+Gameplay video counts, lengths and gameplay hours cover the gameplay videos that have a recording; 358 *Super Mario Bros. 3* and 114 *Shinobi III* gameplay videos have no recording (`Missing File` replaces the video file path in the events tables; see below). All games share the acquisition (TR = 1.49 s), the fMRI preprocessing (1,134 parcels) and the recording format (one `.mp4` file per gameplay video at about 60 frames per second, one events table per fMRI run).
 
 #### Differences that matter when using the data
 
@@ -104,7 +104,7 @@ The file name without `.mp4` is the gameplay video's **recording ID** (e.g., `su
 
 
 > [!CAUTION]
-> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplays were lost during data collection due to a bug that affected the exportation of game states into .bk2 files. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, no gameplay data are available for those gameplays. Gameplays with missing videos are identified with the `Missing File` tag in the events tables (see below).
+> **MISSING GAMEPLAY VIDEOS:** In *Super Mario Bros. 3* and *Shinobi III*, some gameplay videos were lost during data collection due to a bug that affected the exportation of game states into .bk2 files. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, no gameplay data are available for them. Missing gameplay videos are identified with the `Missing File` tag in the events tables (see below).
 
 ##### Events tables (`game_events/*_desc-annotated_events.tsv`)
 
@@ -119,20 +119,20 @@ The `.tsv` files are found at `../<game>/gamelogs/sub-<subject>/ses-<session>/ga
 
 Each **row** of the `.tsv` file indicates a timed occurrence within the run that matches one of three types:
 
-- **`Repetition` rows** mark level gameplays within the run. Each gameplay has one `Repetition` row, which gives its start time (`onset`) within the fMRI run, its duration (`duration`) and the path to its video file (`stim_file`). A gameplay with a video that was lost keeps its `Repetition` row to mark its onset, with `Missing File` replacing the video file path under `stim_file`, and no additional events (e.g., controller actions) listed under it (see the note on missing gameplay videos above).
+- **`Repetition` rows** mark the gameplay videos within the run. Each gameplay video has one `Repetition` row, which gives its start time (`onset`) within the fMRI run, its duration (`duration`) and the path to its video file (`stim_file`). A gameplay video that was lost keeps its `Repetition` row to mark its onset, with `Missing File` replacing the video file path under `stim_file`, and no additional events (e.g., controller actions) listed under it (see the note on missing gameplay videos above).
 - **Controller actions** indicate the subject's button presses and holds, including directional inputs. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
 - **Game events** indicate events that happened during play, such as `ItemCollected/Coin`, `EnemyDefeated/Stomp/Goomba`, `PlayerDamaged`, or `LevelCompleted`. Some game events are instantaneous; others describe sustained states. In *Super Mario Bros. 3*, where each life is saved as a separate gameplay video, `LevelStarted` marks the start of the level attempt and `LevelRestarted` marks the start of the next life.
 
 > [!CAUTION]
 > **Annotation accuracy.** The game events were extracted by RAM mining, which reconstructs events from the game’s memory variables without access to the game’s source code. Despite our best efforts, this process is vulnerable to edge cases that may have escaped our validation. The game event annotations are therefore not ground truth, and we advise challenge participants to use them with caution, as we cannot guarantee their accuracy in all cases.
 
-The table is sorted by `onset`. Each `Repetition` row is followed by the controller actions and game events from its gameplay, up to the next `Repetition` row. Every row other than a `Repetition` row belongs to the gameplay whose time window (`onset` to `onset + duration`) contains it.
+The table is sorted by `onset`. Each `Repetition` row is followed by the controller actions and game events from its gameplay video, up to the next `Repetition` row. Every row other than a `Repetition` row belongs to the gameplay video whose time window (`onset` to `onset + duration`) contains it.
 
 The **columns** of the `.tsv` files are listed below. Empty cells mean "not applicable".
 
 | Column | Content |
 |---|---|
-| `trial_type` | The label of the event (see the event labels below), or `Repetition` for a level gameplay. |
+| `trial_type` | The label of the event (see the event labels below), or `Repetition` for a gameplay video. |
 | `onset` | Start of the event, in seconds from the start of the fMRI run. Time point `i` of the fMRI array (from 0) covers `i × 1.49` to `(i + 1) × 1.49` seconds. |
 | `duration` | Duration in seconds; 0 for an event that marks a moment. On a `Repetition` row, the length of the gameplay video. |
 | `onset_in_video` | Start of the event in its gameplay video, in seconds from the video's first frame. |
@@ -219,7 +219,7 @@ The fMRI responses are saved in `.h5` files, one file per subject and model trai
 - **`subject`:** Number indicating the subject (`01`, `02`, `03`, `05` or `06`).
 - **`game`:** String indicating the model training game (`mario`, `mario3` or `shinobi`).
 
-Each `.h5` file consists of multiple timeseries, one per fMRI run, where every timeseries is a 2D `float32` array of shape `(N samples, 1,134 parcels)`. The fMRI responses were collected with a repetition time (TR) of 1.49 seconds, meaning that one fMRI sample was recorded every 1.49 seconds. The number of samples varies from run to run, depending on the run's duration. The datasets have the naming convention `ses-<session>_run-<run>`, where:
+Each `.h5` file consists of multiple time series, one per fMRI run, where every time series is a 2D `float32` array of shape `(N samples, 1,134 parcels)`. The fMRI responses were collected with a repetition time (TR) of 1.49 seconds, meaning that one fMRI sample was recorded every 1.49 seconds. The number of samples varies from run to run, depending on the run's duration. The datasets have the naming convention `ses-<session>_run-<run>`, where:
 
 - **`session`:** Number indicating the scanning session.
 - **`run`:** Number indicating the fMRI run within the session.
@@ -240,7 +240,7 @@ print(responses.shape)  # (number of samples in the fMRI run, 1134)
 ```
 
 > [!CAUTION]
-> **MISSING fMRI DATA:** A few gameplays were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of those gameplays does not have corresponding BOLD data (the play finished after the scanner offset). These levels, and the number of BOLD samples missing to achieve full gameplay coverage, are listed in the table below.
+> **MISSING fMRI DATA:** A few gameplay videos were acquired at the end of runs that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 BOLD samples acquired every 1.49 s), meaning that the tail end of those gameplay videos does not have corresponding BOLD data (the play finished after the scanner offset). These levels, and the number of BOLD samples missing to achieve full gameplay coverage, are listed in the table below.
 
 | Game | Subject | Session | Run | Level | Repetition | Missing BOLD samples |
 |---|---|---|---|---|---|---|
@@ -256,7 +256,7 @@ print(responses.shape)  # (number of samples in the fMRI run, 1134)
 
 ##### Brain atlases (`atlases/`)
 
-The [CNeuroMod 2026 atlas](https://docs.cneuromod.ca/contents/timeseries.html#file-details) was used to assign brain voxels to parcels in the fMRI timeseries. This atlas combines 996 cortical parcels from Schaefer2018 (1000 parcels, 7 networks; [Schaefer et al., 2018](https://doi.org/10.1093/cercor/bhx179)), 50 subcortical parcels from Tian S3 ([Tian et al., 2020](https://doi.org/10.1038/s41593-020-00711-6)), and 88 cerebellar parcels from Nettekoven Asym 128 ([Nettekoven et al., 2024](https://doi.org/10.5281/zenodo.12976154)), providing full grey matter coverage at a high spatial resolution. Timeseries were extracted using a version of the atlas masked by a subject-specific grey matter mask to exclude low-signal voxels from parcel averaging. 
+The [CNeuroMod 2026 atlas](https://docs.cneuromod.ca/contents/timeseries.html#file-details) was used to assign brain voxels to parcels in the fMRI time series. This atlas combines 996 cortical parcels from Schaefer2018 (1000 parcels, 7 networks; [Schaefer et al., 2018](https://doi.org/10.1093/cercor/bhx179)), 50 subcortical parcels from Tian S3 ([Tian et al., 2020](https://doi.org/10.1038/s41593-020-00711-6)), and 88 cerebellar parcels from Nettekoven Asym 128 ([Nettekoven et al., 2024](https://doi.org/10.5281/zenodo.12976154)), providing full grey matter coverage at a high spatial resolution. Timeseries were extracted using a version of the atlas masked by a subject-specific grey matter mask to exclude low-signal voxels from parcel averaging. 
 
 The brain atlases are found under `../atlases/`. The folder contains:
 
@@ -277,4 +277,4 @@ The submission template is found at `../mariostars/fmri/submission_template.tsv`
 
 For each of the five test subjects, you will submit predicted fMRI responses for the *Super Mario All-Stars* gameplay data during the Development Phase and for the OOD gameplay data during the Generalization Phase. The time points are spaced 1.49 seconds apart. At each time point, you will predict one fMRI response value for each of the 1,134 brain parcels. For example, if the template lists 52 time points for a gameplay video, your predictions for that video will have 52 rows in chronological order and 1,134 columns, one per parcel.
 
-The challenge submission section of the [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing) shows how to use the submission template and how to format your predictions before uploading them to Codabench. See [Evaluation and submission](https://algonautsproject.com/2027/challenge.html#evaluation) for the scoring procedure.
+The challenge submission section of the [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing) shows how to use the submission template and how to format your predictions before uploading them to Codabench. Because the BOLD response peaks about 5 to 6 seconds after the underlying neural activity, the first fMRI samples of each gameplay video can still reflect activity from before the video began. Codabench therefore excludes the first six fMRI samples (6 TRs, about 9 seconds) of each gameplay video from scoring. See [Evaluation and submission](https://algonautsproject.com/2027/challenge.html#evaluation) for the full scoring procedure.
