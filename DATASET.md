@@ -169,21 +169,20 @@ Across the four games, there are 258 distinct game event labels, excluding contr
 - **`event_vocabulary.json`**, at the root of the repository, lists the controller actions and game events of all four games with their descriptions. The challenge baseline model uses it to build controller action and game event features that are shared across games.
 - **`task-<game>_events.json`**, at the root of each game's `gamelogs/` folder (`<game>/gamelogs/task-<game>_events.json`), describes the columns, event labels, and controller buttons of that game. Its `button` entry lists which controller button produces each controller action, for example `A` → `Action/Jump` in *Super Mario Bros.* and `B` → `Action/Jump` in *Super Mario All-Stars*. Each game also documents its labels in its own README.
 
-**Categories.** Labels are hierarchical, and the part before the first `/` is the category. Some categories are filled with the name of an object, e.g. `EnemyOnScreen/Goomba`.
+**Categories.** Some labels stand on their own, such as `LevelStarted`. In hierarchical labels, the part before the first `/` identifies the event type, and the remaining parts give more detail. For example, `EnemyOnScreen/Goomba` indicates that a Goomba is visible. The table groups related labels by what they describe. An asterisk (`*`) stands for the rest of the label.
 
 | Category | Labels | What it marks | Games |
 |---|---|---|---|
-| Container | `Repetition` | One row per gameplay video, with the path to its video; every other event fits inside a `Repetition` | all |
-| Screens | `Screen/*` | What the screen shows; exactly one is active at any frame (`Gameplay`, `LevelIntro`, `Death`, `LevelEnd`, `Transition`, `GameOver`) | all |
-| Actions | `Action/*` | Button presses and holds, named by their function in the game | all |
-| Level progress | `LevelStarted`, `LevelRestarted`, `LevelCompleted`, `LevelExited/*` | Start, restart after a death, completion, exit through a warp | all |
-| Player outcomes | `PlayerDamaged`, `PlayerDied/*`, `LifeGained`, `HealthGained` | Hits, deaths by cause (`Enemy`, `Fall`, `Timeout`), extra lives, health | all |
-| Player states | `PlayerState/*` | The form or power-up of the player (`Small`, `Super`, `Fire`, `Star`, the *Super Mario Bros. 3* suits) and the recovery after a hit | all |
-| Enemies | `EnemyOnScreen/*`, `EnemyDefeated/*` | An enemy type is visible; an enemy is defeated (by `Stomp`, `Projectile` or `Shell` in the Mario games) | all (`EnemyOnScreen` only in the Mario games) |
-| Projectiles | `ProjectileOnScreen/*`, `ProjectileAppeared/*` | Projectiles visible (*Super Mario Bros. 3*) or thrown (*Shinobi III*) | *Super Mario Bros. 3*, *Shinobi III* |
-| Items and blocks | `ItemOnScreen/*`, `ItemCollected/*`, `BlockSmashed`, `GoalCardCollected/*` | Items visible or picked up, bricks smashed | all (only `ItemCollected` in *Shinobi III*) |
-| Level landmarks and timers | `FlagpoleVisible`, `CastleVisible`, `GoalCardVisible`, `PipeEntered`, `TimerWarningStarted`, `PSwitchStarted`, `PSwitchExpired`, `AutoScrollStarted`, `ShellStartedMoving`, `WeaponPowerupStarted/*` | Game-specific moments of a level | game-specific |
-
+| Container | `Repetition` | One row per gameplay video. It gives the video’s start time, duration, and file path. All other events for that video fall within this interval. | All |
+| Screens | `Screen/*` | Identifies the screen shown at each frame. Exactly one screen label is active at a time (`Gameplay`, `LevelIntro`, `Death`, `LevelEnd`, `Transition`, or `GameOver`). | All |
+| Actions | `Action/*` | Records when a button is pressed and how long it is held. Each label names the button’s function in the game. | All |
+| Level progress | `LevelStarted`, `LevelRestarted`, `LevelCompleted`, `LevelExited/*` | Marks when the player begins a level attempt, starts the next life after a death, completes the level, or exits through a warp. | All |
+| Player outcomes | `PlayerDamaged`, `PlayerDied/*`, `LifeGained`, `HealthGained` | Marks when the player takes damage, dies, gains an extra life, or regains health. Death labels also identify the cause, such as `Enemy`, `Fall`, or `Timeout`. | All |
+| Player states | `PlayerState/*` | Tracks the player’s current form or power-up and the recovery period after a hit. Mario examples include `Small`, `Super`, `Fire`, `Star`, and the suits in *Super Mario Bros. 3*. | All |
+| Enemies | `EnemyOnScreen/*`, `EnemyDefeated/*` | Marks when an enemy type is visible or when an enemy is defeated. In the Mario games, defeat labels also identify the method, such as `Stomp`, `Projectile`, or `Shell`. | All (`EnemyOnScreen` only in the Mario games) |
+| Projectiles | `ProjectileOnScreen/*`, `ProjectileAppeared/*` | Marks the interval during which a projectile is visible in *Super Mario Bros. 3* or the moment a projectile is thrown in *Shinobi III*. | *Super Mario Bros. 3*, *Shinobi III* |
+| Items and blocks | `ItemOnScreen/*`, `ItemCollected/*`, `BlockSmashed`, `GoalCardCollected/*` | Marks when an item is visible, when the player collects an item or goal card, and when the player smashes a brick. | All (only `ItemCollected` in *Shinobi III*) |
+| Level landmarks and timers | `FlagpoleVisible`, `CastleVisible`, `GoalCardVisible`, `PipeEntered`, `TimerWarningStarted`, `PSwitchStarted`, `PSwitchExpired`, `AutoScrollStarted`, `ShellStartedMoving`, `WeaponPowerupStarted/*` | Marks when a flagpole, castle, or goal card is visible. Other labels mark pipe entry, the start of a timer warning, the start and end of a P Switch effect, and the onset of autoscrolling, shell movement, or a weapon power-up. | Game-specific |
 **How to read the labels.**
 
 - An **instantaneous** (point) event marks a moment and has a duration of 0 (a coin, a death). A **sustained** (duration) event lasts from its onset for its duration (button holds, screens, player states, objects on screen).
