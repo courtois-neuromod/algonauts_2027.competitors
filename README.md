@@ -30,7 +30,7 @@ Open to all, this challenge provides transparent, directly comparable results th
 
 ### Challenge phases
 
-The challenge has two competitive phases. During the Development Phase, challenge participants train their encoding models and test them in-distribution (ID). During the Generalization Phase, the encoding models are tested out-of-distribution (OOD), and the resulting scores determine the final challenge ranking. Both ID and OOD generalization tests remain available after the challenge is over in the Post-Challenge Phase.
+The challenge has two competition phases. During the Development Phase, challenge participants train their encoding models and test them in-distribution (ID). During the Generalization Phase, the encoding models are tested out-of-distribution (OOD), and the resulting scores determine the final challenge ranking. Both ID and OOD generalization tests remain available after the challenge is over in the Post-Challenge Phase.
 
 | Phase | Dates | Test data (fMRI withheld) | Submissions per team |
 |---|---|---|---|
@@ -50,7 +50,7 @@ The challenge has two competitive phases. During the Development Phase, challeng
 
 #### Post-Challenge Phase (indefinite)
 
-Following the competitive phases, the ID and OOD generalization tests remain open as public benchmarks. Participants can submit predictions for the same ID and OOD test gameplay data to compare future encoding models with submissions from the official challenge. The corresponding fMRI responses remain hidden.
+Following the competition phases, the ID and OOD generalization tests remain open as public benchmarks. Participants can submit predictions for the same ID and OOD test gameplay data to compare future encoding models with submissions from the official challenge. The corresponding fMRI responses remain hidden.
 
 ### Important dates
 
