@@ -1,6 +1,6 @@
 # Shinobi III: Return of the Ninja Master (`shinobi`)
 
-*Shinobi III: Return of the Ninja Master* is a side-scrolling action game released by Sega for the Sega Genesis (Mega Drive) in 1993. Three subjects from the Courtois NeuroMod Project (CNeuroMod) played three levels of the game in the MRI scanner. It was the first of the four games to be acquired.
+*Shinobi III: Return of the Ninja Master* is a side-scrolling action game released by Sega for the Sega Genesis (Mega Drive) in 1993. Three subjects from the Courtois Project on Neural Modelling (CNeuroMod) played three levels of the game in the MRI scanner. It was the first of the four games to be acquired.
 
 <p align="center">
   <img src="game_overview_shinobi.png" alt="Shinobi III levels and sessions" width="100%">
@@ -18,12 +18,11 @@
 | Scanning sessions | 35 |
 | fMRI runs | 153 |
 | Levels | 3 |
-| Gameplay videos with a recording | 484 (one gameplay video = one level attempt with a single life and a full health bar) |
-| Gameplay videos without a recording | 114 |
+| Gameplay videos | 484 (one gameplay video = one level attempt with a single life and a full health bar); another 114 were lost during data collection (see [section 6](#6-data-completeness-and-limitations)) |
 | Hours of gameplay | 22.9 |
 | Hours of fMRI | 27.3 |
 | Median gameplay video length | 162 s (from 25 to 381 s) |
-| Data streams | Audio-visual gameplay videos, controller actions, game events, fMRI |
+| Data streams | Video, audio, controller actions, game event annotations, fMRI |
 | Video frame rate | 60 frames per second |
 | fMRI repetition time (TR) | 1.49 s |
 | Event rows | 183,953 |
@@ -33,21 +32,20 @@
 > **What sets *Shinobi III* apart**
 >
 > - **Levels and gameplay videos.** Only three levels, with long gameplay videos (median 162 s). One level attempt has a single life (starting with a full health bar).
-> - **Subject coverage.** Only `sub-01`, `sub-02` and `sub-06` played *Shinobi III*; `sub-03` and `sub-05` did not.
+> - **Subject coverage.** Only `sub-01`, `sub-02`, and `sub-06` played *Shinobi III*; `sub-03` and `sub-05` did not.
 > - **Annotations.** Less detailed than in the Mario games, with no `EnemyOnScreen` label and enemy defeats that do not name the enemy.
-> - **At-home training.** *Shinobi III* is the only game for which participants completed at-home training prior to their first fMRI session.
-
+> - **At-home training.** *Shinobi III* is the only game for which subjects completed at-home training prior to their first fMRI session.
 
 > [!NOTE]
-> **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 8](#8-challenge-split).
+> **Challenge role.** One of the three model training games. Its gameplay data and fMRI responses are released. See [section 7](#7-challenge-split).
 
 ---
 
 ## 1. About the game
 
-*Shinobi III* is a side-scrolling action game. The player controls Joe Musashi, a ninja fighting his way through enemy-filled stages to stop the Neo Zeed organization. The immediate task is to advance through each stage, cross obstacles and survive encounters with enemies. Movement includes running, jumping and a second jump in mid-air, while combat combines throwing stars called shurikens with close-range attacks. Special techniques called ninjutsu provide additional abilities, such as damaging enemies or temporarily protecting the player. Enemy attacks reduce a health bar, and collecting health items restores it; losing all health or suffering a fatal fall costs a life. The gameplay therefore combines navigating the environment with choosing when to attack, avoid danger or recover health.
+*Shinobi III* is a side-scrolling action game. The player controls Joe Musashi, a ninja fighting his way through enemy-filled stages to stop the Neo Zeed organization. The immediate task is to advance through each stage, cross obstacles, and survive encounters with enemies. Movement includes running, jumping, and a second jump in mid-air, while combat combines throwing stars called shurikens with close-range attacks. Special techniques called ninjutsu provide additional abilities, such as damaging enemies or temporarily protecting the player. Enemy attacks reduce a health bar, and collecting health items restores it; losing all health or suffering a fatal fall costs a life. The gameplay therefore combines navigating the environment with choosing when to attack, avoid danger, or recover health.
 
-- **Controls.** Directional pad (left, right, up, down), a jump button, an attack button (shuriken throw, or sword when an enemy is close) and a ninjutsu button (a special attack with very few uses, rarely pressed). The game's button-to-action mapping is:
+**Controls.** Directional pad (left, right, up, down), a jump button, an attack button (shuriken throw, or sword when an enemy is close), and a ninjutsu button (a special attack with very few uses, rarely pressed). The game's button-to-action mapping is:
 
 | Button | Action |
 |---|:---|
@@ -59,7 +57,6 @@
 | `LEFT` | Action/Left |
 | `RIGHT` | Action/Right |
 
-
 ## 2. Subjects and gameplay protocol
 
 | Subject | Scanning sessions | fMRI runs | Gameplay videos | Hours of gameplay | Hours of fMRI |
@@ -68,25 +65,22 @@
 | sub-02 | 12 | 53 | 183 | 8.0 | 10.0 |
 | sub-06 | 11 | 47 | 100 | 7.0 | 7.6 |
 
-Before the first scanning session, the subjects trained on the same three *Shinobi III* levels at home, at their own pace and with no imposed schedule. Those training sessions are not part of the challenge data. Among the participants, only `sub-01` had prior experience with the game.
+Before the first scanning session, the subjects trained on the same three *Shinobi III* levels at home, at their own pace and with no imposed schedule. Those training sessions are not part of the challenge data. Among the subjects, only `sub-01` had prior experience with the game.
 
-The scanning runs were not divided into phases. Participants were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay started ~6s after the previous gameplay offset, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies. 
+The fMRI runs were not divided into phases. Subjects were given minimal instructions to "play *Shinobi III*". The three practiced levels were played in a loop in a fixed order (1 → 4 → 5 → 1 → …). Within the same fMRI run, a new gameplay attempt started ~6 s after the end of the previous one, up until the 10-minute mark after which the run was stopped once the ongoing level was completed. Due to variability in gameplay duration, the length of each run varies.
 
 > [!NOTE]
-> **Missing fMRI data.** One gameplay, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894s, i.e. 600 BOLD samples acquired every 1.49s), meaning that the tail end of that gameplay is missing 2 BOLD volumes to achieve full coverage (the play finished after the scanner offset). 
-> **Across games.** `sub-03` and `sub-05` did not play *Shinobi III* so they do not have data in this dataset.
+> **Across games.** `sub-03` and `sub-05` did not play *Shinobi III*, so they do not have data in this dataset. All five subjects played the three Mario games.
 
+## 3. Acquisition and processing
 
-## 3. Recording and processing
+Subjects played the emulated Sega Genesis game in the scanner. The acquisition and the fMRI preprocessing follow the same protocol for all games and are described in [DATASET.md](../DATASET.md#fmri-responses-fmri_timeseriesh5) and the [main README](../README.md#data-acquisition-and-preprocessing). The specifics of the fMRI runs, videos, and timing of this game are summarized below.
 
-Subjects played the emulated Sega Genesis game in the scanner. The acquisition and the fMRI preprocessing are the same for all games and are described in the [main README](../README.md). What is specific to this game:
-
-- **Parcellated BOLD.** 153 fMRI runs, one array per run. Runs have 169 to 551 volumes (median 443).
+- **Parcellated blood-oxygen-level-dependent (BOLD) signal.** 153 fMRI runs, one array per run. Runs have 169 to 551 fMRI samples (median 443).
 - **Videos.** 320 × 224 pixels, 60 frames per second, with the game's audio (stereo, 44.1 kHz).
 - **Timing.** Onsets and durations are computed at 60 frames per second, the rate at which the game was displayed and the rate of the videos.
 
-
-## 4. Levels, attempts, and gameplay videos
+## 4. Levels, level attempts, and gameplay videos
 
 ```text
 sub-01                              subject
@@ -105,40 +99,40 @@ sub-01                              subject
 | Unit | Meaning |
 |---|---|
 | Scanning session | One visit to the scanner, containing several fMRI runs |
-| fMRI run | One continuous fMRI scan (about 11 minutes), containing several gameplays |
+| fMRI run | One continuous fMRI scan (about 11 minutes), containing several gameplay videos |
 | Level | A game environment that can be played repeatedly across fMRI runs and sessions |
 | Gameplay video | One `.mp4` file, marked by a `Repetition` row in the events table; one level attempt in this game |
 
-A level attempt has a single life (one full health bar). It ends when the level is completed or the life is lost due to a fall or a loss of health. An fMRI run holds 1 to 5 gameplay videos with a recording (median 3). `rep-NNN` counts the gameplay videos of a given level within a session.
+A level attempt has a single life (one full health bar). It ends when the level is completed or the life is lost due to a fall or a loss of health. An fMRI run holds 1 to 5 gameplay videos (median 3), not counting lost ones. `rep-NNN` counts the gameplay videos of a given level within a session.
 
-Three levels were selected because their core mechanics are similar. They are labelled `1`, `4` and `5` in file names.
+Three levels were selected because their core mechanics are similar. They are labeled `1`, `4`, and `5` in file names.
 
-| Level | In the original game | Bosses | 
+| Level | In the original game | Bosses |
 |---|---|---|
 | `1` | Round 1 | one mini-boss and one boss |
 | `4` | beginning of Round 4 | none |
 | `5` | beginning of Round 5 | one mini-boss |
 
-Gameplay videos with a recording, per level, are 208 for level 1, 158 for level 4 and 118 for level 5. Unfortunately, a number of gameplay states were lost due to a bug in the exportation of .bk2 files that affected levels 4 and 5 disproportionally.
+Gameplay videos per level, not counting lost ones, are 208 for level 1, 158 for level 4, and 118 for level 5. Unfortunately, a number of gameplay states were lost due to a bug in the exportation of gym-retro replay files (`.bk2`) that affected levels 4 and 5 disproportionately.
 
 > [!NOTE]
-> **Across games.** In *Shinobi III* and *Super Mario Bros. 3*, one gameplay video is one life, not one level attempt with three lives like in *Super Mario Bros.* or *Super Mario All-Stars*. Use gameplay or fMRI duration to compare data amounts across games; gameplay video counts use different units.
+> **Across games.** In *Super Mario Bros. 3*, one gameplay video is one life. In *Shinobi III*, one gameplay video is one level attempt, which has a single life. In *Super Mario Bros.* and *Super Mario All-Stars*, one gameplay video is one level attempt that starts with three lives. Use gameplay or fMRI duration to compare data amounts across games; gameplay video counts use different units.
 
 ## 5. Controller actions and game events
 
-Each `events.tsv` file lists timed occurences like gameplays, controller actions and game events within an fMRI run, sorted by their onset. Occurence types are specified under the `trial_type` column. These types fall under one of three categories:
+Each `events.tsv` file lists timed occurrences like gameplay videos, controller actions, and game events within an fMRI run, sorted by their onset. Occurrence types are specified under the `trial_type` column. These types fall under one of three categories:
 
-- **`Repetition` rows** mark a gameplay attempt within the run, its start time (`onset`), its duration (`duration`) and the path to its video file (`stim_file`). 
+- **`Repetition` rows** mark a gameplay video within the run, its start time (`onset`), its duration (`duration`), and the path to its video file (`stim_file`).
 - **Controller actions** indicate the subject's button presses and holds, including directional input. Their labels begin with `Action/`, for example `Action/Jump`, and their duration gives the time the button was held for.
-- **Game events** indicate events that happened during play, such as `ItemCollected/Shurikens`, `EnemyDefeated`, `PlayerDamaged`, `HealthGained`, or `LevelCompleted`. There are 18 game-event labels in *Shinobi III*, documented in `gamelogs/task-shinobi_events.json`.
+- **Game events** indicate events that happened during play, such as `ItemCollected/Shurikens`, `EnemyDefeated`, `PlayerDamaged`, `HealthGained`, or `LevelCompleted`. There are 18 game event labels in *Shinobi III*, documented in `gamelogs/task-shinobi_events.json`.
 
-The conventions of the `trial_type` labels are described under "Event labels" in [DATASET](../DATASET.md) at the root of this repository. The tables below list every label in the *Shinobi III* game. 
+The conventions of the `trial_type` labels are described under "Event labels" in [DATASET](../DATASET.md#event-labels) at the root of this repository. The tables below list every label in the *Shinobi III* game.
 
 **Container**
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
-| `Repetition` | 598 | duration | One gameplay attempt (one life starting with a full health bar). Carries the path of its video in `stim_file`; every other event falls inside a repetition. |
+| `Repetition` | 598 | duration | One gameplay video (one level attempt, one life starting with a full health bar). Carries the path of its video in `stim_file`; every other event falls inside a `Repetition`. |
 
 **Screen**
 
@@ -152,23 +146,23 @@ The conventions of the `trial_type` labels are described under "Event labels" in
 
 **Actions**
 
-Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Shinobi III*  is described in section 1.
+Actions log the onset and duration of subjects' button presses. The button-to-action mapping for *Shinobi III* is described in [section 1](#1-about-the-game).
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
 | `Action/Attack` | 42,043 | duration | The player presses attack to strike nearby enemies or throw shuriken; holding it guards. |
 | `Action/Down` | 17,706 | duration | The player holds down to crouch or presses down with jump to drop from overhead supports. |
-| `Action/Jump` | 36,768 | duration | The player presses jump to leap, double-jump or kick off a wall. |
+| `Action/Jump` | 36,768 | duration | The player presses jump to leap, double-jump, or kick off a wall. |
 | `Action/Left` | 9,611 | duration | The player holds left to move or steer left. |
 | `Action/Ninjutsu` | 19 | duration | The player presses ninjutsu to cast the selected ninja spell. |
 | `Action/Right` | 38,575 | duration | The player holds right to move or steer right. |
-| `Action/Up` | 4,728 | duration | The player presses up with jump to grab a ceiling, rope or overhead beam. |
+| `Action/Up` | 4,728 | duration | The player presses up with jump to grab a ceiling, rope, or overhead beam. |
 
 **Level progress**
 
 | Label | Count | Type | Meaning |
 |---|---:|---|---|
-| `LevelStarted` | 484 | point | A new attempt begins at the start of the level. |
+| `LevelStarted` | 484 | point | A new level attempt begins at the start of the level. |
 | `LevelCompleted` | 403 | point | The player reaches the goal and completes the level. |
 
 **Player outcomes**
@@ -212,34 +206,40 @@ Actions log the onset and duration of subjects' button presses. The button-to-ac
 |---|---:|---|---|
 | `WeaponPowerupStarted/Ninjutsu` | 8 | point | The player casts ninjutsu magic using an available spell. |
 
-**Annotation limitations**
-
-- **The annotations of this game are less detailed than those of the Mario games**, because much less is documented about how the game stores its state. In particular, there is no information on which enemies appear on screen, and there is no `EnemyOnScreen` label.
-- `EnemyDefeated` events do not specify which enemy was defeated. Those are detected from the points the game awards and cover only the four documented enemy values, so about a third of the scoring events (bosses and bonuses among them) are not captured.
-- `LevelCompleted` is detected from the screen fade out at the end of the level. A gameplay video whose recording stopped just before the fade out has no `LevelCompleted` event despite being cleared.
-- `PlayerState/Normal` covers every stretch of play in which the player is alive. 
-
 > [!NOTE]
-> **Across games.** `Action/Attack` and `Action/Ninjutsu` exist only in *Shinobi III*, while *Shinobi III* has no `Action/Run` like the *Mario* games.
+> **Across games.** `Action/Attack` and `Action/Ninjutsu` exist only in *Shinobi III*, while *Shinobi III* has no `Action/Run` like the Mario games.
 
 ## 6. Data completeness and limitations
 
-> - **Missing gameplay videos.** 114 gameplays have no recording. A bug affected the exportation of some gameplay states into .bk2 files during data acquisition. As the gameplay videos, controller inputs and game events are reconstructed from .bk2 files, some gameplays have no annotations listed in their run's `.tsv` file, no video and no low level features. These missing gameplays are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 5 and 4 disproportionally.
- 
+**Missing gameplay videos.** 114 gameplay videos have no video file. A bug affected the exportation of some gameplay states into gym-retro replay files (`.bk2`) during data acquisition. As the gameplay videos, controller actions, and game events are reconstructed from `.bk2` files, these gameplay videos have no annotations listed in their run's `.tsv` file, no video, and no low-level features (`*_lowlevel.npy`). These missing gameplay videos are identified with the `Missing File` tag under the `stim_file` column in the events tables. This data loss affects levels 4 and 5 disproportionately.
+
+**Missing fMRI samples.** One gameplay video, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 2 fMRI samples to achieve full coverage (the play finished after the scanner offset).
+
+**Annotation limitations.** The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). The known limitations of this game's annotations are listed below.
+
+- **The annotations of this game are less detailed than those of the Mario games**, because much less is documented about how the game stores its state. In particular, there is no information on which enemies appear on screen, and there is no `EnemyOnScreen` label.
+- `EnemyDefeated` events do not specify which enemy was defeated. Those are detected from the points the game awards and cover only the four documented enemy values, so about a third of the scoring events (bosses and bonuses among them) are not captured.
+- `LevelCompleted` is detected from the screen fade out at the end of the level. A gameplay video that stopped just before the fade out has no `LevelCompleted` event despite being cleared.
+- `PlayerState/Normal` covers every stretch of play in which the player is alive.
 
 ## 7. Challenge split
 
-**Challenge role.** *Shinobi III* is one of the three model training games, together with *Super Mario Bros.* and *Super Mario Bros. 3*. Its gameplay data and fMRI responses are released. *Shinobi III* combines platform navigation with ninja combat, broadening the training data beyond the *Mario* games with different audiovisual content, controller actions and game events.
+**Challenge role.** *Shinobi III* is one of the three model training games, together with *Super Mario Bros.* and *Super Mario Bros. 3*. Its gameplay data and fMRI responses are released. *Shinobi III* combines platform navigation with ninja combat, broadening the training data beyond the Mario games with different audiovisual content, controller actions, and game events.
 
-**Cross-game validation.** Before submitting your predictions, you can assess your model's cross-game generalization by dividing the released model training data by game. For example, you can train your model on *Super Mario Bros.* and *Super Mario Bros. 3*, and then assess its prediction accuracy on *Shinobi III*. This cross-game generalization is only possible for `sub-01`, `sub-02` and `sub-06`.
+**Cross-game validation.** Before submitting your predictions, you can assess your model's cross-game generalization by dividing the released model training data by game. For example, you can train your model on *Super Mario Bros.* and *Super Mario Bros. 3*, and then assess its prediction accuracy on *Shinobi III*. This cross-game generalization is only possible for `sub-01`, `sub-02`, and `sub-06`.
 
 ## 8. References and related documentation
 
-- [Main README](../README.md) and [DATASET](../DATASET.md) compare of all four games and detail the challenge split
-- [Challenge website](https://algonautsproject.com/2027/)
-- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM. *The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games.* [Paper](TODO: paper link)
-- [Development Kit](TODO: Development Kit link)
-- **Source project.** [Courtois NeuroMod (CNeuroMod)](https://www.cneuromod.ca/)
+### References
+
+- **Challenge paper.** Bersch D, Gifford AT, St-Laurent M, Harel Y, Pinsard B, Boyle J, Lam C, Delhaye H, Oliva A, Bellec L, Roig G, Cichy RM (2026). The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games. *arXiv*. [https://arxiv.org/abs/2612.12155](https://arxiv.org/abs/2612.12155)
 - **CNeuroMod paper.** Boyle JA, Pinsard B, St-Laurent M, et al. (2026). The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour. *bioRxiv*. [https://doi.org/10.64898/2026.12.02.770826](https://doi.org/10.64898/2026.12.02.770826)
 - **Dataset paper.** Harel Y, Pinsard B, Boyle J, et al. (2026). Gamer in the scanner: Event-related analysis of fMRI activity during retro videogame play guided by automated annotations of game content. *Imaging Neuroscience*. [https://doi.org/10.1162/IMAG.a.1256](https://doi.org/10.1162/IMAG.a.1256)
-- **Original Sega game.** Sega. (1993). Shinobi III: Return of the Ninja Master [Video game]. Sega. (Sega Genesis)
+- **Original Sega game.** Sega (1993). *Shinobi III: Return of the Ninja Master* [Video game]. Sega. (Sega Genesis)
+
+### Related documentation
+
+- [Main README](../README.md) and [DATASET.md](../DATASET.md) compare all four games and detail the challenge split.
+- [Challenge website](https://algonautsproject.com/2027/)
+- [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
+- [Courtois Project on Neural Modelling (CNeuroMod) website](https://www.cneuromod.ca/)
