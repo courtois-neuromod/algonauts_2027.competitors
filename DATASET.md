@@ -61,7 +61,7 @@ The games were recorded in the order *Shinobi III*, *Super Mario Bros.*, *Super 
 #### Differences that matter when using the data
 
 - **Gameplay video counts are not comparable across games.** In *Super Mario Bros. 3*, one gameplay video is one life; in the other games, it is one level attempt. Compare data amounts in hours.
-- ***Super Mario Bros.* and *Super Mario All-Stars* share the same levels.** *Super Mario All-Stars* includes a remake of *Super Mario Bros.* The remake updates the graphics and sounds while preserving the original game's 22 levels, basic actions, and game dynamics.
+- ***Super Mario Bros.* and *Super Mario All-Stars* share the same levels.** *Super Mario All-Stars* includes a remake of *Super Mario Bros.* The remake updates the graphics and sounds while preserving the original game's levels, basic actions, and game dynamics.
 - **Vocabularies differ in size.** The Mario games share most labels, but 182 of the *Super Mario Bros. 3* labels occur in no other game. *Shinobi III* has its own action buttons (`Attack`, `Ninjutsu`).
 - **Frame rates differ slightly.** *Super Mario Bros.* and *Shinobi III* videos and events are at 60 frames per second, *Super Mario Bros. 3* at 60.0998 frames per second, and *Super Mario All-Stars* at 60.0988 frames per second. In later *Super Mario Bros.* sessions, the game itself was displayed at 60.0998 Hz, so an event can occur up to ~0.1 s earlier per minute of gameplay than its onset indicates (see the [*Super Mario Bros.* README](mario/README.md#3-acquisition-and-processing)).
 
