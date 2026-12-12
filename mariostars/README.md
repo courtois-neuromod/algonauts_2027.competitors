@@ -260,7 +260,7 @@ Items of this game (2), with the count of each label. The label is the column na
 
 **Annotation limitations.** The game events were inferred by interpreting the [random-access memory (RAM)](../DATASET.md#memory-ram-mining) following a set of crafted rules. They are susceptible to errors and edge cases, and should not be considered ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). Known limitations in the current *Super Mario All-Stars* annotations include:
 
-- `EnemyOnScreen` event records when the enemy is loaded in memory before is appears on screen (sometimes for several seconds). About 10% of the `EnemyOnScreen/BulletBill` events are expected to be the cannon that fires the bullets rather than the bullet. A Piranha Plant counts as on screen during its whole cycle, including while it is hidden in its pipe. Both events are handled differently in the *Super Mario Bros.* annotations.
+- `EnemyOnScreen` event records when the enemy is loaded in memory before it appears on screen (sometimes for several seconds). About 10% of the `EnemyOnScreen/BulletBill` events are expected to be the cannon that fires the bullets rather than the bullet. A Piranha Plant counts as on screen during its whole cycle, including while it is hidden in its pipe. Both events are handled differently in the *Super Mario Bros.* annotations.
 - `CastleVisible` event onset is before the castle appears on screen.
 - `EnemyDefeated/Shell/*` event is a kicked shell that stops being airbone without causing enemy defeat.
 - `EnemyDefeated/Projectile/*` event tracks a real kill, but has errors in enemy names and the cause of death.
