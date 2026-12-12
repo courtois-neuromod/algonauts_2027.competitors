@@ -215,12 +215,15 @@ Actions log the onset and duration of subjects' button presses. The button-to-ac
 
 **Missing fMRI samples.** One gameplay video, `sub-02_ses-013_task-shinobi_run-02_level-1_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 2 fMRI samples to achieve full coverage (the play finished after the scanner offset).
 
-**Annotation limitations.** The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). The known limitations of this game's annotations are listed below.
+**Annotation limitations.** The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). Known issues in the current *Shinobi III* annotations include:
 
 - **The annotations of this game are less detailed than those of the Mario games**, because much less is documented about how the game stores its state. In particular, there is no information on which enemies appear on screen, and there is no `EnemyOnScreen` label.
 - `EnemyDefeated` events do not specify which enemy was defeated. Those are detected from the points the game awards and cover only the four documented enemy values, so about a third of the scoring events (bosses and bonuses among them) are not captured.
+- `ItemCollected/Shurikens` events are mostly accurate but also include the reset of the shuriken counter to 50 after a life is lost.
 - `LevelCompleted` is detected from the screen fade out at the end of the level. A gameplay video that stopped just before the fade out has no `LevelCompleted` event despite being cleared.
 - `PlayerState/Normal` covers every stretch of play in which the player is alive.
+- `Action/...` player inputs, `Screen/...`, `PlayerState/...`, `PlayerDamaged` and `PlayerDied/...` events have no known issues. 
+
 
 ## 7. Challenge split
 
