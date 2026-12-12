@@ -221,7 +221,7 @@ Actions log the onset and duration of subjects' button presses. The button-to-ac
 - `EnemyDefeated` events do not specify which enemy was defeated. Those are detected from the points the game awards and cover only the four documented enemy values, so about a third of the scoring events (bosses and bonuses among them) are not captured.
 - `ItemCollected/Shurikens` events are mostly accurate but also include the reset of the shuriken counter to 50 after a life is lost.
 - `HealthGained` events are mostly accurate but also include the refill of the health bar after a life is lost.
-- `LifeGained` events are mostly lives awarded on the end-of-round bonus screen (114 of 131), not during play.
+- `LifeGained` events are mostly lives awarded on the end-of-round bonus screen, not during play.
 - `LevelCompleted` is detected from the screen fade out at the end of the level. A gameplay video that stopped just before the fade out has no `LevelCompleted` event despite being cleared.
 - `PlayerState/Normal` covers every stretch of play in which the player is alive.
 - `Action/...` player inputs, `Screen/...`, `PlayerState/...`, `PlayerDamaged` and `PlayerDied/...` events have no known issues. 
