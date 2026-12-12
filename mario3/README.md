@@ -406,7 +406,7 @@ Goal cards of this game (3), with the count of each label. The label is the colu
 | sub-02 | ses-019 | run-01 | level-w6l5 | rep-002 | 10 |
 | sub-05 | ses-002 | run-05 | level-w6l5 | rep-001 | 2 |
 
-**Annotation limitations.** The game events were extracted by interpreting the [random-access memory (RAM)](../DATASET.md#memory-ram-mining) following a crafted set of rules. They are a guess and should not be considered ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). Known issues in the current *Super Mario Bros. 3* annotations include:
+**Annotation limitations.** The game events were extracted by interpreting the [random-access memory (RAM)](../DATASET.md#memory-ram-mining) following a crafted set of rules. They are susceptible to errors and edge cases, and should not be considered ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). Known issues in the current *Super Mario Bros. 3* annotations include:
 
 - The level is completed when the goal card is collected (`LevelCompleted`, with `GoalCardCollected/*` naming the card). Most gameplay videos end with a death, and 277 of 4,031 end with the level cleared. `GoalCardCollected/...` has the right onset but the wrong card names. 
 - `EnemyDefeated` event is logged twice for some enemies (e.g., piranha, stomped goombas, koopas and their shells). The manner of defeating enemies includes many errors, for example `EnemyDefeated/Projectile/*` includes stomps and star kills.
