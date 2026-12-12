@@ -406,14 +406,13 @@ Goal cards of this game (3), with the count of each label. The label is the colu
 | sub-02 | ses-019 | run-01 | level-w6l5 | rep-002 | 10 |
 | sub-05 | ses-002 | run-05 | level-w6l5 | rep-001 | 2 |
 
-**Annotation limitations.** The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). Known issues in the current *Super Mario Bros. 3* annotations include:
+**Annotation limitations.** The game events were extracted by interpreting the [random-access memory (RAM)](../DATASET.md#memory-ram-mining) following a crafted set of rules. They are a guess and should not be considered ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). Known issues in the current *Super Mario Bros. 3* annotations include:
 
 - The level is completed when the goal card is collected (`LevelCompleted`, with `GoalCardCollected/*` naming the card). Most gameplay videos end with a death, and 277 of 4,031 end with the level cleared. `GoalCardCollected/...` has the right onset but the wrong card names. 
-- `EnemyDefeated` event is logged twice for some enemies (e.g., piranha, stomped goombas). The manner of defeating enemies includes many errors, for example `EnemyDefeated/Projectile/*` includes stomps and star kills.
+- `EnemyDefeated` event is logged twice for some enemies (e.g., piranha, stomped goombas, koopas and their shells). The manner of defeating enemies includes many errors, for example `EnemyDefeated/Projectile/*` includes stomps and star kills.
+- `EnemyOnScreen/<enemy>` is based on the game's own flag and triggers before the enemy is visible on screen.
 - A `LevelCompleted` event records a logged completion. It can be missed when a gameplay video ends without a goal card being collected, for example through a warp zone or after a boss fight, so the absence of this event does not establish that the player failed. 71 gameplay videos that ended with a warp zone or a boss fight rather than by collecting a goal card were cleared without a `LevelCompleted` event being logged.
 - Only a fraction of bossfights are annotated.
-- Because the game scrolls vertically, an object counts as on screen only when it is inside the picture both horizontally and vertically.
-- The suit rows (`PlayerState/Small`, `Super`, `Fire`, `Raccoon`, `Frog`, `Tanooki`) are mutually exclusive; `PlayerState/Flying`, `Statue`, `KuriboShoe`, `Star`, and `HitRecovery` can overlap them.
 - `Action/...` player inputs, `Screen/...`, and `PlayerDied/...` events have no known issues. `PlayerState/...` has no known issues except for `PlayerState/Flying` which tracks large jumps as well as flight. `PlayerDamaged` has many misses. `ItemCollected/Coin` has no know issues but `ItemCollected/Powerup` misses many stars.
 
 ## 7. Challenge split
