@@ -258,7 +258,7 @@ Items of this game (4), with the count of each label. The label is the column na
 
 ## 6. Data completeness and limitations
 
-**Wrong level start state.** All the gameplays of level `w4l1` start with no title screen, and 5 start with the wrong save state: in all gameplay videos from `run-04` of `ses-002`, Mario begins level `w4l1` inside a pipe.
+**Wrong level start state.** During the discovery phase, `sub-06` played level `w4l1` from the wrong start state: in all five gameplay videos from `run-04` of `ses-002`, Mario begins level `w4l1` inside a pipe. For all subjects, every gameplay video from level `w4l1` starts without a title screen.
 
 **Missing fMRI samples.** One gameplay video, `sub-05_ses-011_task-mario_run-04_level-w8l2_rep-001_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 44 fMRI samples to achieve full coverage (the play finished after the scanner offset).
 
