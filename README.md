@@ -146,11 +146,11 @@ The CNeuroMod data used in the Algonauts 2027 challenge are shared openly under 
 2. After filling out the form, you receive the link to this repository with the full challenge data, and another link with a subset of the challenge data used in the Development Kit.
 3. Follow the [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing) to explore the tutorial data.
 
-### Install DataLad
+### Step 1: Install DataLad and git-annex
 
 To download the challenge data, you first need to install [`DataLad`](https://www.datalad.org/), a tool for versioning large data structures in a git repository available for Linux, macOS, and Windows. `DataLad` requires [`git-annex`](https://git-annex.branchable.com/), which some installation methods (for example, `pip`) do not install automatically. Please make sure that both are installed, following the [DataLad installation instructions](https://handbook.datalad.org/en/latest/intro/installation.html) for your operating system. You can check that `git-annex` is installed with `git annex version`.
 
-### Install the dataset
+### Step 2: Install the dataset
 
 Once you have `DataLad`, you can use it to install the Algonauts 2027 challenge repository using:
 
@@ -158,7 +158,7 @@ Once you have `DataLad`, you can use it to install the Algonauts 2027 challenge 
 datalad install -r -s https://github.com/courtois-neuromod/algonauts_2027.competitors.git
 ```
 
-### Download the challenge dataset
+### Step 3: Download the challenge dataset
 
 To download the data, first change directory to the challenge repository you just installed:
 
