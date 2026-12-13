@@ -258,19 +258,21 @@ Items of this game (4), with the count of each label. The label is the column na
 
 ## 6. Data completeness and limitations
 
+**Wrong level start state.** During the discovery phase, `sub-06` played level `w4l1` from the wrong start state: in all five gameplay videos from `run-04` of `ses-002`, Mario begins level `w4l1` inside a pipe. For all subjects, every gameplay video from level `w4l1` starts without a title screen.
+
 **Missing fMRI samples.** One gameplay video, `sub-05_ses-011_task-mario_run-04_level-w8l2_rep-001_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 44 fMRI samples to achieve full coverage (the play finished after the scanner offset).
 
-**Annotation limitations.** The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). The known limitations of this game's annotations are listed below.
+**Annotation limitations.** The game events were inferred by interpreting the [random-access memory (RAM)](../DATASET.md#memory-ram-mining) following a set of crafted rules. They are susceptible to errors and edge cases, and should not be considered ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). Known limitations in the current *Super Mario Bros.* annotations include:
 
-> [!IMPORTANT]
-> **MISSING INFORMATION (TODO):**
->
-> - Expand section below to describe all edge cases!
-
+- `EnemyDefeated/...` event typically tracks a defeat, but can mix up the manner in which enemies are defeated, especially per shell. `EnemyDefeated/Stomp` misses stomps for a subset of enemy types.
+- `ItemOnScreen/...` onset is shortly before the item becomes visible. 
+- `EnemyOnScreen/...` have some inaccuracies with enemy labels and timing. 
 - A `LevelCompleted` event records a logged completion. It can be missed when a gameplay video stops before reaching the end-of-level castle, so the absence of this event does not establish that the player failed. In particular, two levels (`w1l2` and `w4l2`) contain a warp zone: a level cleared by reaching a warp zone rather than a castle is marked with a `LevelExited/Warp` event rather than a `LevelCompleted` event despite being cleared.
 - A death by falling into a pit (`PlayerDied/Fall`) is a sustained event. It starts when the player leaves the screen and lasts until the game takes the life away, about 4 s later.
 - A Piranha Plant counts as on screen only while it is out of its pipe.
 - `FlagpoleVisible` and `CastleVisible` mark the moment the object enters the game's memory near the end of the level, which can be slightly before it is visible on screen.
+- `Action/...` player inputs, `ItemCollected/...`, `PlayerState/...`, `PlayerDamaged` and `PlayerDied/...` events have no known issues. 
+
 
 ## 7. Challenge split
 

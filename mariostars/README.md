@@ -258,18 +258,18 @@ Items of this game (2), with the count of each label. The label is the column na
 
 **Missing fMRI samples.** One gameplay video, `sub-05_ses-003_task-mariostars_run-07_level-w8l2_rep-002_recording.mp4`, was acquired at the end of a run that reached the maximum duration allowed by the fMRI sequence (894 s, i.e., 600 fMRI samples acquired every 1.49 s), meaning that the tail end of that gameplay video is missing 5 fMRI samples to achieve full coverage (the play finished after the scanner offset).
 
-**Annotation limitations.** The game events were extracted by [random-access memory (RAM) mining](../DATASET.md#memory-ram-mining) and are not ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). The known limitations of this game's annotations are listed below.
+**Annotation limitations.** The game events were inferred by interpreting the [random-access memory (RAM)](../DATASET.md#memory-ram-mining) following a set of crafted rules. They are susceptible to errors and edge cases, and should not be considered ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). Known limitations in the current *Super Mario All-Stars* annotations include:
 
-> [!IMPORTANT]
-> **MISSING INFORMATION (TODO):**
->
-> - Expand section below to describe all edge cases!
-
+- `EnemyOnScreen` event records when the enemy is loaded in memory before it appears on screen (sometimes for several seconds). About 10% of the `EnemyOnScreen/BulletBill` events are expected to be the cannon that fires the bullets rather than the bullet. A Piranha Plant counts as on screen during its whole cycle, including while it is hidden in its pipe. Both events are handled differently in the *Super Mario Bros.* annotations.
+- `CastleVisible` event onset is before the castle appears on screen.
+- `EnemyDefeated/Shell/*` event is a kicked shell that stops being airbone without causing enemy defeat.
+- `EnemyDefeated/Projectile/*` event tracks a real kill, but has errors in enemy names and the cause of death.
 - A `LevelCompleted` event records a logged completion. It can be missed when a gameplay video stops before reaching the end-of-level castle, so the absence of this event does not establish that the player failed. In particular, two levels (`w1l2` and `w4l2`) contain a warp zone: a level cleared by reaching a warp zone rather than a castle is marked with a `LevelExited/Warp` event rather than a `LevelCompleted` event despite being cleared.
 - A death by falling into a pit (`PlayerDied/Fall`) is a sustained event. It starts when the player leaves the screen (estimated within 0.4 s) and lasts until the game takes the life away, about 4 s later.
 - The start and end of the level's title card (`Screen/LevelIntro`) are accurate to about 0.5 s, because this version fades the screen in and out.
-- About 10% of the `EnemyOnScreen/BulletBill` events are expected to be the cannon that fires the bullets rather than the bullet. A Piranha Plant counts as on screen during its whole cycle, including while it is hidden in its pipe. Both events are handled differently in the *Super Mario Bros.* annotations.
 - `TimerWarningStarted` has as many rows as there are gameplay videos here (1,212), against a few hundred in *Super Mario Bros.* The two versions do not start the warning at the same moment, so this label is not comparable between the two games.
+- `Action/...` player inputs, `Screen/...`, `PlayerState/...`, `PlayerDamaged` and `PlayerDied/...` events have no known issues. `ItemCollected/...` has no known issues except for when Fire Mario acquires another fire flower (no event logged). 
+
 
 ## 7. Challenge split
 
