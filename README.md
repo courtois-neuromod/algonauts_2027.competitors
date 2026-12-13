@@ -6,13 +6,7 @@ This GitHub repository contains data and code for the Algonauts Project 2027 cha
 
 **For a detailed description of the Algonauts 2027 dataset, see [DATASET.md](DATASET.md).**
 
-## Table of contents
-
-- [Overview](#-overview)
-- [The Algonauts 2027 dataset](#-the-algonauts-2027-dataset)
-- [Data download](#-data-download)
-- [Code](#-code)
-- [Citations](#citations)
+**Contents:** [Overview](#-overview) · [Dataset](#-the-algonauts-2027-dataset) · [Data download](#-data-download) · [Code](#-code) · [Citations](#citations)
 
 ## 🔍 Overview
 
