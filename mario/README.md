@@ -264,7 +264,7 @@ Items of this game (4), with the count of each label. The label is the column na
 
 **Annotation limitations.** The game events were inferred by interpreting the [random-access memory (RAM)](../DATASET.md#memory-ram-mining) following a set of crafted rules. They are susceptible to errors and edge cases, and should not be considered ground truth (see the note on annotation accuracy in [DATASET](../DATASET.md#events-tables-game_events_desc-annotated_eventstsv)). Known limitations in the current *Super Mario Bros.* annotations include:
 
-- `EnemyDefeated/...` event typically tracks a defeat, but mixes up the manner in which enemies are defeated, especially per shell. `EnemyDefeated/Stomp` misses stomps for a subset of enemy types.
+- `EnemyDefeated/...` event typically tracks a defeat, but can mix up the manner in which enemies are defeated, especially per shell. `EnemyDefeated/Stomp` misses stomps for a subset of enemy types.
 - `ItemOnScreen/...` onset is shortly before the item becomes visible. 
 - `EnemyOnScreen/...` have some inaccuracies with enemy labels and timing. 
 - A `LevelCompleted` event records a logged completion. It can be missed when a gameplay video stops before reaching the end-of-level castle, so the absence of this event does not establish that the player failed. In particular, two levels (`w1l2` and `w4l2`) contain a warp zone: a level cleared by reaching a warp zone rather than a castle is marked with a `LevelExited/Warp` event rather than a `LevelCompleted` event despite being cleared.
