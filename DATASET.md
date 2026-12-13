@@ -183,6 +183,7 @@ Across the four games, there are 258 distinct game event labels, excluding contr
 | Projectiles | `ProjectileOnScreen/*`, `ProjectileAppeared/*` | Marks the interval during which a projectile is visible in *Super Mario Bros. 3* or the moment a projectile is thrown in *Shinobi III*. | *Super Mario Bros. 3*, *Shinobi III* |
 | Items and blocks | `ItemOnScreen/*`, `ItemCollected/*`, `BlockSmashed`, `GoalCardCollected/*` | Marks when an item is visible, when the player collects an item or goal card, and when the player smashes a brick. | All (only `ItemCollected` in *Shinobi III*) |
 | Level landmarks and timers | `FlagpoleVisible`, `CastleVisible`, `GoalCardVisible`, `PipeEntered`, `TimerWarningStarted`, `PSwitchStarted`, `PSwitchExpired`, `AutoScrollStarted`, `ShellStartedMoving`, `WeaponPowerupStarted/*` | Marks when a flagpole, castle, or goal card is visible. Other labels mark pipe entry, the start of a timer warning, the start and end of a P Switch effect, and the onset of autoscrolling, shell movement, or a weapon power-up. | Game-specific |
+
 **How to read the labels.**
 
 - An **instantaneous** (point) event marks a moment and has a duration of 0 (a coin, a death). A **sustained** (duration) event lasts from its onset for its duration (button holds, screens, player states, objects on screen).
