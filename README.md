@@ -62,7 +62,7 @@ Following the competition phases, the ID and OOD generalization tests will remai
 | Generalization Phase | Jun 14 – Jun 20, 2027 |
 | Report and code deadline | Jun 30, 2027 |
 | Results announced | Jul 7, 2027 |
-| [CCN 2027](http://2027.ccneuro.org/), Edinburgh | Jul 26–29, 2027 |
+| [CCN 2027](https://2027.ccneuro.org/), Edinburgh | Jul 26–29, 2027 |
 
 Submission deadlines are at 23:59 Anywhere on Earth (AoE, UTC−12) on the dates listed. This also applies to the report and code deadline.
 
@@ -103,7 +103,7 @@ The [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-o
 - [Challenge Data](https://algonautsproject.com/2027/data.html)
 - [Data access form](https://docs.google.com/forms/d/e/1FAIpQLSetRtM00-cdlf_z0j2h44NewoeKhaDXNgZ1WZmFvmXC32bWTw/viewform)
 - [Development Kit](https://colab.research.google.com/drive/1oy6OKt_wQkg9pf4-oJ20FICP-OjpMHde?usp=sharing)
-- [Development Kit tutorial video](TODO: video link)
+- [Development Kit tutorial video](https://youtu.be/MfnjPVeFlUQ)
 - [Codabench](https://www.codabench.org/competitions/18608/)
 - [Codabench submission walkthrough](https://youtu.be/MbkGq4xVBY4)
 - [CNeuroMod](https://www.cneuromod.ca/)
